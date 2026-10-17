@@ -8,14 +8,9 @@ import {
   whatsappHref,
 } from "@/config/company";
 import { footerPrioritySectors, iaSectorPath } from "@/data/ia-sectors";
-import { contactHref, serviceLinks } from "@/data/site-nav";
+import { municipalities, municipalityHref } from "@/data/municipalities";
 
-const coveragePriority = [
-  { href: "/servicios-informaticos/vera", label: "Vera" },
-  { href: "/servicios-informaticos/mojacar", label: "Mojácar" },
-  { href: "/servicios-informaticos/huercal-overa", label: "Huércal-Overa" },
-  { href: "/servicios-informaticos/pulpi", label: "Pulpí" },
-];
+import { contactHref, serviceLinks } from "@/data/site-nav";
 
 export function Footer() {
   return (
@@ -76,16 +71,16 @@ export function Footer() {
         <div>
           <p className="tech-label">Cobertura</p>
           <ul className="mt-4 space-y-2 text-sm">
-            {coveragePriority.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} scroll className="text-muted hover:text-cyan">
-                  {item.label}
+            {municipalities.map((item) => (
+              <li key={item.slug}>
+                <Link href={municipalityHref(item.slug)} scroll className="text-muted hover:text-cyan">
+                  Informático en {item.name}
                 </Link>
               </li>
             ))}
             <li>
               <Link href="/cobertura" scroll className="text-cyan hover:underline">
-                Más municipios →
+                Mapa del Levante Almeriense
               </Link>
             </li>
           </ul>

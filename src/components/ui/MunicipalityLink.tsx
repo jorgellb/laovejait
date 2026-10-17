@@ -20,7 +20,7 @@ export function MunicipalityLink({
         className,
       )}
     >
-      {name}
+      Informático en {name}
     </Link>
   );
 }

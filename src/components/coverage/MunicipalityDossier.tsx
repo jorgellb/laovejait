@@ -1,10 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  businessProfileLabel,
-  municipalities,
-  municipalityHref,
-} from "@/data/municipalities";
+import { municipalities, municipalityHref } from "@/data/municipalities";
 import { formatGeoReadout } from "@/lib/web-mercator";
 
 export function MunicipalityDossierGrid() {
@@ -21,7 +17,10 @@ export function MunicipalityDossierGrid() {
               {item.image ? (
                 <Image
                   src={item.image.src}
-                  alt={`Ilustración conceptual de servicio informático en ${item.name}.`}
+                  alt={
+                    item.figureAlt ??
+                    `Ilustración conceptual de servicio informático en ${item.name}.`
+                  }
                   width={item.image.width}
                   height={item.image.height}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -42,11 +41,9 @@ export function MunicipalityDossierGrid() {
             </div>
             <div className="border-t border-border p-4">
               <p className="tech-label">{item.name}</p>
-              <p className="mt-2 text-sm text-muted">
-                {businessProfileLabel[item.businessProfile]}
-              </p>
+              <p className="mt-2 text-sm text-muted">{item.cardBlurb}</p>
               <p className="mt-3 font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
-                ABRIR FICHA →
+                INFORMÁTICO EN {item.name.toUpperCase()} →
               </p>
             </div>
           </Link>

@@ -24,19 +24,16 @@ export function MunicipalityMap({
   return (
     <figure className={cn("border border-border bg-[#050914]", className)}>
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
-        <p className="tech-label">
-          SITE SCAN {"// "}
-          {municipality.name}
-        </p>
+        <p className="tech-label">{municipality.mapLabel}</p>
         <p className="hidden font-mono text-[0.58rem] tracking-[0.14em] text-muted sm:block">
-          ESRI DARK GRAY
+          {municipality.mapHud}
         </p>
       </div>
       <div className="relative overflow-hidden">
         <div
           className="municipality-map-tiles relative aspect-[4/3] w-full"
           role="img"
-          aria-label={`Mapa del núcleo urbano de ${municipality.name}`}
+          aria-label={municipality.mapAriaLabel}
           style={{
             display: "grid",
             gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))`,
@@ -98,9 +95,7 @@ export function MunicipalityMap({
       </div>
       <figcaption className="flex flex-col gap-3 border-t border-border px-4 py-4">
         <p className="text-sm leading-relaxed text-muted">
-          Núcleo urbano de {municipality.name}. El marcador sitúa el municipio en
-          el mapa, no una sede de La Oveja. Teselas Esri World Dark Gray, sin
-          clave de API. OpenStreetMap abre el mismo punto en un mapa interactivo.
+          {municipality.mapCaption}
         </p>
         <a
           href={osm}
@@ -108,7 +103,7 @@ export function MunicipalityMap({
           rel="noopener noreferrer"
           className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan hover:underline"
         >
-          ABRIR EN OPENSTREETMAP →
+          {municipality.osmLinkLabel}
         </a>
       </figcaption>
     </figure>

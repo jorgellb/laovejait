@@ -8,10 +8,25 @@ export const defaultTitle =
 export const defaultDescription =
   "Mantenimiento informático, servidores, redes, ciberseguridad e integración de IA generativa para empresas en Vera, Mojácar, Huércal-Overa y el Levante Almeriense.";
 
+export const shareImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "La Oveja IT — servicios informáticos e IA para empresas del Levante Almeriense",
+} as const;
+
 export function absoluteUrl(path = "/"): string {
   if (path.startsWith("http")) return path;
   const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (normalized === "/") return siteUrl;
   return `${siteUrl}${normalized}`;
+}
+
+export function alternatesFor(path: string) {
+  return {
+    canonical: path,
+    languages: { "es-ES": path },
+  };
 }
 
 export const rootMetadata: Metadata = {
@@ -28,16 +43,31 @@ export const rootMetadata: Metadata = {
     siteName: companyConfig.legalName,
     title: defaultTitle,
     description: defaultDescription,
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
+    images: [shareImage.url],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: true,
+  },
+  category: "technology",
 };
 
 export function documentMetadata(
@@ -53,7 +83,7 @@ export function documentMetadata(
   return {
     title: options?.absolute ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: alternatesFor(path),
     openGraph: {
       type: "website",
       locale: "es_ES",
@@ -61,11 +91,13 @@ export function documentMetadata(
       siteName: companyConfig.legalName,
       title: displayTitle,
       description,
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title: displayTitle,
       description,
+      images: [shareImage.url],
     },
   };
 }
@@ -78,13 +110,16 @@ export function municipalityMetadata(municipality: Municipality): Metadata {
           url: municipality.image.src,
           width: municipality.image.width,
           height: municipality.image.height,
+          alt:
+            municipality.figureAlt ??
+            `Mantenimiento informático en ${municipality.name}`,
         },
       ]
-    : undefined;
+    : [shareImage];
   return {
     title: { absolute: municipality.metaTitle },
     description: municipality.metaDescription,
-    alternates: { canonical: path },
+    alternates: alternatesFor(path),
     openGraph: {
       type: "website",
       locale: "es_ES",

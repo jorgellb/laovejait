@@ -5,7 +5,10 @@ import {
   iaSectorPath,
   type IaSector,
 } from "@/data/ia-sectors";
-import { municipalities } from "@/data/municipalities";
+import {
+  municipalities,
+  type Municipality,
+} from "@/data/municipalities";
 import { offerCatalog } from "@/data/services";
 
 type JsonObject = Record<string, unknown>;
@@ -42,6 +45,29 @@ function geo(): JsonObject | undefined {
   };
 }
 
+function pageUrl(path: string): string {
+  return path === "/" ? siteUrl : `${siteUrl}${path}`;
+}
+
+function areaServedNodes(): JsonObject[] {
+  return [
+    {
+      "@type": "AdministrativeArea",
+      name: "Levante Almeriense",
+      containedInPlace: { "@type": "AdministrativeArea", name: "Almería" },
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Almería",
+      addressCountry: "ES",
+    },
+    ...companyConfig.areaServed.map((name) => ({
+      "@type": "City",
+      name,
+      containedInPlace: { "@type": "AdministrativeArea", name: "Almería" },
+    })),
+  ];
+}
 function sameAs(): string[] {
   return Object.values(companyConfig.social).filter(
     (value): value is string => Boolean(value),
@@ -63,10 +89,16 @@ export function localBusinessNode(): JsonObject {
     geo: geo(),
     openingHours: companyConfig.openingHours,
     sameAs: sameAs(),
-    areaServed: companyConfig.areaServed.map((name) => ({
-      "@type": "AdministrativeArea",
-      name,
-    })),
+    areaServed: areaServedNodes(),
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: companyConfig.phone,
+      email: companyConfig.email,
+      contactType: "customer support",
+      areaServed: "ES",
+      availableLanguage: ["es"],
+      url: `${siteUrl}/contacto`,
+    },
     knowsAbout: [
       "Mantenimiento informático",
       "Soporte técnico",
@@ -105,10 +137,18 @@ export function websiteNode(): JsonObject {
   };
 }
 
-export function faqNode(faqs: FaqItem[], id = `${siteUrl}/#faq`): JsonObject {
-  return {
+export function faqNode(
+  faqs: FaqItem[],
+  id = `${siteUrl}/#faq`,
+  pageId?: string,
+): JsonObject {
+  return omitEmpty({
     "@type": "FAQPage",
     "@id": id,
+    url: id.replace(/#faq$/, ""),
+    inLanguage: "es-ES",
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    mainEntityOfPage: pageId ? { "@id": pageId } : undefined,
     mainEntity: faqs.map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -117,7 +157,29 @@ export function faqNode(faqs: FaqItem[], id = `${siteUrl}/#faq`): JsonObject {
         text: item.answer,
       },
     })),
-  };
+  });
+}
+
+export function webPageNode(input: {
+  path: string;
+  name: string;
+  description: string;
+  image?: string | null;
+}): JsonObject {
+  const url = pageUrl(input.path);
+  return omitEmpty({
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: "es-ES",
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    about: { "@id": `${siteUrl}/#business` },
+    primaryImageOfPage: input.image
+      ? { "@type": "ImageObject", url: input.image }
+      : undefined,
+  });
 }
 
 export function breadcrumbNode(
@@ -134,23 +196,30 @@ export function breadcrumbNode(
   };
 }
 
-export function municipalityServiceNode(slug: string, name: string): JsonObject {
+export function municipalityServiceNode(municipality: Municipality): JsonObject {
+  const path = `/servicios-informaticos/${municipality.slug}`;
+  const image = municipality.image
+    ? `${siteUrl}${municipality.image.src}`
+    : `${siteUrl}/opengraph-image`;
   return {
     "@type": "Service",
-    "@id": `${siteUrl}/servicios-informaticos/${slug}#service`,
-    name: `Mantenimiento informático e inteligencia artificial en ${name}`,
-    url: `${siteUrl}/servicios-informaticos/${slug}`,
+    "@id": `${siteUrl}${path}#service`,
+    name: municipality.indexHeading,
+    description: municipality.metaDescription,
+    url: `${siteUrl}${path}`,
+    image,
     provider: { "@id": `${siteUrl}/#business` },
+    mainEntityOfPage: { "@id": `${siteUrl}${path}#webpage` },
     areaServed: {
       "@type": "City",
-      name,
+      name: municipality.name,
+      containedInPlace: {
+        "@type": "AdministrativeArea",
+        name: "Almería",
+        addressCountry: "ES",
+      },
     },
-    serviceType: [
-      "Mantenimiento informático",
-      "Soporte técnico",
-      "Ciberseguridad",
-      "Inteligencia artificial generativa",
-    ],
+    serviceType: municipality.previewItems,
   };
 }
 
@@ -162,27 +231,45 @@ export function siteGraph(): JsonObject {
 }
 
 export function homeGraph(faqs: FaqItem[]): JsonObject {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [faqNode(faqs), municipalityIndexList()],
-  };
-}
-
-export function municipalityGraph(
-  slug: string,
-  name: string,
-  faqs: FaqItem[],
-): JsonObject {
+  const pageId = `${siteUrl}/#webpage`;
   return {
     "@context": "https://schema.org",
     "@graph": [
-      localBusinessNode(),
-      municipalityServiceNode(slug, name),
-      faqNode(faqs, `${siteUrl}/servicios-informaticos/${slug}#faq`),
+      webPageNode({
+        path: "/",
+        name: "Servicios informáticos e IA para empresas del Levante Almeriense",
+        description:
+          "Mantenimiento informático, servidores, redes, ciberseguridad e integración de IA para empresas de Vera, Mojácar, Huércal-Overa y el Levante Almeriense.",
+        image: `${siteUrl}/opengraph-image`,
+      }),
+      faqNode(faqs, `${siteUrl}/#faq`, pageId),
+      municipalityIndexList(),
+    ],
+  };
+}
+
+export function municipalityGraph(municipality: Municipality): JsonObject {
+  const { slug, name, faqs } = municipality;
+  const path = `/servicios-informaticos/${slug}`;
+  const pageId = `${siteUrl}${path}#webpage`;
+  const image = municipality.image
+    ? `${siteUrl}${municipality.image.src}`
+    : `${siteUrl}/opengraph-image`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      webPageNode({
+        path,
+        name: municipality.indexHeading,
+        description: municipality.metaDescription,
+        image,
+      }),
+      municipalityServiceNode(municipality),
+      faqNode(faqs, `${siteUrl}${path}#faq`, pageId),
       breadcrumbNode([
         { name: "Inicio", path: "/" },
         { name: "Cobertura", path: "/cobertura" },
-        { name, path: `/servicios-informaticos/${slug}` },
+        { name, path },
       ]),
     ],
   };
@@ -195,7 +282,7 @@ export function municipalityIndexList(): JsonObject {
     itemListElement: municipalities.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: `Servicios informáticos en ${item.name}`,
+      name: item.indexHeading,
       url: `${siteUrl}/servicios-informaticos/${item.slug}`,
     })),
   };
@@ -208,23 +295,28 @@ export function servicePageGraph(input: {
   crumbs: Array<{ name: string; path: string }>;
   faqs: FaqItem[];
 }): JsonObject {
+  const pageId = `${pageUrl(input.path)}#webpage`;
   return {
     "@context": "https://schema.org",
     "@graph": [
+      webPageNode({
+        path: input.path,
+        name: input.name,
+        description: input.description,
+        image: `${siteUrl}/opengraph-image`,
+      }),
       breadcrumbNode(input.crumbs),
       {
         "@type": "Service",
         "@id": `${siteUrl}${input.path}#service`,
         name: input.name,
         description: input.description,
-        url: `${siteUrl}${input.path}`,
+        url: pageUrl(input.path),
         provider: { "@id": `${siteUrl}/#business` },
-        areaServed: companyConfig.areaServed.map((name) => ({
-          "@type": "AdministrativeArea",
-          name,
-        })),
+        mainEntityOfPage: { "@id": pageId },
+        areaServed: areaServedNodes(),
       },
-      faqNode(input.faqs, `${siteUrl}${input.path}#faq`),
+      faqNode(input.faqs, `${siteUrl}${input.path}#faq`, pageId),
     ],
   };
 }
@@ -244,6 +336,7 @@ export function iaHubGraph(): JsonObject {
         "@id": `${siteUrl}${path}#page`,
         name: "IA aplicada por sector",
         url: `${siteUrl}${path}`,
+        inLanguage: "es-ES",
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#business` },
         mainEntity: {
@@ -263,9 +356,19 @@ export function iaHubGraph(): JsonObject {
 
 export function iaSectorGraph(sector: IaSector): JsonObject {
   const path = iaSectorPath(sector.slug);
+  const pageId = `${siteUrl}${path}#webpage`;
+  const image = sector.image.src
+    ? `${siteUrl}${sector.image.src}`
+    : `${siteUrl}/opengraph-image`;
   return {
     "@context": "https://schema.org",
     "@graph": [
+      webPageNode({
+        path,
+        name: sector.h1,
+        description: sector.seoDescription,
+        image,
+      }),
       breadcrumbNode([
         { name: "Inicio", path: "/" },
         { name: "Inteligencia Artificial", path: "/inteligencia-artificial" },
@@ -278,17 +381,16 @@ export function iaSectorGraph(sector: IaSector): JsonObject {
         name: sector.h1,
         description: sector.seoDescription,
         url: `${siteUrl}${path}`,
+        image,
         provider: { "@id": `${siteUrl}/#business` },
+        mainEntityOfPage: { "@id": pageId },
         serviceType: [
           "Inteligencia artificial aplicada",
           "Automatización empresarial",
         ],
-        areaServed: companyConfig.areaServed.map((name) => ({
-          "@type": "AdministrativeArea",
-          name,
-        })),
+        areaServed: areaServedNodes(),
       },
-      faqNode(sector.faqs, `${siteUrl}${path}#faq`),
+      faqNode(sector.faqs, `${siteUrl}${path}#faq`, pageId),
     ],
   };
 }

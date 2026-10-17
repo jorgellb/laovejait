@@ -3,102 +3,47 @@ import { siteUrl } from "@/config/company";
 import { getIaSectors, iaSectorPath } from "@/data/ia-sectors";
 import { municipalities } from "@/data/municipalities";
 
+const staticRoutes: Array<{
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  priority: number;
+}> = [
+  { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/servicios", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/inteligencia-artificial", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/ia-por-sector", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/infraestructura-ti", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/ciberseguridad", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/redes-wifi-tpv", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/soporte-tecnico", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/cobertura", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/contacto", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/aviso-legal", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/privacidad", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/cookies", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/terminos-y-condiciones", changeFrequency: "yearly", priority: 0.2 },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: siteUrl,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/servicios`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/inteligencia-artificial`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/infraestructura-ti`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/ciberseguridad`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/redes-wifi-tpv`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/soporte-tecnico`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/cobertura`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/privacidad`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
-    {
-      url: `${siteUrl}/aviso-legal`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
-    {
-      url: `${siteUrl}/cookies`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
-    {
-      url: `${siteUrl}/terminos-y-condiciones`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
-    {
-      url: `${siteUrl}/ia-por-sector`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-  ];
+  const pages: MetadataRoute.Sitemap = staticRoutes.map((item) => ({
+    url: item.path === "/" ? siteUrl : `${siteUrl}${item.path}`,
+    changeFrequency: item.changeFrequency,
+    priority: item.priority,
+  }));
 
-  const localRoutes = municipalities.map((item) => ({
+  const localRoutes: MetadataRoute.Sitemap = municipalities.map((item) => ({
     url: `${siteUrl}/servicios-informaticos/${item.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
+    changeFrequency: "monthly",
+    priority: 0.85,
+    images: item.image ? [`${siteUrl}${item.image.src}`] : undefined,
   }));
 
-  const sectorRoutes = getIaSectors().map((item) => ({
+  const sectorRoutes: MetadataRoute.Sitemap = getIaSectors().map((item) => ({
     url: `${siteUrl}${iaSectorPath(item.slug)}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
+    changeFrequency: "monthly",
     priority: 0.8,
+    images: item.image.src ? [`${siteUrl}${item.image.src}`] : undefined,
   }));
 
-  return [...staticRoutes, ...localRoutes, ...sectorRoutes];
+  return [...pages, ...localRoutes, ...sectorRoutes];
 }

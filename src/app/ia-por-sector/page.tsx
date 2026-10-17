@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   description:
     "Modelos de inteligencia artificial aplicados a procesos reales por sector: industria, logística, agricultura, comercio, salud y servicios. Analizamos un proceso antes de proponer arquitectura.",
-  alternates: { canonical: "/ia-por-sector" },
+  alternates: { canonical: "/ia-por-sector", languages: { "es-ES": "/ia-por-sector" } },
   openGraph: {
     title: "IA para empresas por sector | Automatización e IA aplicada | La Oveja IT",
     description:

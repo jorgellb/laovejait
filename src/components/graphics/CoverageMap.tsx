@@ -6,7 +6,6 @@ import { useMemo, useState } from "react";
 import { coverageNodes, coverageViewBox, landPath, coastPath } from "@/data/coverage-geo";
 import {
   businessProfileCode,
-  businessProfileLabel,
   getMunicipality,
   municipalityHref,
   type BusinessProfile,
@@ -28,8 +27,8 @@ function previewFor(municipality: Municipality) {
   return {
     title: municipality.name,
     code: businessProfileCode[municipality.businessProfile],
-    profile: businessProfileLabel[municipality.businessProfile],
-    items: municipality.localServices.slice(0, 4),
+    profile: municipality.cardBlurb,
+    items: municipality.previewItems.slice(0, 4),
     href: municipalityHref(municipality.slug),
     image: municipality.image,
   };
@@ -239,7 +238,7 @@ export function CoverageMap({
           <p className="mt-1 font-mono text-[0.58rem] tracking-[0.14em] text-muted">
             {preview.code}
           </p>
-          <p className="mt-1 text-[0.7rem] text-muted">{preview.profile}</p>
+              <p className="mt-1 text-[0.7rem] text-muted">{preview.profile}</p>
           <ul className="mt-2 space-y-1 text-[0.7rem] text-foreground/80">
             {preview.items.map((item) => (
               <li key={item}>{item}</li>

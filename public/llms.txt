@@ -1,0 +1,45 @@
+# La Oveja IT
+
+> Mantenimiento informático, redes, ciberseguridad e inteligencia artificial para empresas del Levante Almeriense.
+
+Canonical: https://laoveja.es
+Idioma: es-ES
+Contacto: https://laoveja.es/contacto
+Teléfono: +34 623 808 058
+Correo: info@laoveja.es
+
+## Qué hace
+
+La Oveja IT diseña y mantiene infraestructura, copias, redes, seguridad y sistemas de IA conectados a la documentación real de la empresa. El trabajo se dimensiona al negocio: hotel, nave, comercio, despacho o autónomo.
+
+## Páginas principales
+
+- https://laoveja.es/servicios
+- https://laoveja.es/inteligencia-artificial
+- https://laoveja.es/ia-por-sector
+- https://laoveja.es/infraestructura-ti
+- https://laoveja.es/ciberseguridad
+- https://laoveja.es/redes-wifi-tpv
+- https://laoveja.es/soporte-tecnico
+- https://laoveja.es/cobertura
+
+## Cobertura local
+
+Cada municipio tiene una landing propia. El marcador del mapa es el núcleo urbano, no una sede.
+
+- https://laoveja.es/servicios-informaticos/vera
+- https://laoveja.es/servicios-informaticos/mojacar
+- https://laoveja.es/servicios-informaticos/garrucha
+- https://laoveja.es/servicios-informaticos/huercal-overa
+- https://laoveja.es/servicios-informaticos/cuevas-del-almanzora
+- https://laoveja.es/servicios-informaticos/pulpi
+- https://laoveja.es/servicios-informaticos/carboneras
+- https://laoveja.es/servicios-informaticos/antas
+- https://laoveja.es/servicios-informaticos/turre
+- https://laoveja.es/servicios-informaticos/bedar
+- https://laoveja.es/servicios-informaticos/lubrin
+- https://laoveja.es/servicios-informaticos/los-gallardos
+
+## Límites
+
+No hay reseñas, precios públicos, horario 24/7 ni casos de cliente publicados en estas páginas. Las ilustraciones de sector y de municipio son conceptuales.

@@ -86,10 +86,11 @@ export default function CoberturaPage() {
       <section className="border-b border-border px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">FICHAS LOCALES</p>
-          <h2 className="mt-3 text-3xl font-semibold">Doce nodos, doce landings</h2>
+          <h2 className="mt-3 text-3xl font-semibold">Doce nodos, doce plantillas</h2>
           <p className="mt-4 max-w-2xl text-muted">
-            Cada ficha tiene mapa del núcleo urbano. Once municipios tienen
-            ilustración propia; Bédar abre igual, sin inventar una foto.
+            Cada landing tiene maquetación y textos propios. Once municipios
+            tienen ilustración; Bédar abre con el mapa del núcleo, sin inventar
+            una foto.
           </p>
           <div className="mt-8">
             <MunicipalityDossierGrid />

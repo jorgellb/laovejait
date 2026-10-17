@@ -24,7 +24,7 @@ export async function generateMetadata({
   return {
     title: { absolute: `${sector.seoTitle} | La Oveja IT` },
     description: sector.seoDescription,
-    alternates: { canonical: path },
+    alternates: { canonical: path, languages: { "es-ES": path } },
     openGraph: {
       type: "website",
       locale: "es_ES",
@@ -49,6 +49,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${sector.seoTitle} | La Oveja IT`,
       description: sector.seoDescription,
+      images: sector.image.src ? [sector.image.src] : ["/opengraph-image"],
     },
   };
 }

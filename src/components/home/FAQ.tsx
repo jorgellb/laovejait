@@ -7,13 +7,15 @@ export function FAQ({
   items,
   title = "Preguntas frecuentes",
   eyebrow = "FAQ",
+  id = "faq",
 }: {
   items: Faq[];
   title?: string;
   eyebrow?: string;
+  id?: string;
 }) {
   return (
-    <SectionFrame>
+    <SectionFrame id={id}>
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow={eyebrow} title={title} />
         <div className="mt-10 max-w-3xl border border-border bg-background-panel/60 px-5 sm:px-6">
