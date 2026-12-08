@@ -12,7 +12,7 @@ export function FAQItem({
           <span className="text-pretty">{question}</span>
           <span
             aria-hidden="true"
-            className="grid size-6 flex-none place-items-center border border-border font-mono text-signal transition-[rotate,border-color] duration-300 group-open:rotate-45 group-open:border-signal/60"
+            className="grid size-6 flex-none place-items-center border border-foreground font-mono text-foreground transition-[rotate,background-color,color] duration-300 group-open:rotate-45 group-open:bg-foreground group-open:text-on-foreground"
           >
             +
           </span>

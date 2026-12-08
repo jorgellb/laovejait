@@ -155,7 +155,7 @@ export function ContactForm({
           </span>
         </label>
         {state.error ? (
-          <p className="text-sm text-red-300" role="alert">
+          <p className="text-sm text-fault" role="alert">
             {state.error}
           </p>
         ) : null}

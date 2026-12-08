@@ -54,6 +54,7 @@ describe("paleta del armario", () => {
       "--muted",
       "--signal",
       "--spark",
+      "--fault",
       ...inkPairs,
     ]) {
       assertContrast(root, fg, "--background", 4.5);
@@ -62,7 +63,13 @@ describe("paleta del armario", () => {
   });
 
   it("meets contrast inside rack equipment", () => {
-    for (const fg of ["--foreground", "--muted", "--signal", ...inkPairs]) {
+    for (const fg of [
+      "--foreground",
+      "--muted",
+      "--signal",
+      "--fault",
+      ...inkPairs,
+    ]) {
       assertContrast(rack, fg, "--background", 4.5);
     }
     for (const fg of [
@@ -77,6 +84,20 @@ describe("paleta del armario", () => {
   it("keeps the focus ring visible", () => {
     assertContrast(root, "--signal", "--background", 3);
     assertContrast(rack, "--signal", "--background", 3);
+  });
+
+  it("never defines a token in terms of itself", () => {
+    for (const [block, tokens] of [
+      [":root", root],
+      [".rack", rack],
+    ] as const) {
+      for (const [name, value] of Object.entries(tokens)) {
+        assert.ok(
+          !value.includes(`var(${name})`),
+          `${block} ${name} refers to itself: ${value}`,
+        );
+      }
+    }
   });
 
   it("redefines every color token inside .rack", () => {

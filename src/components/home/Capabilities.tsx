@@ -4,6 +4,7 @@ import { ServiceGlyph } from "@/components/graphics/ServiceGlyphs";
 import { CyberButton } from "@/components/ui/CyberButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { contactHref } from "@/data/site-nav";
+import { Jack } from "@/components/ui/Jack";
 
 const areas = [
   {
@@ -89,7 +90,7 @@ export function Capabilities() {
               >
                 <span className="flex items-center justify-between text-signal">
                   <ServiceGlyph id={area.glyph} className="size-8" />
-                  <span aria-hidden="true" className="port port-idle" />
+                  <Jack />
                 </span>
                 <h3 className="mt-8 text-xl font-semibold tracking-tight text-foreground">
                   {area.title}

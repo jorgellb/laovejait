@@ -34,8 +34,7 @@
   --pair-brown-ink: #6a4429;
   --led-link: #3bd16f;
   --led-act: #f5a623;
-  --signal-dim: var(--signal-dim);
-  --spark-dim: var(--spark-dim);
+  --fault: #9b1c1c;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   /* Deja animar alturas hasta `auto` (acordeón de preguntas). */
   interpolate-size: allow-keywords;
@@ -55,6 +54,7 @@
   --border: rgba(247, 247, 242, 0.14);
   --border-lit: rgba(247, 247, 242, 0.5);
   --field-border: #6c7470;
+  --fault: #f28b82;
   --signal: #6fa3ec;
   --spark: #f08a45;
   --signal-dim: rgba(111, 163, 236, 0.14);
@@ -63,8 +63,6 @@
   --pair-orange-ink: #f08a45;
   --pair-green-ink: #4cc27a;
   --pair-brown-ink: #c9936a;
-  --signal-dim: var(--signal-dim);
-  --spark-dim: var(--spark-dim);
   background-color: var(--background);
   color: var(--foreground);
 }
@@ -114,8 +112,7 @@
   --color-pair-brown: var(--pair-brown);
   --color-led-link: var(--led-link);
   --color-led-act: var(--led-act);
-  --color-signal-dim: var(--signal-dim);
-  --color-spark-dim: var(--spark-dim);
+  --color-fault: var(--fault);
   --font-sans: var(--font-archivo);
   --font-mono: var(--font-martian);
 }
@@ -943,18 +940,6 @@ h4 {
     height: 0.5rem;
     border: 1px solid currentColor;
     background-color: currentColor;
-    box-shadow:
-      0 0 0 3px color-mix(in srgb, currentColor 14%, transparent),
-      0 0 12px color-mix(in srgb, currentColor 60%, transparent);
-  }
-
-  /* Piloto de tarjeta: apagado hasta que se apunta o se enfoca. */
-  .port-idle {
-    background-color: transparent;
-    box-shadow: none;
-    transition:
-      background-color 0.2s ease,
-      box-shadow 0.2s ease;
   }
 
   .section-seam {
@@ -966,50 +951,108 @@ h4 {
     background: var(--border);
   }
 
-  /* Campos de formulario: el borde se enciende al enfocar. */
+  /* Rótulo de rotuladora: cinta negra, letra clara. Dentro de un equipo se
+     invierte sola con los tokens. */
+  .label-tape {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    padding: 0.3rem 0.55rem;
+    background-color: var(--foreground);
+    color: var(--on-foreground);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    font-variation-settings: "wdth" 87.5;
+    line-height: 1.25;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Toma RJ45: hueco negro con su LED de enlace. El conector entra cuando
+     se apunta o se enfoca la tarjeta. Los LED solo se ven sobre negro. */
+  .jack {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+    overflow: hidden;
+    border: 1px solid var(--foreground);
+    background-color: var(--rack);
+  }
+
+  .jack::after {
+    content: "";
+    position: absolute;
+    top: 0.1rem;
+    right: 0.1rem;
+    width: 0.3rem;
+    height: 0.3rem;
+    background-color: color-mix(in srgb, var(--tape) 22%, var(--rack));
+    transition: background-color 0.2s steps(1, end);
+  }
+
+  .plug {
+    position: absolute;
+    inset-block: 0.22rem;
+    left: 0.08rem;
+    width: 0.4rem;
+    background-color: var(--layer, var(--tape));
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+  }
+
+  /* Campos de formulario: chapa clara con borde de 3:1; el foco es azul. */
   .field {
     width: 100%;
-    border: 1px solid var(--border);
-    background-color: #050a14;
+    border: 1px solid var(--field-border);
+    background-color: var(--background-raised);
     padding: 0.7rem 0.85rem;
     color: var(--foreground);
-    transition:
-      border-color 0.2s ease,
-      box-shadow 0.2s ease;
+    transition: border-color 0.2s ease;
+  }
+
+  .field::placeholder {
+    color: var(--muted);
   }
 
   .field:hover {
-    border-color: rgba(148, 163, 184, 0.32);
+    border-color: var(--foreground);
   }
 
   .field:focus-visible {
-    outline: none;
     border-color: var(--signal);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 14%, transparent);
+    outline-offset: 1px;
   }
 
   .field:user-invalid {
-    border-color: rgba(252, 165, 165, 0.7);
+    border-color: var(--fault);
   }
 
-  /* Tarjeta enlazada: se «enciende» al apuntarla. */
+  /* Tarjeta enlazada: chapa que se marca al apuntarla; lo que se mueve es
+     el conector que entra en su toma. */
   .card-link {
     position: relative;
     border: 1px solid var(--border);
     background-color: var(--background-panel);
     transition:
       border-color 0.25s ease,
-      background-color 0.25s ease,
-      translate 0.35s var(--ease-out);
+      background-color 0.25s ease;
   }
 
   .card-arrow {
     transition: translate 0.35s var(--ease-out);
   }
 
-  .card-link:focus-visible .port-idle {
-    background-color: currentColor;
-    box-shadow: 0 0 12px color-mix(in srgb, currentColor 60%, transparent);
+  .card-link:focus-visible .plug {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .card-link:focus-visible .jack::after {
+    background-color: var(--led-link);
   }
 
   @media (hover: hover) {
@@ -1018,9 +1061,13 @@ h4 {
       background-color: var(--background-raised);
     }
 
-    .card-link:hover .port-idle {
-      background-color: currentColor;
-      box-shadow: 0 0 12px color-mix(in srgb, currentColor 60%, transparent);
+    .card-link:hover .plug {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .card-link:hover .jack::after {
+      background-color: var(--led-link);
     }
 
     .card-link:hover .card-arrow {
@@ -1028,37 +1075,48 @@ h4 {
     }
   }
 
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .card-link:hover {
-      translate: 0 -3px;
+  @media (prefers-reduced-motion: no-preference) {
+    .plug {
+      translate: -0.6rem 0;
+      transition:
+        opacity 0.3s var(--ease-out),
+        translate 0.3s var(--ease-out);
     }
   }
 
   /* Botones: esquinas en bisel con el borde dibujado entero donde hay
      corner-shape; si no, el principal se recorta y los de contorno quedan
-     rectos (recortarlos cortaría su borde). */
+     rectos (recortarlos cortaría su borde). El principal lleva un LED que
+     se enciende al apuntarlo. */
   .btn {
     position: relative;
-    overflow: hidden;
-    isolation: isolate;
   }
 
   .btn-arrow {
     transition: translate 0.3s var(--ease-out);
   }
 
-  .btn-primary::after {
+  .btn-primary::before {
     content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    translate: -110% 0;
-    background: linear-gradient(
-      105deg,
-      transparent 30%,
-      rgba(255, 255, 255, 0.55) 50%,
-      transparent 70%
+    flex: none;
+    width: 0.4rem;
+    height: 0.4rem;
+    background-color: color-mix(
+      in srgb,
+      var(--on-foreground) 28%,
+      var(--foreground)
     );
+    transition: background-color 0.2s steps(1, end);
+  }
+
+  .btn-primary:focus-visible::before {
+    background-color: var(--led-link);
+  }
+
+  /* En un equipo el botón principal es claro: el LED usa el verde del par,
+     que sí se lee sobre claro. */
+  .rack .btn-primary:focus-visible::before {
+    background-color: var(--pair-green);
   }
 
   @media (hover: hover) {
@@ -1069,12 +1127,13 @@ h4 {
     .btn:hover .btn-arrow-down {
       translate: 0 2px;
     }
-  }
 
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .btn-primary:hover::after {
-      translate: 110% 0;
-      transition: translate 0.75s var(--ease-out);
+    .btn-primary:hover::before {
+      background-color: var(--led-link);
+    }
+
+    .rack .btn-primary:hover::before {
+      background-color: var(--pair-green);
     }
   }
 
@@ -1185,6 +1244,15 @@ details.faq[open]::details-content {
   }
 }
 
+@keyframes label-print {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 /* Encendido ligado al scroll. El piloto conmuta (steps), no se funde:
    así se lee como un interruptor. */
 @media (prefers-reduced-motion: no-preference) {
@@ -1237,6 +1305,13 @@ details.faq[open]::details-content {
       animation-timeline: view();
       animation-range: cover 5% cover 40%;
     }
+
+    /* La cinta sale de la rotuladora a saltos, como al imprimirse. */
+    .label-print {
+      animation: label-print auto steps(16, end) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 22%;
+    }
   }
 
   /* Arranque de la portada, por tiempo: primero la base, la IA al final. */
@@ -1267,12 +1342,20 @@ details.faq[open]::details-content {
     animation: fade-in 0.8s ease backwards;
     animation-delay: calc(450ms + var(--d, 0) * 120ms);
   }
+
+  /* La cinta de la cabecera se imprime al cargar, no al hacer scroll. */
+  .boot.label-print {
+    animation: label-print 600ms steps(16, end) backwards;
+    animation-delay: calc(80ms + var(--d, 0) * 90ms);
+    animation-timeline: auto;
+  }
 }
 
 /* Las animaciones ligadas al scroll no gastan fuera de pantalla y deben
    seguir el scroll siempre, aunque MotionGate pause la sección. */
 [data-motion="paused"] .reveal,
 [data-motion="paused"] .reveal-port,
+[data-motion="paused"] .label-print,
 [data-motion="paused"] .reveal-draw,
 [data-motion="paused"] .stack-unit,
 [data-motion="paused"] .stack-led,

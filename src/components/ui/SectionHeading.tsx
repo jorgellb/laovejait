@@ -8,7 +8,7 @@ type SectionHeadingProps = {
   id?: string;
 };
 
-/** Section label with a status light that switches on as it scrolls in. */
+/** Section label printed on label-maker tape as it scrolls in. */
 export function Eyebrow({
   children,
   className,
@@ -16,12 +16,7 @@ export function Eyebrow({
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <p className={cn("tech-label flex items-center gap-3", className)}>
-      <span aria-hidden="true" className="port reveal-port" />
-      {children}
-    </p>
-  );
+  return <p className={cn("label-tape label-print", className)}>{children}</p>;
 }
 
 export function SectionHeading({
@@ -36,7 +31,7 @@ export function SectionHeading({
       className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}
     >
       {eyebrow ? (
-        <Eyebrow className={cn("mb-5", align === "center" && "justify-center")}>
+        <Eyebrow className={cn("mb-5", align === "center" && "mx-auto")}>
           {eyebrow}
         </Eyebrow>
       ) : null}

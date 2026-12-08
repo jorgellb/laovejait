@@ -59,7 +59,7 @@ export function Navbar() {
         "sticky top-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300",
         compact || open
           ? "border-border bg-background/90 shadow-[0_14px_30px_-24px_rgba(18,20,22,0.55)]"
-          : "border-transparent bg-background/70",
+          : "border-transparent bg-background/90",
       )}
     >
       <a
@@ -80,7 +80,10 @@ export function Navbar() {
           onClick={close}
           scroll
         >
-          <span aria-hidden="true" className="grid size-8 grid-cols-2 gap-0.5">
+          <span
+            aria-hidden="true"
+            className="grid size-8 grid-cols-2 gap-0.5 bg-rack p-1"
+          >
             <span className="bg-pair-blue" />
             <span className="border border-pair-blue" />
             <span className="border border-pair-orange" />
@@ -349,7 +352,7 @@ function DesktopGroup({
       >
         <ul
           className={cn(
-            "grid gap-1 border border-border bg-background-secondary p-3 shadow-[0_18px_40px_rgba(0,0,0,0.45)]",
+            "grid gap-1 border border-border bg-background-panel p-3 shadow-[0_18px_36px_-20px_rgba(18,20,22,0.45)]",
             columns,
           )}
         >

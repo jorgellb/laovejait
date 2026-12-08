@@ -12,6 +12,7 @@ import {
 import { documentMetadata } from "@/lib/metadata";
 import { getIaSector } from "@/data/ia-sectors";
 import { serviceQueryMap } from "@/data/site-nav";
+import { Jack } from "@/components/ui/Jack";
 
 export const metadata: Metadata = {
   ...documentMetadata(
@@ -92,7 +93,7 @@ export default async function ContactPage({
               >
                 <span className="flex items-center justify-between">
                   <span className="tech-label">{channel.label}</span>
-                  <span aria-hidden="true" className="port port-idle" />
+                  <Jack />
                 </span>
                 <span className="flex items-baseline justify-between gap-3 text-base font-medium text-foreground">
                   {channel.value}

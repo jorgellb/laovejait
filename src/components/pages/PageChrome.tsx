@@ -8,6 +8,7 @@ import { Eyebrow } from "@/components/ui/SectionHeading";
 import { relatedByPage } from "@/data/site-nav";
 import type { FaqItem } from "@/data/faqs";
 import { cn } from "@/lib/utils";
+import { Jack } from "@/components/ui/Jack";
 
 const step = (d: number) => ({ "--d": d }) as React.CSSProperties;
 
@@ -112,10 +113,7 @@ export function RelatedSystems({ path }: { path: string }) {
                 style={{ "--i": index % 3 } as React.CSSProperties}
               >
                 <span className="flex items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="port port-idle text-signal"
-                  />
+                  <Jack />
                   {item.label}
                 </span>
                 <span
