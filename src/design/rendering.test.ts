@@ -28,7 +28,7 @@ function underBlack(hex: string, opacity: number): string {
 }
 
 describe("lo que ve el visitante", () => {
-  it("lets display classes narrow their headlines", () => {
+  it("lets display classes set their own headline width", () => {
     const headingDefault = (rule: { selector: string; body: string }) =>
       /^h1\s*,\s*h2\s*,\s*h3\s*,\s*h4$/.test(rule.selector) &&
       rule.body.includes("font-variation-settings");
@@ -43,23 +43,6 @@ describe("lo que ve el visitante", () => {
       !cssRules(layered.outside).some(headingDefault),
       "una regla h1–h4 fuera de capa gana a .display-hero",
     );
-  });
-
-  it("sizes the page cable in rem, like the content it runs beside", () => {
-    const { blocks } = atRuleBlocks(css, /@media\s*\(min-width:[^)]*\)\s*\{/g);
-    const cable = blocks.filter((block) =>
-      cssRules(block.body).some(
-        (rule) =>
-          rule.selector === ".page-cable" &&
-          /(?<![-\w])left\s*:/.test(rule.body),
-      ),
-    );
-    assert.equal(cable.length, 1);
-    assert.match(cable[0].prelude, /min-width:\s*[\d.]+rem/);
-    for (const rule of cssRules(cable[0].body)) {
-      const left = rule.body.match(/(?<![-\w])left\s*:([^;]*)/)?.[1];
-      if (left) assert.doesNotMatch(left, /px/, `${rule.selector}: ${left}`);
-    }
   });
 
   it("keeps sector-card text readable over its picture", () => {
@@ -84,13 +67,13 @@ describe("lo que ve el visitante", () => {
     }
   });
 
-  it("re-scopes the tokens wherever equipment black is painted", () => {
+  it("re-scopes the tokens wherever night is painted", () => {
     const offenders: string[] = [];
     for (const file of tsxFiles(src)) {
       for (const match of readFileSync(file, "utf8").matchAll(
-        /"([^"]*\bbg-rack\b[^"]*)"/g,
+        /"([^"]*\bbg-noche\b[^"]*)"/g,
       )) {
-        if (!/(^|\s)rack(\s|$)/.test(match[1])) {
+        if (!/(^|\s)noche(\s|$)/.test(match[1])) {
           offenders.push(`${relative(src, file)}: "${match[1]}"`);
         }
       }
@@ -111,19 +94,15 @@ describe("lo que ve el visitante", () => {
     assert.match(rule.body, /filter:\s*none/);
   });
 
-  it("keeps a focus ring on the clipped primary button in forced-colors mode", () => {
-    // Sin corner-shape el botón se recorta con clip-path y el foco se pinta
-    // con box-shadow, que el modo de alto contraste elimina: hace falta un
-    // contorno real (transparente fuera de ese modo) dibujado por dentro.
-    const { blocks } = atRuleBlocks(
-      css,
-      /@supports\s+not\s*\(corner-shape:\s*bevel\)\s*\{/g,
-    );
-    const rule = blocks
-      .flatMap((block) => cssRules(block.body))
-      .find((candidate) => candidate.selector === ".btn-primary:focus-visible");
-    assert.ok(rule, "falta .btn-primary:focus-visible sin corner-shape");
-    assert.match(rule.body, /outline:\s*\d+px\s+solid\s+transparent/);
-    assert.match(rule.body, /outline-offset:\s*-\d+px/);
+  it("never takes the focus outline away from buttons and links", () => {
+    // El contorno global de :focus-visible es el único indicador que
+    // sobrevive al modo de alto contraste: ningún botón ni enlace lo quita.
+    const offenders = cssRules(css)
+      .filter((rule) =>
+        /\.(btn|card-link|eyebrow)\b|(^|,)\s*a\b/.test(rule.selector),
+      )
+      .filter((rule) => /outline\s*:\s*(none|0)\b/.test(rule.body))
+      .map((rule) => rule.selector);
+    assert.deepEqual(offenders, []);
   });
 });

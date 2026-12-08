@@ -1,18 +1,22 @@
 import { SectionFrame } from "@/components/graphics/SectionFrame";
-import { DefenceDepth } from "@/components/graphics/system-diagrams";
+import { SecurityStack } from "@/components/graphics/SecurityStack";
 import { CyberButton } from "@/components/ui/CyberButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function SecurityTeaser() {
   return (
-    <SectionFrame id="ciberseguridad" className="scroll-mt-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
-        <div className="mx-auto w-full max-w-xs lg:order-2">
-          <DefenceDepth />
+    <SectionFrame
+      id="ciberseguridad"
+      layer="seguridad"
+      className="scroll-mt-28"
+    >
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div className="mx-auto w-full max-w-xl lg:order-2">
+          <SecurityStack />
         </div>
         <div className="lg:order-1">
           <SectionHeading
-            eyebrow="SEGURIDAD"
+            eyebrow="Seguridad"
             title="Capas visibles. Recuperación real."
             description="Identidad, perímetro, puesto, datos y copias que se pueden restaurar. El tráfico esperado pasa; lo que no debe, se detiene. El detalle está en la página de ciberseguridad."
           />

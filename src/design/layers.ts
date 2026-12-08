@@ -1,4 +1,4 @@
-/** Capas de servicio. Cada una sigue un par del código T568B. */
+/** Capas de servicio. Cada una tiene su pastel en la carta. */
 export type Layer = "infra" | "redes" | "seguridad" | "datos";
 
 export const layers: readonly Layer[] = [
@@ -13,4 +13,12 @@ export const layerNames: Record<Layer, string> = {
   redes: "Redes",
   seguridad: "Ciberseguridad",
   datos: "Datos e IA",
+};
+
+/** Pastel de cada capa: calima, vidrio de mar, amatista y salina. */
+export const layerPastel: Record<Layer, string> = {
+  infra: "calima",
+  redes: "vidrio",
+  seguridad: "amatista",
+  datos: "salina",
 };

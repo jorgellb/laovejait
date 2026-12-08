@@ -52,7 +52,7 @@ export function SectorCardMedia({
       data-layer="datos"
       className={cn(
         "relative aspect-video overflow-hidden",
-        sector.image.src ? "duotone" : "rack",
+        sector.image.src ? "duotone" : "noche",
       )}
     >
       {sector.image.src ? (

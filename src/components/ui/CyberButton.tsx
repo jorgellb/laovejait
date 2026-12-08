@@ -16,12 +16,12 @@ type CyberButtonProps = {
 
 function variantClass(variant: Variant): string {
   if (variant === "primary") {
-    return "btn-primary border border-foreground bg-foreground text-on-foreground hover:bg-foreground/85";
+    return "btn-primary bg-foreground text-on-foreground shadow-[0_10px_24px_-14px_rgba(20,25,37,0.7)] hover:bg-foreground/90";
   }
   if (variant === "secondary") {
-    return "border border-signal/55 bg-signal/[0.03] text-signal hover:border-signal hover:bg-signal/10";
+    return "border border-border-lit bg-background-panel text-foreground hover:border-foreground";
   }
-  return "border border-border bg-transparent text-foreground hover:border-signal/60 hover:text-signal";
+  return "border border-transparent bg-transparent text-foreground hover:border-border-lit";
 }
 
 /** The arrow says where the link goes: another page, further down, or another site. */
@@ -52,7 +52,7 @@ export function CyberButton({
   ...rest
 }: CyberButtonProps) {
   const styles = cn(
-    "btn inline-flex items-center justify-center gap-2.5 px-5 py-3 sm:whitespace-nowrap font-mono text-[0.72rem] font-medium tracking-[0.16em] uppercase transition-[background-color,border-color,color,box-shadow] duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60",
+    "btn inline-flex items-center justify-center gap-3 px-5 py-3 sm:whitespace-nowrap text-[0.95rem] font-medium tracking-[-0.005em] transition-[background-color,border-color,color,box-shadow] duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60",
     variantClass(variant),
     className,
   );

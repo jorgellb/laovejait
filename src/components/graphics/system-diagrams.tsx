@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Screws } from "@/components/ui/Screws";
-import type { Layer } from "@/design/layers";
+import { layerNames, type Layer } from "@/design/layers";
 
 function Grid({
   width,
@@ -119,18 +118,21 @@ export function DiagramFigure({
   return (
     <figure
       className={cn(
-        "rack relative border border-rack shadow-[0_24px_48px_-30px_rgba(18,20,22,0.7)]",
+        "noche relative overflow-hidden rounded-[1.5rem] shadow-(--shadow-lift)",
         className,
       )}
     >
-      <Screws />
-      <p className="border-b border-border px-8 py-2.5">
-        <span className="inline-flex bg-foreground px-2 py-1 font-mono text-[0.6rem] tracking-[0.14em] text-on-foreground uppercase">
-          {title}
+      <p className="flex items-center justify-between gap-4 border-b border-border px-6 py-3">
+        <span className="eyebrow">{title}</span>
+        <span aria-hidden="true" className="flex gap-1.5">
+          <span className="size-2 rounded-full bg-calima" />
+          <span className="size-2 rounded-full bg-vidrio" />
+          <span className="size-2 rounded-full bg-amatista" />
+          <span className="size-2 rounded-full bg-salina" />
         </span>
       </p>
       <div className="p-3 sm:p-4">{children}</div>
-      <figcaption className="border-t border-border px-8 py-3 text-sm text-pretty text-muted">
+      <figcaption className="border-t border-border px-6 py-3.5 text-sm text-pretty text-muted">
         {caption}
       </figcaption>
     </figure>
@@ -193,6 +195,7 @@ export function SystemStack({ className }: { className?: string }) {
               y={y}
               width={292}
               height={36}
+              rx={10}
               className={gate ? "arch-gate" : "arch-block"}
             />
             <circle
@@ -232,20 +235,22 @@ export function SystemStack({ className }: { className?: string }) {
             >
               {label}
             </text>
-            {[0, 1, 2, 3].map((port) => (
-              <rect
-                className="stroke-muted"
-                key={port}
-                x={276 + port * 13}
-                y={y + 13}
-                width={8}
-                height={10}
-                fill="none"
-
-                strokeWidth="0.8"
-                opacity="0.45"
-              />
-            ))}
+            <rect
+              x={238}
+              y={y + 10}
+              width={86}
+              height={16}
+              rx={8}
+              className="fill-layer"
+            />
+            <text
+              x={281}
+              y={y + 20.5}
+              textAnchor="middle"
+              className="stack-tag"
+            >
+              {layerNames[layer]}
+            </text>
           </g>
         );
       })}
@@ -448,62 +453,6 @@ export function InfraTopology({ className }: { className?: string }) {
         label="WAREHOUSE"
         sub="VPN · CLOUD"
       />
-    </svg>
-  );
-}
-
-export function DefenceDepth({ className }: { className?: string }) {
-  const layers = [
-    "INTERNET",
-    "EDGE FIREWALL",
-    "IDENTITY + MFA",
-    "NETWORK SEGMENTATION",
-    "ENDPOINT",
-    "APPLICATION",
-    "DATA",
-    "BACKUP",
-  ];
-  return (
-    <svg
-      className={cn("arch-canvas h-auto w-full text-signal", className)}
-      viewBox="0 0 280 510"
-      role="img"
-      aria-labelledby="defence-title defence-desc"
-    >
-      <title id="defence-title">Defensa en profundidad</title>
-      <desc id="defence-desc">
-        Un tráfico esperado atraviesa las capas. Un evento no autorizado se
-        detiene en el perímetro.
-      </desc>
-      <Grid width={280} height={510} />
-      <Connector d="M 80 28 V 470" />
-      <circle
-        cx="80"
-        cy="28"
-        r="4"
-
-        className="packet-ok fill-signal"
-        aria-hidden="true"
-      />
-      <circle
-        cx="200"
-        cy="28"
-        r="4"
-        fill="#f87171"
-        className="packet-block"
-        aria-hidden="true"
-      />
-      {layers.map((label, index) => (
-        <Block
-          key={label}
-          x={46}
-          y={18 + index * 60}
-          w={188}
-          h={40}
-          label={label}
-          gate={label.includes("FIREWALL") || label.includes("MFA")}
-        />
-      ))}
     </svg>
   );
 }

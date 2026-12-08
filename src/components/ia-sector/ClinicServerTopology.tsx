@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { rackColors } from "@/design/rack-colors";
+import { nocheColors } from "@/design/noche-colors";
 
 /**
  * Animated topology of the systems layer of VeodarDental inside one clinic.
@@ -13,12 +13,12 @@ import { rackColors } from "@/design/rack-colors";
  * - the internet uplink drops every cycle and the clinic keeps working.
  */
 
-// Siempre se pinta dentro de un equipo negro: colores del rack.
-const SIGNAL = rackColors.signal;
-const SPARK = rackColors.spark;
-const MUTED = rackColors.muted;
-const FG = rackColors.foreground;
-const PANEL = rackColors.panel;
+// Siempre se pinta sobre una lámina de noche: colores de .noche.
+const SIGNAL = nocheColors.signal;
+const SPARK = nocheColors.spark;
+const MUTED = nocheColors.muted;
+const FG = nocheColors.foreground;
+const PANEL = nocheColors.panel;
 
 type Tone = "signal" | "spark";
 

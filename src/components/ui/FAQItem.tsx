@@ -12,9 +12,17 @@ export function FAQItem({
           <span className="text-pretty">{question}</span>
           <span
             aria-hidden="true"
-            className="grid size-6 flex-none place-items-center border border-foreground font-mono text-foreground transition-[rotate,background-color,color] duration-300 group-open:rotate-45 group-open:bg-foreground group-open:text-on-foreground"
+            className="grid size-7 flex-none place-items-center rounded-full bg-calima text-tinta transition-[rotate,background-color,color] duration-300 group-open:rotate-45 group-open:bg-foreground group-open:text-on-foreground"
           >
-            +
+            <svg viewBox="0 0 12 12" className="size-3">
+              <path
+                d="M6 1v10M1 6h10"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
           </span>
         </span>
       </summary>

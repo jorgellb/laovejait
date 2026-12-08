@@ -12,7 +12,7 @@ import {
 import { documentMetadata } from "@/lib/metadata";
 import { getIaSector } from "@/data/ia-sectors";
 import { serviceQueryMap } from "@/data/site-nav";
-import { Jack } from "@/components/ui/Jack";
+import { RegMark } from "@/components/ui/RegMark";
 
 export const metadata: Metadata = {
   ...documentMetadata(
@@ -93,7 +93,7 @@ export default async function ContactPage({
               >
                 <span className="flex items-center justify-between">
                   <span className="tech-label">{channel.label}</span>
-                  <Jack />
+                  <RegMark />
                 </span>
                 <span className="flex items-baseline justify-between gap-3 text-base font-medium text-foreground">
                   {channel.value}
@@ -103,7 +103,7 @@ export default async function ContactPage({
                 </span>
               </a>
             ))}
-            <p className="flex flex-col gap-3 border border-border p-5">
+            <p className="flex flex-col gap-3 rounded-[1.25rem] border border-dashed border-border-lit p-5">
               <span className="tech-label text-muted">Oficina</span>
               <span className="text-base text-foreground">
                 {formatPostalAddress()}

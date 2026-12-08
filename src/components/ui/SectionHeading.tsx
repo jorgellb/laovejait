@@ -8,7 +8,7 @@ type SectionHeadingProps = {
   id?: string;
 };
 
-/** Section label printed on label-maker tape as it scrolls in. */
+/** Rótulo de sección: pastilla en el pastel de su capa. */
 export function Eyebrow({
   children,
   className,
@@ -16,7 +16,7 @@ export function Eyebrow({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <p className={cn("label-tape label-print", className)}>{children}</p>;
+  return <p className={cn("eyebrow", className)}>{children}</p>;
 }
 
 export function SectionHeading({

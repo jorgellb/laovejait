@@ -9,12 +9,11 @@ export function AIArchitecture() {
     <SectionFrame
       id="inteligencia-artificial"
       aliasId="ia"
-      tone="panel"
       className="scroll-mt-28"
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="INTELIGENCIA ARTIFICIAL"
+          eyebrow="Inteligencia artificial"
           title="La IA debe trabajar con el conocimiento de tu empresa."
           description="Un modelo genérico no conoce tus tarifas ni tus excepciones. El valor está en consultar fuentes reales, asistir a personas y ejecutar solo dentro de límites."
         />

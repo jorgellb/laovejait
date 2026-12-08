@@ -18,7 +18,7 @@ export function SectorPreview() {
     .sort((a, b) => a.hubOrder - b.hubOrder);
 
   return (
-    <SectionFrame tone="panel">
+    <SectionFrame tone="plate">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="IA por sector"

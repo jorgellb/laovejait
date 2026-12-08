@@ -9,8 +9,6 @@ import { Interconnect } from "@/components/home/Interconnect";
 import { Process } from "@/components/home/Process";
 import { SectorPreview } from "@/components/home/SectorPreview";
 import { SecurityTeaser } from "@/components/home/SecurityTeaser";
-import { TrustBar } from "@/components/home/TrustBar";
-import { PageCable } from "@/components/layout/PageCable";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteUrl } from "@/config/company";
 import { homeFaqs } from "@/data/faqs";
@@ -26,18 +24,15 @@ export default function HomePage() {
     <>
       <JsonLd data={homeGraph(homeFaqs)} />
       <Hero />
-      <PageCable>
-        <TrustBar />
-        <Capabilities />
-        <Interconnect />
-        <AIArchitecture />
-        <SectorPreview />
-        <SecurityTeaser />
-        <Coverage />
-        <Process />
-        <FAQ items={homeFaqs} />
-        <FinalCTA origen="/" cta="home-final" />
-      </PageCable>
+      <Capabilities />
+      <Interconnect />
+      <AIArchitecture />
+      <SectorPreview />
+      <SecurityTeaser />
+      <Coverage />
+      <Process />
+      <FAQ items={homeFaqs} />
+      <FinalCTA origen="/" cta="home-final" />
     </>
   );
 }

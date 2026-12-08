@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Martian_Mono } from "next/font/google";
+import { Fragment_Mono, Mona_Sans } from "next/font/google";
 import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -9,22 +9,22 @@ import { rootMetadata } from "@/lib/metadata";
 import { siteGraph } from "@/lib/schema";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const mona = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin"],
   axes: ["wdth"],
 });
 
-const martianMono = Martian_Mono({
-  variable: "--font-martian",
+const fragment = Fragment_Mono({
+  variable: "--font-fragment",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: "400",
 });
 
 export const metadata: Metadata = rootMetadata;
 
 export const viewport: Viewport = {
-  themeColor: "#cdd1ce",
+  themeColor: "#f4f5f8",
   width: "device-width",
   initialScale: 1,
 };
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es-ES"
       data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${martianMono.variable} h-full scroll-pt-28 antialiased`}
+      className={`${mona.variable} ${fragment.variable} h-full scroll-pt-28 antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
         <noscript>

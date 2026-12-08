@@ -26,7 +26,7 @@ export function MunicipalityMap({
     municipality.layout === "gallardos-corridor";
 
   return (
-    <figure className={cn("rack border border-border", className)}>
+    <figure className={cn("noche border border-border", className)}>
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
         <p className="tech-label">{municipality.mapLabel}</p>
         <p className="hidden font-mono text-[0.58rem] tracking-[0.14em] text-muted sm:block">
@@ -76,7 +76,7 @@ export function MunicipalityMap({
         <div className="pointer-events-none absolute inset-0 scanline" />
         <div className="pointer-events-none absolute inset-0 hud-scan" />
         {municipality.layout === "bedar-scan" ? <BedarSweep /> : null}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-rack/75 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-noche/75 via-transparent to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-between px-3 py-2 font-mono text-[0.58rem] tracking-[0.16em] text-signal/80">
           <span>NODE_{municipality.slug.replace(/-/g, "_").toUpperCase()}</span>
           <span>Z{zoom}</span>

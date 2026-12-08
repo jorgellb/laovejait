@@ -9,7 +9,7 @@ import { municipalities } from "@/data/municipalities";
 
 export function Coverage() {
   return (
-    <SectionFrame id="cobertura" tone="panel" className="scroll-mt-28">
+    <SectionFrame id="cobertura" tone="plate" className="scroll-mt-28">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="COBERTURA"

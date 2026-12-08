@@ -343,7 +343,7 @@ export function DossierOffice({
               as="li"
               index={index}
               layout={layout}
-              className="rack border border-border p-4"
+              className="noche border border-border p-4"
             >
               <p className="font-mono text-[0.62rem] tracking-[0.16em] text-signal">
                 PUESTO {String(index + 1).padStart(2, "0")}

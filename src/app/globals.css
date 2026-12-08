@@ -1,93 +1,100 @@
 @import "tailwindcss";
 
 :root {
-  /* Armario de comunicaciones: chapa gris claro (RAL 7035). */
-  --background: #cdd1ce;
-  --background-secondary: #e2e5e2;
-  --background-elevated: #eaedea;
-  --background-panel: #e2e5e2;
-  --background-raised: #f0f2f0;
-  --foreground: #121416;
-  --on-foreground: #f7f7f2;
-  --muted: #454b48;
-  --border: rgba(18, 20, 22, 0.16);
-  --border-lit: rgba(18, 20, 22, 0.55);
-  --field-border: #7d8480;
-  /* Acentos de interfaz: enlaces y foco (azul) y apoyo (naranja). */
-  --signal: #1f4f93;
-  --spark: #8a3c0c;
-  --signal-dim: rgba(31, 79, 147, 0.1);
-  --spark-dim: rgba(138, 60, 12, 0.1);
-  /* Materiales fijos. */
-  --tape: #f7f7f2;
-  --rack: #121416;
-  --rack-2: #1e2225;
-  /* Código T568B: un par por capa de servicio. Los vivos van sobre negro;
-     las variantes «ink» son las que se leen sobre el gris. */
-  --pair-blue: #2c64b0;
-  --pair-orange: #e2702b;
-  --pair-green: #2e9455;
-  --pair-brown: #8a5a38;
-  --pair-blue-ink: #1f4f93;
-  --pair-orange-ink: #8a3c0c;
-  --pair-green-ink: #175f33;
-  --pair-brown-ink: #6a4429;
-  --led-link: #3bd16f;
-  --led-act: #f5a623;
-  /* LED apagado: solo se ve sobre negro, igual que los encendidos. */
-  --led-off: color-mix(in srgb, var(--tape) 22%, var(--rack));
-  --fault: #9b1c1c;
+  /* Carta del Levante: porcelana fría, tinta de basalto y los pasteles del
+     paisaje (calima, vidrio de mar, amatista de Cabo de Gata y salinas). */
+  --background: #f4f5f8;
+  --background-secondary: #ebeef4;
+  --background-elevated: #ffffff;
+  --background-panel: #ffffff;
+  --background-raised: #f9fafc;
+  --foreground: #141925;
+  --on-foreground: #f4f5f8;
+  --muted: #4a5164;
+  --border: rgba(20, 25, 37, 0.1);
+  --border-lit: rgba(20, 25, 37, 0.26);
+  --field-border: #868c9c;
+  --signal: #3343b8;
+  --spark: #a12f52;
+  --signal-dim: rgba(51, 67, 184, 0.1);
+  --spark-dim: rgba(161, 47, 82, 0.1);
+  --fault: #a11d2b;
+  /* Pasteles: superficies, rellenos y trazos. Lo que se lee encima es tinta,
+     nunca pastel. */
+  --calima: #c9d7f6;
+  --vidrio: #bfe7d7;
+  --amatista: #ddd1f6;
+  --salina: #f6cdd6;
+  --albero: #f5e6a6;
+  /* Variantes «ink»: el mismo tono, oscuro para leerse como texto. */
+  --calima-ink: #24438a;
+  --vidrio-ink: #145c46;
+  --amatista-ink: #53349a;
+  --salina-ink: #932a4a;
+  /* Tinta fija: no cambia en las láminas de noche (texto sobre pastel). */
+  --tinta: #141925;
+  --noche: #11141e;
+  --noche-2: #191d2b;
+  --shadow-soft:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 1px 2px rgba(20, 25, 37, 0.05),
+    0 22px 44px -30px rgba(20, 25, 37, 0.3);
+  --shadow-lift:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 2px 6px rgba(20, 25, 37, 0.06),
+    0 34px 60px -32px rgba(20, 25, 37, 0.38);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
   /* Deja animar alturas hasta `auto` (acordeón de preguntas). */
   interpolate-size: allow-keywords;
 }
 
-/* Equipo negro dentro del armario: los mismos tokens, invertidos. Todo lo
-   que va dentro (diagramas, pie, panel de parcheo) se adapta solo. */
-.rack {
-  --background: #121416;
-  --background-secondary: #1e2225;
-  --background-elevated: #24292c;
-  --background-panel: #1e2225;
-  --background-raised: #2a2f33;
-  --foreground: #f7f7f2;
-  --on-foreground: #121416;
-  --muted: #9aa29e;
-  --border: rgba(247, 247, 242, 0.14);
-  --border-lit: rgba(247, 247, 242, 0.5);
-  --field-border: #6c7470;
-  --fault: #f28b82;
-  --signal: #6fa3ec;
-  --spark: #f08a45;
-  --signal-dim: rgba(111, 163, 236, 0.14);
-  --spark-dim: rgba(240, 138, 69, 0.14);
-  --pair-blue-ink: #6fa3ec;
-  --pair-orange-ink: #f08a45;
-  --pair-green-ink: #4cc27a;
-  --pair-brown-ink: #c9936a;
+/* Lámina de noche: los mismos tokens, invertidos. Los pasteles no cambian:
+   sobre la noche brillan y sirven también como texto. */
+.noche {
+  --background: #11141e;
+  --background-secondary: #161a27;
+  --background-elevated: #1e2333;
+  --background-panel: #191d2b;
+  --background-raised: #222839;
+  --foreground: #eef0f7;
+  --on-foreground: #11141e;
+  --muted: #a4aabd;
+  --border: rgba(238, 240, 247, 0.12);
+  --border-lit: rgba(238, 240, 247, 0.38);
+  --field-border: #737a94;
+  --signal: #a9b8ff;
+  --spark: #ff9db7;
+  --signal-dim: rgba(169, 184, 255, 0.14);
+  --spark-dim: rgba(255, 157, 183, 0.14);
+  --fault: #ff9a9a;
+  --calima-ink: #c9d7f6;
+  --vidrio-ink: #bfe7d7;
+  --amatista-ink: #ddd1f6;
+  --salina-ink: #f6cdd6;
+  --shadow-soft: 0 24px 48px -30px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 34px 60px -30px rgba(0, 0, 0, 0.75);
   background-color: var(--background);
   color: var(--foreground);
 }
 
-/* Capa de servicio de un elemento: color vivo y su variante legible. */
+/* Capa de servicio de un elemento: su pastel y su tinta legible. */
 [data-layer="infra"] {
-  --layer: var(--pair-blue);
-  --layer-ink: var(--pair-blue-ink);
+  --layer: var(--calima);
+  --layer-ink: var(--calima-ink);
 }
 
 [data-layer="redes"] {
-  --layer: var(--pair-orange);
-  --layer-ink: var(--pair-orange-ink);
+  --layer: var(--vidrio);
+  --layer-ink: var(--vidrio-ink);
 }
 
 [data-layer="seguridad"] {
-  --layer: var(--pair-green);
-  --layer-ink: var(--pair-green-ink);
+  --layer: var(--amatista);
+  --layer-ink: var(--amatista-ink);
 }
 
 [data-layer="datos"] {
-  --layer: var(--pair-brown);
-  --layer-ink: var(--pair-brown-ink);
+  --layer: var(--salina);
+  --layer-ink: var(--salina-ink);
 }
 
 @theme inline {
@@ -100,23 +107,28 @@
   --color-on-foreground: var(--on-foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-lit: var(--border-lit);
   --color-signal: var(--signal);
   --color-spark: var(--spark);
   --color-signal-dim: var(--signal-dim);
   --color-spark-dim: var(--spark-dim);
-  --color-tape: var(--tape);
-  --color-rack: var(--rack);
+  --color-fault: var(--fault);
+  --color-calima: var(--calima);
+  --color-vidrio: var(--vidrio);
+  --color-amatista: var(--amatista);
+  --color-salina: var(--salina);
+  --color-albero: var(--albero);
+  --color-calima-ink: var(--calima-ink);
+  --color-vidrio-ink: var(--vidrio-ink);
+  --color-amatista-ink: var(--amatista-ink);
+  --color-salina-ink: var(--salina-ink);
+  --color-tinta: var(--tinta);
+  --color-noche: var(--noche);
+  --color-noche-2: var(--noche-2);
   --color-layer: var(--layer);
   --color-layer-ink: var(--layer-ink);
-  --color-pair-blue: var(--pair-blue);
-  --color-pair-orange: var(--pair-orange);
-  --color-pair-green: var(--pair-green);
-  --color-pair-brown: var(--pair-brown);
-  --color-led-link: var(--led-link);
-  --color-led-act: var(--led-act);
-  --color-fault: var(--fault);
-  --font-sans: var(--font-archivo);
-  --font-mono: var(--font-martian);
+  --font-sans: var(--font-mona);
+  --font-mono: var(--font-fragment);
 }
 
 html {
@@ -132,45 +144,12 @@ body {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.65;
-}
-
-/* Puerta perforada del armario: punteado muy tenue que se desvanece hacia
-   abajo. Da textura a la chapa sin competir con el texto. */
-body::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(
-    circle,
-    rgba(18, 20, 22, 0.07) 1px,
-    transparent 1.4px
-  );
-  background-size: 14px 14px;
-  mask-image: radial-gradient(
-    ellipse 120% 90% at 50% 0%,
-    #000 35%,
-    rgba(0, 0, 0, 0.35) 75%,
-    transparent 100%
-  );
-}
-
-/* Grano de pintura en polvo: quita el aspecto plano de la chapa. */
-body::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.035;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-feature-settings: "ss01", "cv11";
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--signal) 24%, transparent);
-  color: var(--foreground);
+  background: var(--albero);
+  color: var(--tinta);
 }
 
 :focus-visible {
@@ -178,25 +157,22 @@ body::after {
   outline-offset: 3px;
 }
 
-/* Ilustraciones en duotono: la imagen en grises se multiplica sobre el
-   color de su capa, así los fondos quedan negros y los trazos teñidos. Va
-   fuera de las capas de Tailwind para ganar a cualquier bg-* del contenedor. */
+/* Ilustraciones impresas en el pastel de su capa: la imagen se invierte a
+   trazo oscuro sobre blanco y se multiplica sobre el pastel, como una
+   lámina de una sola tinta. Va fuera de las capas de Tailwind para ganar a
+   cualquier bg-* del contenedor. */
 .duotone {
   isolation: isolate;
-  background-color: color-mix(
-    in oklab,
-    var(--layer, var(--pair-blue)) 32%,
-    #f7f7f2
-  );
+  background-color: var(--layer, var(--calima));
 }
 
 .duotone img {
-  filter: grayscale(1) contrast(1.15);
+  filter: grayscale(1) invert(1) contrast(1.25) brightness(1.05);
   mix-blend-mode: multiply;
 }
 
-/* Con colores forzados el fondo pasa a ser el del sistema (negro en un tema
-   oscuro) y multiplicar sobre él dejaría la ilustración en negro. */
+/* Con colores forzados el fondo pasa a ser el del sistema y multiplicar
+   sobre él podría dejar la ilustración en negro. */
 @media (forced-colors: active) {
   .duotone img {
     filter: none;
@@ -204,88 +180,23 @@ body::after {
   }
 }
 
-/* Tornillo de chapa: cabeza redonda con la ranura en diagonal. */
-.screw {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1px solid var(--border-lit);
-  background: linear-gradient(
-    135deg,
-    transparent 42%,
-    var(--border-lit) 42% 58%,
-    transparent 58%
-  );
-  pointer-events: none;
-}
-
-.corner-frame {
-  position: relative;
-}
-
-.corner-frame::before,
-.corner-frame::after {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border-color: color-mix(in srgb, var(--signal) 55%, transparent);
-  border-style: solid;
-  pointer-events: none;
-}
-
-.corner-frame::before {
-  top: 0;
-  left: 0;
-  border-width: 1px 0 0 1px;
-}
-
-.corner-frame::after {
-  right: 0;
-  bottom: 0;
-  border-width: 0 1px 1px 0;
-}
-
 .tech-label {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-variation-settings: "wdth" 87.5;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* Titulares del oficio: Archivo estrecha, como la rotulación de un equipo.
-   Va en la capa base para que .display-hero y .display-section (y cualquier
-   utilidad) puedan estrecharla más. */
+/* Titulares: Mona Sans ancha, como la rotulación de una carta. Va en la capa
+   base para que .display-hero y .display-section la ajusten. */
 @layer base {
   h1,
   h2,
   h3,
   h4 {
-    font-variation-settings: "wdth" 80;
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 42s linear infinite;
-}
-
-.marquee-track:hover,
-.marquee-track:focus-within {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
+    font-variation-settings: "wdth" 104;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -442,7 +353,7 @@ body::after {
   stroke: var(--muted);
 }
 .vlan-iot {
-  stroke: #67e8f9;
+  stroke: var(--vidrio-ink);
 }
 
 /* Los círculos parten de su cx/cy (inicio del conector); en SVG los px
@@ -630,7 +541,6 @@ body::after {
     scroll-behavior: auto;
   }
 
-  .marquee-track,
   .pulse-dot,
   .flow-line,
   .flow-line-slow,
@@ -917,28 +827,28 @@ body::after {
   }
 }
 
-/* ══ Sistema visual «encendido» ═══════════════════════════════════════
-   Cada sección se enciende al entrar: el piloto de su etiqueta se ilumina
-   y el contenido sube. El estado por defecto es siempre el final (piloto
-   encendido, contenido visible): sin animaciones ligadas al scroll o con
-   movimiento reducido, la página se ve completa desde el principio. */
+/* ══ Sistema «Carta del Levante» ═════════════════════════════════════
+   Vocabulario de movimiento: el trazo se dibuja, la plancha pastel entra en
+   registro y los nodos se encienden. El estado por defecto es siempre el
+   final: sin animaciones ligadas al scroll o con movimiento reducido, la
+   página se ve completa desde el principio. */
 
 @layer components {
   .display-hero {
-    font-size: clamp(2.4rem, 1.1rem + 3.3vw, 3.9rem);
-    font-variation-settings: "wdth" 72;
-    font-weight: 760;
-    line-height: 0.96;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.45rem, 0.95rem + 4.1vw, 4.85rem);
+    font-variation-settings: "wdth" 112;
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.042em;
     text-wrap: balance;
   }
 
   .display-section {
-    font-size: clamp(2rem, 1.45rem + 2.1vw, 3.25rem);
-    font-variation-settings: "wdth" 72;
-    font-weight: 760;
+    font-size: clamp(2rem, 1.2rem + 2.3vw, 3.2rem);
+    font-variation-settings: "wdth" 110;
+    font-weight: 600;
     line-height: 1.04;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.036em;
     text-wrap: balance;
   }
 
@@ -949,86 +859,76 @@ body::after {
     text-wrap: pretty;
   }
 
-  /* Piloto de estado. Encendido por defecto: es el estado final. */
+  /* Punto de estado: pasos del proceso y leyendas. */
   .port {
     display: inline-block;
     flex: none;
-    width: 0.5rem;
-    height: 0.5rem;
-    border: 1px solid currentColor;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
     background-color: currentColor;
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent);
   }
 
-  .section-seam {
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 1px;
-    pointer-events: none;
-    background: var(--border);
-  }
-
-  /* Rótulo de rotuladora: cinta negra, letra clara. Dentro de un equipo se
-     invierte sola con los tokens. */
-  .label-tape {
+  /* Rótulo de sección: pastilla en el pastel de su capa con tinta encima.
+     La tinta es fija: también se lee sobre una lámina de noche. */
+  .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     width: fit-content;
-    padding: 0.3rem 0.55rem;
-    background-color: var(--foreground);
-    color: var(--on-foreground);
+    padding: 0.36rem 0.8rem 0.36rem 0.62rem;
+    border-radius: 999px;
+    background-color: var(--layer, var(--calima));
+    color: var(--tinta);
     font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 500;
-    font-variation-settings: "wdth" 87.5;
+    font-size: 0.68rem;
     line-height: 1.25;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
   }
 
-  /* Toma RJ45: hueco negro con su LED de enlace. El conector entra cuando
-     se apunta o se enfoca la tarjeta. Los LED solo se ven sobre negro. */
-  .jack {
-    position: relative;
-    display: inline-block;
-    flex: none;
-    width: 0.9rem;
-    height: 0.9rem;
-    overflow: hidden;
-    border: 1px solid var(--foreground);
-    background-color: var(--rack);
-  }
-
-  .jack::after {
+  .eyebrow::before {
     content: "";
-    position: absolute;
-    top: 0.1rem;
-    right: 0.1rem;
-    width: 0.3rem;
-    height: 0.3rem;
-    background-color: var(--led-off);
-    transition: background-color 0.2s steps(1, end);
+    flex: none;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background-color: var(--tinta);
   }
 
-  .plug {
-    position: absolute;
-    inset-block: 0.22rem;
-    left: 0.08rem;
-    width: 0.4rem;
-    background-color: var(--layer, var(--tape));
-    opacity: 0;
-    transition: opacity 0.3s var(--ease-out);
+  /* Sobre una lámina de su mismo pastel, el rótulo va en blanco. */
+  .plate-tinted .eyebrow {
+    background-color: var(--background-panel);
   }
 
-  /* Campos de formulario: chapa clara con borde de 3:1; el foco es azul. */
+  /* Dentro de una lámina de noche el rótulo vuelve a su pastel. */
+  .noche .eyebrow {
+    background-color: var(--layer, var(--calima));
+  }
+
+  /* Vellón de la marca: las planchas se sobreimprimen sobre la porcelana;
+     sobre la noche se pintan tal cual. */
+  .brand-fleece {
+    mix-blend-mode: multiply;
+  }
+
+  .noche .brand-fleece {
+    mix-blend-mode: normal;
+    opacity: 0.94;
+  }
+
+  /* Campos de formulario: blancos, borde de 3:1 y foco en tinta azul. */
   .field {
     width: 100%;
     border: 1px solid var(--field-border);
-    background-color: var(--background-raised);
-    padding: 0.7rem 0.85rem;
+    border-radius: 0.8rem;
+    background-color: var(--background-panel);
+    padding: 0.75rem 0.95rem;
     color: var(--foreground);
-    transition: border-color 0.2s ease;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
   .field::placeholder {
@@ -1042,98 +942,85 @@ body::after {
   .field:focus-visible {
     border-color: var(--signal);
     outline-offset: 1px;
+    box-shadow: 0 0 0 4px var(--signal-dim);
   }
 
   .field:user-invalid {
     border-color: var(--fault);
   }
 
-  /* Tarjeta enlazada: chapa que se marca al apuntarla; lo que se mueve es
-     el conector que entra en su toma. */
+  /* Lámina enlazada: blanca sobre la porcelana, se levanta al apuntarla. */
   .card-link {
     position: relative;
     border: 1px solid var(--border);
+    border-radius: 1.25rem;
     background-color: var(--background-panel);
+    box-shadow: var(--shadow-soft);
     transition:
-      border-color 0.25s ease,
-      background-color 0.25s ease;
+      border-color 0.3s ease,
+      box-shadow 0.45s var(--ease-out),
+      translate 0.45s var(--ease-out);
   }
 
   .card-arrow {
     transition: translate 0.35s var(--ease-out);
   }
 
-  .card-link:focus-visible .plug {
-    opacity: 1;
-    translate: 0 0;
+  /* Marca de registro: la plancha pastel encaja con el trazo al apuntar. */
+  .reg-plate {
+    translate: 3px -3px;
+    transition: translate 0.5s var(--ease-spring);
   }
 
-  .card-link:focus-visible .jack::after {
-    background-color: var(--led-link);
+  .card-link:focus-visible .reg-plate {
+    translate: 0 0;
   }
 
   @media (hover: hover) {
     .card-link:hover {
       border-color: var(--border-lit);
-      background-color: var(--background-raised);
-    }
-
-    .card-link:hover .plug {
-      opacity: 1;
-      translate: 0 0;
-    }
-
-    .card-link:hover .jack::after {
-      background-color: var(--led-link);
+      box-shadow: var(--shadow-lift);
     }
 
     .card-link:hover .card-arrow {
       translate: 0.3rem 0;
     }
-  }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .plug {
-      translate: -0.6rem 0;
-      transition:
-        opacity 0.3s var(--ease-out),
-        translate 0.3s var(--ease-out);
+    .card-link:hover .reg-plate {
+      translate: 0 0;
     }
   }
 
-  /* Botones: esquinas en bisel con el borde dibujado entero donde hay
-     corner-shape; si no, el principal se recorta y los de contorno quedan
-     rectos (recortarlos cortaría su borde). El principal lleva un LED que
-     se enciende al apuntarlo. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card-link:hover {
+      translate: 0 -3px;
+    }
+  }
+
+  /* Botones: pastilla de tinta; en el principal la flecha va en un círculo
+     pastel que se adelanta al apuntar. */
   .btn {
     position: relative;
+    border-radius: 999px;
   }
 
   .btn-arrow {
-    transition: translate 0.3s var(--ease-out);
+    transition:
+      translate 0.3s var(--ease-out),
+      background-color 0.3s ease;
   }
 
-  .btn-primary::before {
-    content: "";
-    flex: none;
-    width: 0.4rem;
-    height: 0.4rem;
-    background-color: color-mix(
-      in srgb,
-      var(--on-foreground) 28%,
-      var(--foreground)
-    );
-    transition: background-color 0.2s steps(1, end);
-  }
-
-  .btn-primary:focus-visible::before {
-    background-color: var(--led-link);
-  }
-
-  /* En un equipo el botón principal es claro: el LED usa el verde del par,
-     que sí se lee sobre claro. */
-  .rack .btn-primary:focus-visible::before {
-    background-color: var(--pair-green);
+  .btn-primary .btn-arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    margin-right: -0.55rem;
+    border-radius: 50%;
+    background-color: var(--calima);
+    color: var(--tinta);
+    font-size: 0.85rem;
+    line-height: 1;
   }
 
   @media (hover: hover) {
@@ -1145,252 +1032,306 @@ body::after {
       translate: 0 2px;
     }
 
-    .btn-primary:hover::before {
-      background-color: var(--led-link);
-    }
-
-    .rack .btn-primary:hover::before {
-      background-color: var(--pair-green);
+    .btn-primary:hover .btn-arrow {
+      background-color: var(--albero);
     }
   }
+}
 
-  /* Panel de parcheo de la portada. Por defecto todo está conectado y con
-     el enlace encendido; la conexión al cargar es una mejora. */
-  .pp-ear {
-    background-color: var(--background-secondary);
+/* ── Carta del Levante (portada) ──────────────────────────────────────
+   Tintas planas sobreimpresas: batimetría en calima, relieve en tintas
+   hipsométricas (vidrio, albero, salina, amatista) y trazo en basalto. */
+.tc-paper {
+  fill: var(--background-panel);
+}
+
+.tc-band {
+  fill: var(--calima);
+}
+
+.tc-band-0 {
+  fill-opacity: 0.45;
+}
+
+.tc-band-1 {
+  fill-opacity: 0.5;
+}
+
+.tc-band-2 {
+  fill-opacity: 0.6;
+}
+
+.tc-band-3 {
+  fill-opacity: 0.7;
+}
+
+.tc-band-4 {
+  fill: color-mix(in oklab, var(--calima) 78%, var(--calima-ink));
+  fill-opacity: 0.55;
+}
+
+.tc-isobath {
+  fill: none;
+  stroke: var(--calima-ink);
+  stroke-opacity: 0.3;
+  stroke-width: 0.7;
+  stroke-dasharray: 1.5 3;
+}
+
+.tc-graticule line {
+  stroke: var(--tinta);
+  stroke-opacity: 0.08;
+  stroke-width: 0.6;
+}
+
+.tc-land {
+  fill: color-mix(in oklab, var(--vidrio) 26%, var(--background-panel));
+}
+
+.tc-ring {
+  stroke: var(--tinta);
+  stroke-opacity: 0.2;
+  stroke-width: 0.6;
+}
+
+.tc-l0 {
+  fill: var(--vidrio);
+}
+
+.tc-l1 {
+  fill: var(--albero);
+}
+
+.tc-l2 {
+  fill: var(--salina);
+}
+
+.tc-l3 {
+  fill: var(--amatista);
+}
+
+.tc-river {
+  fill: none;
+  stroke: var(--calima-ink);
+  stroke-opacity: 0.55;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.tc-coast {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.tc-sierra,
+.tc-sea-label,
+.tc-coords text,
+.tc-scale-label,
+.tc-north text {
+  font-family: var(--font-mono);
+}
+
+.tc-sierra {
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  fill: var(--tinta);
+  fill-opacity: 0.55;
+}
+
+.tc-sea-label {
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  fill: var(--calima-ink);
+  fill-opacity: 0.8;
+}
+
+.tc-link {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+/* Paquetes y pulso solo existen en movimiento: quietos no se pintan. */
+.tc-packet {
+  fill: var(--tinta);
+  opacity: 0;
+}
+
+.tc-pulse {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tc-office {
+  fill: var(--tinta);
+  stroke: var(--background-panel);
+  stroke-width: 2;
+}
+
+.tc-node {
+  fill: var(--background-panel);
+  stroke: var(--tinta);
+  stroke-width: 1.3;
+}
+
+.tc-town {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  fill: var(--tinta);
+  paint-order: stroke;
+  stroke: var(--background-panel);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.tc-callout path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1;
+}
+
+.tc-callout rect {
+  fill: var(--tinta);
+}
+
+.tc-callout text {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.12em;
+  fill: var(--background-panel);
+}
+
+.tc-coords text {
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  fill: var(--tinta);
+  fill-opacity: 0.55;
+}
+
+.tc-rim rect,
+.tc-scale-dark,
+.tc-north path {
+  fill: var(--tinta);
+}
+
+.tc-rim .tc-neatline {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1;
+}
+
+.tc-scale-light {
+  fill: var(--background-panel);
+  stroke: var(--tinta);
+  stroke-width: 0.8;
+}
+
+.tc-scale-label,
+.tc-north text {
+  font-size: 7px;
+  fill: var(--tinta);
+}
+
+/* Pastilla de capa: el pastel de la capa con tinta encima. */
+.layer-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.55rem 0.95rem 0.55rem 0.8rem;
+  background-color: var(--layer);
+  color: var(--tinta);
+  font-size: 0.92rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  transition:
+    translate 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+
+.layer-pill::before {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--tinta);
+}
+
+@media (hover: hover) {
+  .layer-pill:hover {
+    box-shadow: 0 14px 26px -16px rgba(20, 25, 37, 0.55);
   }
+}
 
-  .pp-port {
-    min-width: 0;
-    padding-inline: 0.125rem;
-  }
-
-  .pp-port,
-  .pp-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  .pp-num {
-    font-family: var(--font-mono);
-    font-size: 0.55rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-    color: var(--muted);
-    transition: color 0.2s ease;
-  }
-
-  .pp-tape {
-    height: 1rem;
-  }
-
-  .pp .label-tape {
-    padding: 0 0.25rem;
-    font-size: 0.5rem;
-    font-variation-settings: "wdth" 75;
-    letter-spacing: 0.04em;
-  }
-
-  /* En móvil la columna mide unos 26 px: la cinta se aprieta para caber. */
-  @media (max-width: 639px) {
-    .pp .label-tape {
-      padding-inline: 0.15rem;
-      font-size: 0.46rem;
-      letter-spacing: 0;
-    }
-  }
-
-  .pp-link {
-    width: 100%;
-  }
-
-  .pp-leds {
-    display: flex;
-    gap: 3px;
-  }
-
-  .pp-led,
-  .pp-act {
-    width: 4px;
-    height: 4px;
-    background-color: var(--led-off);
-  }
-
-  .pp-patched .pp-led {
-    background-color: var(--led-link);
-  }
-
-  /* Hueco RJ45: marco de chapa y boca con la muesca de la pestaña. */
-  .pp-jack {
-    position: relative;
-    width: 100%;
-    max-width: 2.1rem;
-    aspect-ratio: 6 / 5;
-    overflow: hidden;
-    background-color: var(--background-raised);
-    transition: background-color 0.2s ease;
-  }
-
-  .pp-jack::before {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    background-color: color-mix(in srgb, var(--rack) 55%, #000);
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      100% 80%,
-      68% 80%,
-      68% 100%,
-      32% 100%,
-      32% 80%,
-      0 80%
-    );
-  }
-
-  .pp-plug {
-    position: absolute;
-    inset-inline: 22%;
-    top: 28%;
-    bottom: 0;
-    background-color: var(--layer);
-    box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.28);
-  }
-
-  .pp-link:focus-visible .pp-num {
-    color: var(--layer-ink);
-  }
-
-  .pp-link:focus-visible .pp-jack {
-    background-color: var(--layer);
-  }
-
+@media (prefers-reduced-motion: no-preference) {
   @media (hover: hover) {
-    .pp-link:hover .pp-num {
-      color: var(--layer-ink);
-    }
-
-    .pp-link:hover .pp-jack {
-      background-color: var(--layer);
+    .layer-pill:hover {
+      translate: 0 -2px;
     }
   }
 
-  /* Pasacables: el haz de latiguillos baja por aquí. */
-  .pp-gland {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 8%;
-    height: 0.4rem;
-    translate: -50% 0;
-    border: 1px solid var(--border-lit);
-    border-bottom: 0;
-    background-color: color-mix(in srgb, var(--rack) 55%, #000);
+  /* Las planchas siguen al puntero con un desfase de registro mínimo. */
+  @media (hover: hover) and (pointer: fine) {
+    .tc-plate {
+      translate: calc(var(--px, 0) * var(--depth, 0) * 1px)
+        calc(var(--py, 0) * var(--depth, 0) * 1px);
+      transition: translate 0.9s var(--ease-out);
+    }
   }
 
-  /* Latiguillo de la portada: un par naranja baja por el margen izquierdo y
-     pasa por una toma al principio de cada sección. Solo en pantallas
-     anchas, donde hay margen fuera del contenido. */
-  .page-cable,
-  .pp-tail,
-  .section-jack {
+  .tc-packet {
+    animation: tc-travel 3.8s linear infinite backwards;
+  }
+
+  .tc-pulse {
+    animation: tc-ping 3.2s var(--ease-out) 2s infinite backwards;
+  }
+}
+
+/* Sin movimiento no hay nada que pausar. */
+@media (prefers-reduced-motion: reduce) {
+  .tc-pause {
     display: none;
   }
+}
 
-  @media (min-width: 87.5rem) {
-    .page-cable {
-      position: absolute;
-      inset-block: 0;
-      left: calc(50% - 40rem - 2.25rem);
-      z-index: 1;
-      display: block;
-      width: 3px;
-      translate: -50% 0;
-      transform-origin: top;
-      background-color: var(--pair-orange);
-      box-shadow: 0 0 0 1px var(--rack);
-      pointer-events: none;
-    }
+[data-paused] .tc-loop {
+  animation-play-state: paused;
+}
 
-    /* Codo del latiguillo: sale de la oreja izquierda del panel y baja hasta
-       el borde de la portada, donde sigue .page-cable. El tramo vertical
-       cae sobre el mismo eje (60 px a la izquierda del contenido). */
-    .pp-tail {
-      position: absolute;
-      /* La figura tiene 1 px de borde: se cuenta desde su caja de relleno. */
-      top: 45%;
-      right: calc(100% + 1px);
-      bottom: calc(-3.5rem - 2px);
-      display: block;
-      width: calc(3.75rem + 1.5px);
-      border-top: 3px solid var(--pair-orange);
-      border-left: 3px solid var(--pair-orange);
-      border-top-left-radius: 0.75rem;
-      pointer-events: none;
-    }
-
-    .has-page-cable .section-jack {
-      position: absolute;
-      top: 0;
-      left: calc(50% - 40rem - 2.25rem);
-      z-index: 2;
-      display: block;
-      width: 0.9rem;
-      height: 0.9rem;
-      translate: -50% 0;
-      border: 1px solid var(--foreground);
-      background-color: var(--rack);
-      pointer-events: none;
-    }
+@keyframes tc-travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
   }
-
-  .section-jack-led {
-    position: absolute;
-    top: 0.1rem;
-    right: 0.1rem;
-    width: 0.3rem;
-    height: 0.3rem;
-    background-color: var(--led-link);
+  12%,
+  86% {
+    opacity: 1;
   }
-
-  .marquee-mask {
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 10%,
-      #000 90%,
-      transparent
-    );
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
   }
 }
 
-@supports (corner-shape: bevel) {
-  .btn {
-    border-radius: 10px 0;
-    corner-shape: bevel;
+@keyframes tc-ping {
+  0% {
+    scale: 1;
+    opacity: 0.55;
   }
-}
-
-@supports not (corner-shape: bevel) {
-  .btn-primary {
-    clip-path: polygon(
-      10px 0,
-      100% 0,
-      100% calc(100% - 10px),
-      calc(100% - 10px) 100%,
-      0 100%,
-      0 10px
-    );
-  }
-
-  /* El recorte taparía el contorno de foco: se dibuja por dentro. El contorno
-     transparente solo se ve en alto contraste, que elimina la sombra. */
-  .btn-primary:focus-visible {
-    outline: 2px solid transparent;
-    outline-offset: -4px;
-    box-shadow: inset 0 0 0 2px var(--on-foreground);
+  100% {
+    scale: 3.4;
+    opacity: 0;
   }
 }
 
@@ -1416,14 +1357,22 @@ details.faq[open]::details-content {
 @keyframes rise-in {
   from {
     opacity: 0;
-    translate: 0 1.75rem;
+    translate: 0 1.25rem;
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    translate: 0 0.9rem;
+    filter: blur(6px);
   }
 }
 
 @keyframes port-on {
   from {
-    background-color: transparent;
-    box-shadow: none;
+    opacity: 0;
+    scale: 0.3;
   }
 }
 
@@ -1454,7 +1403,7 @@ details.faq[open]::details-content {
 
 @keyframes led-on {
   from {
-    fill: var(--led-off);
+    opacity: 0.2;
   }
 }
 
@@ -1464,45 +1413,313 @@ details.faq[open]::details-content {
   }
 }
 
-@keyframes pp-plug-in {
+@keyframes eyebrow-in {
   from {
-    opacity: 0;
-    translate: 0 1.1rem;
-  }
-}
-
-@keyframes pp-led-on {
-  from {
-    background-color: var(--led-off);
-  }
-}
-
-@keyframes pp-act {
-  from {
-    background-color: var(--led-act);
-  }
-  50% {
-    background-color: var(--led-off);
-  }
-}
-
-@keyframes cable-grow {
-  from {
-    scale: 1 0;
-  }
-}
-
-@keyframes label-print {
-  from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% 0 0 round 999px);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 0 0 round 999px);
   }
 }
 
-/* Encendido ligado al scroll. El piloto conmuta (steps), no se funde:
-   así se lee como un interruptor. */
+/* La plancha pastel llega desplazada y encaja con el trazo. */
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    translate: var(--plate-x, 10px) var(--plate-y, -8px);
+  }
+}
+
+/* Maquetas isométricas de capacidades: caras en pastel con trazo de tinta.
+   La tapa recibe la luz, la cara derecha queda en sombra. */
+.iso-plate {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--tinta) 16%, transparent) 0.7px,
+    transparent 0.9px
+  );
+  background-size: 11px 11px;
+}
+
+.iso {
+  --iso: #f1f3f8;
+}
+
+.iso-calima {
+  --iso: var(--calima);
+}
+
+.iso-vidrio {
+  --iso: var(--vidrio);
+}
+
+.iso-amatista {
+  --iso: var(--amatista);
+}
+
+.iso-salina {
+  --iso: var(--salina);
+}
+
+.iso-albero {
+  --iso: var(--albero);
+}
+
+.iso polygon {
+  stroke: var(--tinta);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-t {
+  fill: color-mix(in oklab, var(--iso) 55%, white);
+}
+
+.iso-l {
+  fill: var(--iso);
+}
+
+.iso-r {
+  fill: color-mix(in oklab, var(--iso), var(--tinta) 14%);
+}
+
+.iso-ink,
+.iso-link,
+.iso-wave {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-ink {
+  stroke: var(--tinta);
+  stroke-width: 1;
+}
+
+.iso-dash {
+  stroke-dasharray: 2 3;
+}
+
+.iso-link {
+  stroke: var(--signal);
+  stroke-width: 1.6;
+}
+
+.iso-wave {
+  stroke: var(--tinta);
+  stroke-width: 1.2;
+}
+
+.iso-shadow {
+  fill: var(--tinta);
+  opacity: 0.08;
+}
+
+.iso-dot,
+.iso-port {
+  fill: var(--tinta);
+}
+
+.iso-led {
+  fill: var(--signal);
+}
+
+.iso-node {
+  fill: var(--spark);
+}
+
+@keyframes iso-wave {
+  0% {
+    opacity: 0.12;
+  }
+  45%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .iso-move {
+    transition: translate 0.6s var(--ease-spring);
+    transition-delay: calc(var(--i, 0) * 45ms);
+  }
+
+  .card-link:focus-visible .iso-move {
+    translate: calc(var(--mx, 0) * 1px) calc(var(--my, 0) * 1px);
+  }
+
+  .card-link:focus-visible .iso-wave {
+    animation: iso-wave 0.9s var(--ease-out) calc(var(--i, 0) * 120ms) 2
+      backwards;
+  }
+
+  @media (hover: hover) {
+    .card-link:hover .iso-move {
+      translate: calc(var(--mx, 0) * 1px) calc(var(--my, 0) * 1px);
+    }
+
+    .card-link:hover .iso-wave {
+      animation: iso-wave 0.9s var(--ease-out) calc(var(--i, 0) * 120ms) 2
+        backwards;
+    }
+  }
+}
+
+/* Etiqueta de capa de servicio en la pila de trabajo. */
+.stack-tag {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--tinta);
+}
+
+/* Ruta del conocimiento: tres tramos en pastel con pasos en blanco. */
+.kp-band-salina {
+  fill: color-mix(in oklab, var(--salina) 55%, white);
+}
+
+.kp-band-amatista {
+  fill: color-mix(in oklab, var(--amatista) 55%, white);
+}
+
+.kp-band-vidrio {
+  fill: color-mix(in oklab, var(--vidrio) 55%, white);
+}
+
+.kp-phase,
+.kp-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.kp-phase {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  fill: var(--tinta);
+}
+
+.kp-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  fill: var(--foreground);
+}
+
+.kp-sub {
+  font-size: 10px;
+  fill: var(--muted);
+}
+
+.kp-tile {
+  fill: var(--background-panel);
+  stroke: var(--tinta);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.kp-glyph,
+.kp-link,
+.kp-arrow {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.kp-glyph {
+  stroke-width: 1.4;
+}
+
+.kp-link,
+.kp-arrow {
+  stroke-width: 1.2;
+}
+
+.kp-glyph .kp-fill,
+.kp-glyph .kp-hot {
+  stroke: none;
+}
+
+.kp-glyph .kp-fill {
+  fill: var(--tinta);
+}
+
+.kp-glyph .kp-hot {
+  fill: var(--spark);
+}
+
+/* Despiece de seguridad: láminas de vidrio pastel con su rótulo al lado. */
+.sec-name,
+.sec-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.sec-name {
+  font-size: 6.2px;
+  letter-spacing: 0.1em;
+  fill: var(--foreground);
+}
+
+.sec-detail {
+  font-size: 5.4px;
+  fill: var(--muted);
+}
+
+.sec-label {
+  font-size: 5.2px;
+  letter-spacing: 0.14em;
+  fill: var(--muted);
+}
+
+.sec-glass {
+  fill-opacity: 0.86;
+}
+
+.sec-stop-ring {
+  fill: var(--background-panel);
+  stroke: var(--fault);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.sec-stop-x {
+  fill: none;
+  stroke: var(--fault);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 40rem) {
+  .sec-name {
+    font-size: 8.4px;
+  }
+
+  .sec-detail {
+    font-size: 6.6px;
+  }
+}
+
+@keyframes sec-collapse {
+  from {
+    translate: 0 calc(var(--b) * 11px);
+  }
+}
+
+@keyframes sec-fall {
+  from {
+    opacity: 0;
+    translate: 0 var(--fall);
+  }
+  20% {
+    opacity: 1;
+  }
+}
+
+/* Movimiento ligado al scroll. */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .reveal {
@@ -1513,9 +1730,9 @@ details.faq[open]::details-content {
     }
 
     .reveal-port {
-      animation: port-on auto steps(1, end) backwards;
+      animation: port-on auto var(--ease-spring) backwards;
       animation-timeline: view();
-      /* --i escalona puertos que comparten fila (los pasos del proceso). */
+      /* --i escalona puntos que comparten fila (los pasos del proceso). */
       animation-range: cover calc(var(--i, 0) * 4%) cover
         calc(24% + var(--i, 0) * 4%);
     }
@@ -1534,7 +1751,7 @@ details.faq[open]::details-content {
     }
 
     .stack-led {
-      animation: led-on auto steps(1, end) backwards;
+      animation: led-on auto linear backwards;
       animation-timeline: --stack;
       animation-range: cover calc(14% + var(--i, 0) * 3.5%) cover
         calc(18% + var(--i, 0) * 3.5%);
@@ -1547,25 +1764,47 @@ details.faq[open]::details-content {
         calc(21% + var(--i, 0) * 3.5%);
     }
 
-    /* El latiguillo crece con el scroll de toda la portada; cada toma se
-       enciende al entrar su sección. */
-    .has-page-cable {
-      view-timeline-name: --cable;
+    /* Despiece de seguridad: primero se separan las láminas, luego cae el
+       tráfico y por último aparece el bloqueo en el perímetro. */
+    .sec-stack {
+      view-timeline-name: --sec;
       view-timeline-axis: block;
     }
 
-    .page-cable {
-      animation: cable-grow auto linear both;
-      animation-timeline: --cable;
-      /* La punta va de media pantalla al borde inferior y el cable queda
-         completo cuando el final de la portada llega abajo. */
-      animation-range: entry 50% exit 0%;
+    .sec-layer {
+      animation: sec-collapse auto var(--ease-out) backwards;
+      animation-timeline: --sec;
+      animation-range: cover 8% cover 40%;
     }
 
-    .section-jack-led {
-      animation: port-on auto steps(1, end) backwards;
-      animation-timeline: view();
-      animation-range: cover 0% cover 20%;
+    .sec-fall {
+      animation: sec-fall auto ease-in backwards;
+      animation-timeline: --sec;
+      animation-range: cover calc(38% + var(--i, 0) * 6%) cover
+        calc(54% + var(--i, 0) * 6%);
+    }
+
+    .sec-stop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: node-on auto var(--ease-spring) backwards;
+      animation-timeline: --sec;
+      animation-range: cover 60% cover 66%;
+    }
+
+    /* Las piezas de las maquetas caen en su sitio al entrar en pantalla. */
+    .iso-scene {
+      view-timeline-name: --iso;
+      view-timeline-axis: block;
+    }
+
+    .iso-drop {
+      --plate-x: 0px;
+      --plate-y: -14px;
+      animation: plate-in auto var(--ease-out) backwards;
+      animation-timeline: --iso;
+      animation-range: cover calc(6% + var(--i, 0) * 4%) cover
+        calc(24% + var(--i, 0) * 4%);
     }
 
     .reveal-draw {
@@ -1575,63 +1814,74 @@ details.faq[open]::details-content {
       animation-range: cover 5% cover 40%;
     }
 
-    /* La cinta sale de la rotuladora a saltos, como al imprimirse. */
-    .label-print {
-      animation: label-print auto steps(16, end) backwards;
+    .reveal-plate {
+      animation: plate-in auto var(--ease-out) backwards;
       animation-timeline: view();
-      animation-range: cover 0% cover 22%;
+      animation-range: cover calc(4% + var(--i, 0) * 3%) cover
+        calc(30% + var(--i, 0) * 3%);
+    }
+
+    /* El rótulo se despliega desde su punto al entrar en pantalla. */
+    .eyebrow {
+      animation: eyebrow-in auto var(--ease-out) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 18%;
     }
   }
 
-  /* Arranque de la portada, por tiempo: primero la base, la IA al final. */
-  .boot {
-    animation: rise-in 0.9s var(--ease-out) backwards;
-    animation-delay: calc(80ms + var(--d, 0) * 90ms);
+  /* El despiece en una cabecera: la misma secuencia, por tiempo. */
+  .sec-boot .sec-layer {
+    animation: sec-collapse 1.1s var(--ease-out) 0.25s backwards;
+    animation-timeline: auto;
+    animation-range: normal;
   }
 
-  .boot-port {
-    animation: port-on 1ms steps(1, end) backwards;
+  .sec-boot .sec-fall {
+    animation: sec-fall 0.85s ease-in calc(1.2s + var(--i, 0) * 0.35s) backwards;
+    animation-timeline: auto;
+    animation-range: normal;
+  }
+
+  .sec-boot .sec-stop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: node-on 0.5s var(--ease-spring) 2.35s backwards;
+    animation-timeline: auto;
+    animation-range: normal;
+  }
+
+  /* Arranque de la portada, por tiempo. */
+  .boot {
+    animation: settle-in 0.9s var(--ease-out) backwards;
     animation-delay: calc(80ms + var(--d, 0) * 90ms);
   }
 
   .boot-draw {
     stroke-dasharray: 100;
-    animation: draw-in 0.8s var(--ease-out) backwards;
-    animation-delay: calc(450ms + var(--d, 0) * 120ms);
+    animation: draw-in 1.1s var(--ease-out) backwards;
+    animation-delay: calc(300ms + var(--d, 0) * 70ms);
   }
 
   .boot-node {
     transform-box: fill-box;
     transform-origin: center;
-    animation: node-on 0.55s var(--ease-out) backwards;
-    animation-delay: calc(450ms + var(--d, 0) * 120ms);
+    animation: node-on 0.6s var(--ease-spring) backwards;
+    animation-delay: calc(700ms + var(--d, 0) * 80ms);
   }
 
   .boot-fade {
-    animation: fade-in 0.8s ease backwards;
-    animation-delay: calc(450ms + var(--d, 0) * 120ms);
+    animation: fade-in 0.9s ease backwards;
+    animation-delay: calc(300ms + var(--d, 0) * 90ms);
   }
 
-  /* Panel de parcheo: los latiguillos entran uno a uno, encajan y su
-     enlace se enciende; la actividad parpadea tres veces y se apaga. */
-  .pp-plug {
-    animation: pp-plug-in 420ms var(--ease-out) backwards;
-    animation-delay: calc(500ms + var(--d, 0) * 110ms);
+  .boot-plate {
+    animation: plate-in 1s var(--ease-out) backwards;
+    animation-delay: calc(200ms + var(--d, 0) * 90ms);
   }
 
-  .pp-patched .pp-led {
-    animation: pp-led-on 1ms steps(1, end) backwards;
-    animation-delay: calc(1010ms + var(--d, 0) * 110ms);
-  }
-
-  .pp-patched .pp-act {
-    animation: pp-act 0.5s steps(1, end) 3;
-    animation-delay: calc(1100ms + var(--d, 0) * 110ms);
-  }
-
-  /* La cinta de la cabecera se imprime al cargar, no al hacer scroll. */
-  .boot.label-print {
-    animation: label-print 600ms steps(16, end) backwards;
+  /* El rótulo de la cabecera se despliega al cargar, no al hacer scroll. */
+  .boot.eyebrow {
+    animation: eyebrow-in 700ms var(--ease-out) backwards;
     animation-delay: calc(80ms + var(--d, 0) * 90ms);
     animation-timeline: auto;
   }
@@ -1641,19 +1891,21 @@ details.faq[open]::details-content {
    seguir el scroll siempre, aunque MotionGate pause la sección. */
 [data-motion="paused"] .reveal,
 [data-motion="paused"] .reveal-port,
-[data-motion="paused"] .label-print,
-[data-motion="paused"] .page-cable,
-[data-motion="paused"] .section-jack-led,
+[data-motion="paused"] .reveal-plate,
+[data-motion="paused"] .eyebrow,
 [data-motion="paused"] .reveal-draw,
 [data-motion="paused"] .stack-unit,
 [data-motion="paused"] .stack-led,
-[data-motion="paused"] .stack-glow {
+[data-motion="paused"] .stack-glow,
+[data-motion="paused"] .iso-drop,
+[data-motion="paused"] .sec-layer,
+[data-motion="paused"] .sec-fall,
+[data-motion="paused"] .sec-stop {
   animation-play-state: running !important;
 }
 
-/* Transición entre páginas, como una bandeja de rack: la cabecera queda
-   quieta, el contenido baja un poco y se apaga, y el nuevo entra desde
-   arriba hasta encajar. */
+/* Transición entre páginas: la cabecera queda quieta; el contenido se
+   desvanece hacia abajo y el nuevo se asienta desde arriba. */
 ::view-transition-group(site-header) {
   animation: none;
   z-index: 100;
@@ -1673,7 +1925,7 @@ details.faq[open]::details-content {
   }
 
   ::view-transition-new(.page-in) {
-    animation: 420ms var(--ease-out) 80ms both vt-in;
+    animation: 460ms var(--ease-out) 80ms both vt-in;
   }
 }
 
@@ -1688,5 +1940,6 @@ details.faq[open]::details-content {
   from {
     opacity: 0;
     translate: 0 -0.75rem;
+    filter: blur(4px);
   }
 }

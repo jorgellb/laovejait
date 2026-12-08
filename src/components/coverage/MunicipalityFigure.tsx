@@ -47,7 +47,7 @@ export function MunicipalityFigure({
   );
 
   return (
-    <figure className="rack border border-border">
+    <figure className="noche border border-border">
       {stack && municipality.figureLabel ? (
         <StackFigureHead label={municipality.figureLabel} stillId={stillId} />
       ) : (

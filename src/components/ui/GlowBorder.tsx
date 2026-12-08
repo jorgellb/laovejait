@@ -1,7 +1,6 @@
-import { Screws } from "@/components/ui/Screws";
 import { cn } from "@/lib/utils";
 
-/** Panel de chapa clara atornillado al armario. */
+/** Lámina blanca sobre la porcelana: borde fino, esquinas suaves y sombra larga. */
 export function GlowBorder({
   children,
   className,
@@ -12,11 +11,10 @@ export function GlowBorder({
   return (
     <div
       className={cn(
-        "relative border border-border bg-background-panel shadow-[0_1px_0_rgba(255,255,255,0.55)_inset,0_18px_36px_-28px_rgba(18,20,22,0.45)]",
+        "relative rounded-[1.25rem] border border-border bg-background-panel shadow-(--shadow-soft)",
         className,
       )}
     >
-      <Screws />
       {children}
     </div>
   );

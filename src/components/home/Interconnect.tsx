@@ -20,11 +20,16 @@ const stack = [
 
 export function Interconnect() {
   return (
-    <SectionFrame id="infraestructura" tone="panel" className="scroll-mt-28">
+    <SectionFrame
+      id="infraestructura"
+      tone="plate"
+      layer="infra"
+      className="scroll-mt-28"
+    >
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         <div>
           <SectionHeading
-            eyebrow="INFRAESTRUCTURA + IA"
+            eyebrow="Infraestructura + IA"
             title="La IA empieza mucho antes del modelo."
             description="Si los datos están desordenados, las copias no funcionan, la red falla o nadie sabe quién puede acceder a qué, añadir un modelo de lenguaje no arregla el problema."
           />

@@ -63,7 +63,7 @@ export function BlueprintLightbox({
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        className="fixed inset-0 z-[80] m-0 h-full max-h-none w-full max-w-none rack border-0 bg-rack/95 p-0 text-foreground backdrop:bg-rack/80"
+        className="fixed inset-0 z-[80] m-0 h-full max-h-none w-full max-w-none noche border-0 bg-noche/95 p-0 text-foreground backdrop:bg-noche/80"
         onClick={(event) => {
           if (event.target === dialogRef.current) close();
         }}

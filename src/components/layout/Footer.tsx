@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/ui/BrandMark";
 import {
   companyConfig,
   formatPostalAddress,
@@ -13,20 +14,11 @@ import { contactHref, serviceLinks } from "@/data/site-nav";
 
 export function Footer() {
   return (
-    <footer className="rack relative overflow-hidden border-t border-rack">
-      <span aria-hidden="true" className="section-seam" />
+    <footer className="noche relative overflow-hidden">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-5">
         <div>
           <p className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="grid size-7 grid-cols-2 gap-0.5"
-            >
-              <span className="bg-pair-blue" />
-              <span className="border border-pair-blue" />
-              <span className="border border-pair-orange" />
-              <span className="bg-pair-orange" />
-            </span>
+            <BrandMark className="text-foreground" />
             <span className="font-mono text-[0.68rem] tracking-[0.26em] text-foreground">
               {companyConfig.legalName.toUpperCase()}
             </span>

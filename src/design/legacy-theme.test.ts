@@ -21,7 +21,16 @@ function filesMatching(pattern: RegExp): string[] {
     .map((file) => relative(src, file));
 }
 
-describe("identidad anterior retirada", () => {
+describe("identidades anteriores retiradas", () => {
+  it("retires the communications cabinet", () => {
+    assert.deepEqual(
+      filesMatching(
+        /\bArchivo\(|Archivo_|--font-archivo|Martian_Mono|label-tape|label-print|PatchPanel|PageCable|page-cable|section-jack|\bScrews\b|<Jack\b|ui\/Jack|\bpp-[a-z]|\b(?:bg|border|from|to|text)-rack\b|className="[^"]*\brack\b|\.rack\b|--pair-|--led-|corner-shape/,
+      ),
+      [],
+    );
+  });
+
   it("drops the neon class names and Geist", () => {
     assert.deepEqual(
       filesMatching(/\bcyan\b|\bviolet\b|\bGeist\b|section-veil/),

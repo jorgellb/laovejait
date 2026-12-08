@@ -26,7 +26,7 @@ export function contrastRatio(a: string, b: string): number {
  */
 export function readCustomProperties(
   css: string,
-  selector: ":root" | ".rack",
+  selector: ":root" | ".noche",
 ): Record<string, string> {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const start = new RegExp(`(^|\\n)${escaped}\\s*\\{`).exec(css);

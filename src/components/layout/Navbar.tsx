@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { CyberButton } from "@/components/ui/CyberButton";
 import { navGroups, primaryNav, type NavGroup } from "@/data/site-nav";
 import { cn } from "@/lib/utils";
@@ -58,8 +59,8 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300",
         compact || open
-          ? "border-border bg-background/90 shadow-[0_14px_30px_-24px_rgba(18,20,22,0.55)]"
-          : "border-transparent bg-background/90",
+          ? "border-border bg-background/85 shadow-[0_14px_30px_-26px_rgba(20,25,37,0.45)]"
+          : "border-transparent bg-background/70",
       )}
     >
       <a
@@ -80,21 +81,13 @@ export function Navbar() {
           onClick={close}
           scroll
         >
-          <span
-            aria-hidden="true"
-            className="rack grid size-8 grid-cols-2 gap-0.5 p-1"
-          >
-            <span className="bg-pair-blue" />
-            <span className="border border-pair-blue" />
-            <span className="border border-pair-orange" />
-            <span className="bg-pair-orange" />
-          </span>
+          <BrandMark className="text-foreground" />
           <span className="leading-none">
-            <span className="block font-mono text-[0.62rem] tracking-[0.28em] text-signal">
+            <span className="block font-mono text-[0.58rem] tracking-[0.24em] text-muted">
               CORE
             </span>
-            <span className="block text-sm font-semibold tracking-[0.18em]">
-              LA OVEJA
+            <span className="block text-[1.05rem] font-semibold tracking-[-0.025em] [font-variation-settings:'wdth'_120]">
+              La Oveja
             </span>
           </span>
         </Link>
@@ -116,7 +109,7 @@ export function Navbar() {
           <Link
             href={primaryNav.iaPorSector.href}
             scroll
-            className="whitespace-nowrap px-3 py-2 text-sm text-signal transition-colors hover:text-foreground"
+            className="whitespace-nowrap rounded-full px-3 py-2 text-sm text-signal transition-colors hover:bg-background-panel hover:text-foreground"
             onClick={close}
           >
             {primaryNav.iaPorSector.label}
@@ -134,7 +127,7 @@ export function Navbar() {
           <Link
             href={primaryNav.contacto.href}
             scroll
-            className="whitespace-nowrap px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
+            className="whitespace-nowrap rounded-full px-3 py-2 text-sm text-muted transition-colors hover:bg-background-panel hover:text-foreground"
             onClick={close}
           >
             {primaryNav.contacto.label}
@@ -153,7 +146,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center border border-border xl:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-background-panel xl:hidden"
           aria-expanded={open}
           aria-controls="menu-movil"
           onClick={toggleMenu}
@@ -327,7 +320,7 @@ function DesktopGroup({
       <Link
         href={group.href}
         scroll
-        className="inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
+        className="group inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm text-muted transition-colors hover:bg-background-panel hover:text-foreground"
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls={panelId}
@@ -336,9 +329,9 @@ function DesktopGroup({
         {group.label}
         <span
           aria-hidden="true"
-          className="font-mono text-[0.6rem] text-signal"
+          className="text-[0.7rem] text-muted transition-transform duration-300 group-hover:rotate-180"
         >
-          ▼
+          ⌄
         </span>
       </Link>
       <div
@@ -352,7 +345,7 @@ function DesktopGroup({
       >
         <ul
           className={cn(
-            "grid gap-1 border border-border bg-background-panel p-3 shadow-[0_18px_36px_-20px_rgba(18,20,22,0.45)]",
+            "grid gap-0.5 rounded-2xl border border-border bg-background-panel p-2 shadow-(--shadow-lift)",
             columns,
           )}
         >
@@ -361,7 +354,7 @@ function DesktopGroup({
               <Link
                 href={item.href}
                 scroll
-                className="block px-3 py-2 text-sm text-muted transition-colors hover:bg-signal/5 hover:text-signal"
+                className="block rounded-xl px-3 py-2 text-sm text-muted transition-colors hover:bg-background-secondary hover:text-foreground"
                 onClick={closePanel}
               >
                 {item.label}

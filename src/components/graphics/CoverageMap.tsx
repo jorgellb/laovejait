@@ -296,7 +296,7 @@ export function CoverageMap({
         </g>
       </svg>
       {preview ? (
-        <div className="coverage-preview pointer-events-none absolute right-3 bottom-3 hidden w-[17.5rem] rack border border-signal/40 bg-rack/95 p-3 sm:block">
+        <div className="coverage-preview pointer-events-none absolute right-3 bottom-3 hidden w-[17.5rem] noche border border-signal/40 bg-noche/95 p-3 sm:block">
           {preview.image ? (
             <div
               data-layer="infra"

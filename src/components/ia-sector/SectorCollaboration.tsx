@@ -127,7 +127,7 @@ export function SectorCollaboration({
   const checkedOn = checkedOnFormat.format(new Date(source.checkedOn));
 
   return (
-    <SectionFrame id={collaboration.id} tone="panel">
+    <SectionFrame id={collaboration.id} tone="plate">
       <div className="mx-auto max-w-7xl">
         <span id="vd-new-tab" hidden>
           Se abre en una pestaña nueva.
@@ -187,7 +187,7 @@ export function SectorCollaboration({
         </div>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
-          <figure className="rack relative border border-border">
+          <figure className="noche relative border border-border">
             <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-signal/70" />
             <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-signal/70" />
             <span className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-spark/50" />

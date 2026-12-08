@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import {
-  DefenceDepth,
-  DiagramFigure,
-  VerticalSteps,
-} from "@/components/graphics/system-diagrams";
+import { SecurityStack } from "@/components/graphics/SecurityStack";
+import { VerticalSteps } from "@/components/graphics/system-diagrams";
 import {
   CopyBlock,
   PageFaqs,
@@ -39,7 +36,7 @@ export default function CiberseguridadPage() {
           { name: "Servicios", href: "/servicios" },
           { name: "Ciberseguridad" },
         ]}
-        eyebrow="DEFENSA EN PROFUNDIDAD"
+        eyebrow="Defensa en profundidad"
         title="Reducir superficie de ataque. Mejorar capacidad de recuperación."
         lead="Trabajamos seguridad por capas: identidad, perímetro, puesto, datos y copias que se pueden restaurar. No hay producto único que cubra el conjunto."
         primaryHref={contact}
@@ -47,14 +44,9 @@ export default function CiberseguridadPage() {
         secondaryLabel="Ver capas"
         reverse
         diagram={
-          <DiagramFigure
-            title="DEFENCE IN DEPTH"
-            caption="El tráfico esperado atraviesa las capas. Un evento no autorizado se detiene en el perímetro. Sin teatro de capuchas."
-          >
-            <div className="mx-auto max-w-xs">
-              <DefenceDepth />
-            </div>
-          </DiagramFigure>
+          <div className="rounded-[1.75rem] border border-border bg-background-panel p-6 shadow-(--shadow-lift) sm:p-8">
+            <SecurityStack boot />
+          </div>
         }
       />
 
