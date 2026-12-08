@@ -45,7 +45,7 @@ const sectors = [
 
 export function Industries() {
   return (
-    <SectionFrame tone="cyan" channel="06">
+    <SectionFrame tone="cyan">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="SECTORES"

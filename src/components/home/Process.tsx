@@ -10,41 +10,41 @@ const steps = [
   {
     index: "01",
     code: "SCAN",
-    title: "ANALIZAMOS",
+    title: "Analizamos",
     body: "Infraestructura, procesos, riesgos y objetivos. Inventario de lo que hay, no un catálogo de lo que se podría vender.",
   },
   {
     index: "02",
     code: "ARCHITECT",
-    title: "DISEÑAMOS",
+    title: "Diseñamos",
     body: "Arquitectura adecuada al negocio: local, híbrida o nube controlada, con límites claros de datos y de alcance.",
   },
   {
     index: "03",
     code: "DEPLOY",
-    title: "DESPLEGAMOS",
+    title: "Desplegamos",
     body: "Infraestructura, automatización o solución de IA. Documentamos lo instalado para que no dependa de memoria oral.",
   },
   {
     index: "04",
     code: "MONITOR",
-    title: "MONITORIZAMOS",
+    title: "Monitorizamos",
     body: "Seguimiento y mantenimiento. La incidencia se atiende; el patrón se corrige.",
   },
   {
     index: "05",
     code: "IMPROVE",
-    title: "MEJORAMOS",
+    title: "Mejoramos",
     body: "Ajustes a partir de lo medido. Improve vuelve a Scan: es un ciclo, no un embudo.",
   },
 ];
 
 export function Process() {
   return (
-    <SectionFrame channel="09">
+    <SectionFrame>
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="PROCESO"
+          eyebrow="Proceso"
           title="Un pipeline técnico, no un embudo de ventas."
         />
         <div className="mt-10">
@@ -59,16 +59,24 @@ export function Process() {
             />
           </DiagramFigure>
         </div>
-        <ol className="mt-8 grid gap-4 md:grid-cols-5">
-          {steps.map((step) => (
+        <ol className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-5">
+          {steps.map((step, index) => (
             <li
               key={step.index}
-              className="border border-border bg-background-panel/90 p-4"
+              className="reveal relative border-t border-border pt-7"
+              style={{ "--i": index } as React.CSSProperties}
             >
-              <p className="font-mono text-sm tracking-[0.2em] text-cyan">
-                {step.index} {"//"} {step.code}
+              <span
+                aria-hidden="true"
+                className="port reveal-port absolute top-0 left-0 -translate-y-1/2 text-cyan"
+                style={{ "--i": index } as React.CSSProperties}
+              />
+              <p className="tech-label">
+                {step.index} · {step.code}
               </p>
-              <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
+              <h3 className="mt-3 text-lg font-semibold tracking-[-0.01em]">
+                {step.title}
+              </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 {step.body}
               </p>

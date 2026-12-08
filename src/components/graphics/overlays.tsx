@@ -137,34 +137,6 @@ export function RadarPulse({ className }: GraphicProps) {
   );
 }
 
-export function ScanDecor({ className }: GraphicProps) {
-  return (
-    <div
-      aria-hidden="true"
-      className={cn("hud-scan pointer-events-none absolute inset-0", className)}
-    />
-  );
-}
-
-export function SignalLines({ className }: GraphicProps) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={cn("h-full w-full", className)}
-      viewBox="0 0 320 48"
-      preserveAspectRatio="none"
-    >
-      <polyline
-        className="flow-line"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        points="0,30 28,30 40,12 56,36 78,20 110,20 128,8 160,32 190,18 230,18 250,40 320,40"
-      />
-    </svg>
-  );
-}
-
 export function NeuralMesh({ className }: GraphicProps) {
   const nodes = [
     [30, 40],
@@ -267,19 +239,5 @@ export function SectionDividerTech({ className }: GraphicProps) {
       <circle cx="534" cy="6" r="2" fill="currentColor" />
       <circle cx="1134" cy="18" r="2" fill="currentColor" />
     </svg>
-  );
-}
-
-export function TechGrid({ className }: GraphicProps) {
-  return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        "pointer-events-none absolute inset-0 opacity-[0.18] text-cyan",
-        className,
-      )}
-    >
-      <GridOverlay />
-    </div>
   );
 }

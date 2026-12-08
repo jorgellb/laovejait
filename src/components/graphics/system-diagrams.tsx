@@ -115,19 +115,33 @@ export function DiagramFigure({
   return (
     <figure
       className={cn(
-        "border border-border bg-background-panel/80 p-3 sm:p-4",
+        "relative border border-border bg-background-panel/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_40px_90px_-45px_rgba(0,0,0,0.85)]",
         className,
       )}
     >
-      <p className="mb-3 font-mono text-[0.58rem] tracking-[0.18em] text-muted">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-px -left-px h-3 w-3 border-t border-l border-cyan/80"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-px -bottom-px h-3 w-3 border-r border-b border-violet/60"
+      />
+      <p className="border-b border-border px-4 py-2.5 font-mono text-[0.6rem] tracking-[0.18em] text-muted uppercase">
         {title}
       </p>
-      {children}
-      <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>
+      <div className="p-3 sm:p-4">{children}</div>
+      <figcaption className="border-t border-border px-4 py-3 text-sm text-pretty text-muted">
+        {caption}
+      </figcaption>
     </figure>
   );
 }
 
+/*
+ * Rack units hanging off a data bus. As the figure scrolls in, the units
+ * power on in work order, 01 to 08 (see `.stack-*` in globals.css).
+ */
 export function SystemStack({ className }: { className?: string }) {
   const layers = [
     "HARDWARE",
@@ -141,7 +155,10 @@ export function SystemStack({ className }: { className?: string }) {
   ];
   return (
     <svg
-      className={cn("arch-canvas h-auto w-full text-cyan", className)}
+      className={cn(
+        "arch-canvas stack-canvas h-auto w-full text-cyan",
+        className,
+      )}
       viewBox="0 0 360 420"
       role="img"
       aria-labelledby="stack-title stack-desc"
@@ -153,18 +170,79 @@ export function SystemStack({ className }: { className?: string }) {
         contexto ni control.
       </desc>
       <Grid width={360} height={420} />
-      <Connector d="M 180 36 V 390" />
-      {layers.map((label, index) => (
-        <Block
-          key={label}
-          x={86}
-          y={24 + index * 48}
-          w={188}
-          h={36}
-          label={`${String(index + 1).padStart(2, "0")}  ${label}`}
-          gate={label === "SEGURIDAD"}
-        />
-      ))}
+      <Connector d="M 22 42 V 378" />
+      {layers.map((label, index) => {
+        const y = 24 + index * 48;
+        const gate = label === "SEGURIDAD";
+        const style = { "--i": index } as React.CSSProperties;
+        return (
+          <g key={label} className="arch-node stack-unit" style={style}>
+            <path
+              d={`M 22 ${y + 18} H 44`}
+              stroke="currentColor"
+              strokeWidth="1"
+              opacity="0.4"
+            />
+            <rect
+              x={44}
+              y={y}
+              width={292}
+              height={36}
+              className={gate ? "arch-gate" : "arch-block"}
+            />
+            <circle
+              cx={62}
+              cy={y + 18}
+              r={8}
+              fill="currentColor"
+              opacity="0.22"
+              className={cn("stack-glow", gate && "text-violet")}
+              style={style}
+            />
+            <circle
+              cx={62}
+              cy={y + 18}
+              r={3.5}
+              fill="currentColor"
+              className={cn("stack-led", gate && "text-violet")}
+              style={style}
+            />
+            <text
+              x={80}
+              y={y + 22}
+              fill="#64748b"
+              fontSize="9"
+              fontFamily="ui-monospace, monospace"
+              letterSpacing="0.12em"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </text>
+            <text
+              x={104}
+              y={y + 22}
+              fill="#f8fafc"
+              fontSize="10"
+              fontFamily="ui-monospace, monospace"
+              letterSpacing="0.14em"
+            >
+              {label}
+            </text>
+            {[0, 1, 2, 3].map((port) => (
+              <rect
+                key={port}
+                x={276 + port * 13}
+                y={y + 13}
+                width={8}
+                height={10}
+                fill="none"
+                stroke="#94a3b8"
+                strokeWidth="0.8"
+                opacity="0.45"
+              />
+            ))}
+          </g>
+        );
+      })}
     </svg>
   );
 }

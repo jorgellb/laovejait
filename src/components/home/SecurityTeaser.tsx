@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function SecurityTeaser() {
   return (
-    <SectionFrame id="ciberseguridad" className="scroll-mt-28" channel="07">
+    <SectionFrame id="ciberseguridad" className="scroll-mt-28">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
         <div className="mx-auto w-full max-w-xs lg:order-2">
           <DefenceDepth />

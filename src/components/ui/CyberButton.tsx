@@ -16,12 +16,29 @@ type CyberButtonProps = {
 
 function variantClass(variant: Variant): string {
   if (variant === "primary") {
-    return "border border-cyan bg-cyan text-[#031014] hover:bg-transparent hover:text-cyan";
+    return "btn-primary border border-cyan bg-cyan text-[#031014] hover:bg-[#62f6ff] hover:shadow-[0_10px_34px_-8px_rgba(0,240,255,0.55)]";
   }
   if (variant === "secondary") {
-    return "border border-cyan bg-transparent text-cyan hover:bg-cyan hover:text-[#031014]";
+    return "border border-cyan/55 bg-cyan/[0.03] text-cyan hover:border-cyan hover:bg-cyan/10";
   }
-  return "border border-border bg-transparent text-foreground hover:border-cyan hover:text-cyan";
+  return "border border-border bg-transparent text-foreground hover:border-cyan/60 hover:text-cyan";
+}
+
+/** The arrow says where the link goes: another page, further down, or another site. */
+function Arrow({ href }: { href: string }) {
+  if (href.startsWith("tel:") || href.startsWith("mailto:")) return null;
+  if (href.startsWith("#")) {
+    return (
+      <span aria-hidden="true" className="btn-arrow btn-arrow-down">
+        ↓
+      </span>
+    );
+  }
+  return (
+    <span aria-hidden="true" className="btn-arrow">
+      {href.startsWith("http") ? "↗" : "→"}
+    </span>
+  );
 }
 
 export function CyberButton({
@@ -35,7 +52,7 @@ export function CyberButton({
   ...rest
 }: CyberButtonProps) {
   const styles = cn(
-    "clip-tech inline-flex items-center justify-center gap-2 px-5 py-3 font-mono text-[0.72rem] font-medium tracking-[0.18em] uppercase transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60",
+    "btn inline-flex items-center justify-center gap-2.5 px-5 py-3 sm:whitespace-nowrap font-mono text-[0.72rem] font-medium tracking-[0.16em] uppercase transition-[background-color,border-color,color,box-shadow] duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60",
     variantClass(variant),
     className,
   );
@@ -60,12 +77,14 @@ export function CyberButton({
             : {})}
         >
           {children}
+          <Arrow href={href} />
         </a>
       );
     }
     return (
       <Link href={href} scroll className={styles} onClick={onClick}>
         {children}
+        <Arrow href={href} />
       </Link>
     );
   }

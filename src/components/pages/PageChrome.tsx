@@ -4,9 +4,12 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 import { Breadcrumbs, type Crumb } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CyberButton } from "@/components/ui/CyberButton";
+import { Eyebrow } from "@/components/ui/SectionHeading";
 import { relatedByPage } from "@/data/site-nav";
 import type { FaqItem } from "@/data/faqs";
 import { cn } from "@/lib/utils";
+
+const step = (d: number) => ({ "--d": d }) as React.CSSProperties;
 
 export function PageHero({
   crumbs,
@@ -36,22 +39,38 @@ export function PageHero({
   return (
     <article
       id={id}
-      className="scroll-mt-28 border-b border-border px-4 py-12 sm:px-6"
+      className="relative scroll-mt-28 overflow-hidden border-b border-border px-4 pt-10 pb-16 sm:px-6 lg:pb-20"
     >
       <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-48 right-[-8%] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(0,240,255,0.1),transparent_62%)]"
+      />
+      <div
         className={cn(
-          "mx-auto grid max-w-7xl items-start gap-10",
+          "relative mx-auto grid max-w-7xl items-start gap-12",
           diagram ? "lg:grid-cols-2" : false,
         )}
       >
         <div className={reverse ? "lg:order-2" : undefined}>
           <Breadcrumbs items={crumbs} />
-          <p className="tech-label mt-8">{eyebrow}</p>
-          <h1 className="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+          <Eyebrow className="boot mt-10">{eyebrow}</Eyebrow>
+          <h1
+            className={cn(
+              "boot mt-5 max-w-3xl text-balance text-4xl font-semibold tracking-[-0.04em] sm:text-5xl lg:leading-[1.02]",
+              // Los títulos largos bajan un escalón para no ocupar seis líneas.
+              title.length > 60 ? "lg:text-[2.85rem]" : "lg:text-[3.6rem]",
+            )}
+            style={step(1)}
+          >
             {title}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted">{lead}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <p className="lead boot mt-6 max-w-2xl" style={step(2)}>
+            {lead}
+          </p>
+          <div
+            className="boot mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+            style={step(3)}
+          >
             <CyberButton href={primaryHref}>{primaryLabel}</CyberButton>
             {secondaryHref && secondaryLabel ? (
               <CyberButton href={secondaryHref} variant="secondary">
@@ -61,7 +80,12 @@ export function PageHero({
           </div>
         </div>
         {diagram ? (
-          <div className={reverse ? "lg:order-1" : undefined}>{diagram}</div>
+          <div
+            className={cn("boot", reverse ? "lg:order-1" : undefined)}
+            style={step(2)}
+          >
+            {diagram}
+          </div>
         ) : null}
       </div>
     </article>
@@ -72,24 +96,36 @@ export function RelatedSystems({ path }: { path: string }) {
   const items = relatedByPage[path];
   if (!items?.length) return null;
   return (
-    <section className="border-b border-border px-4 py-16 sm:px-6">
+    <section className="relative border-b border-border px-4 py-20 sm:px-6">
       <div className="mx-auto max-w-7xl">
-        <p className="tech-label">RELATED SYSTEMS</p>
-        <h2 className="mt-3 text-2xl font-semibold">Sistemas conectados</h2>
-        <p className="mt-3 max-w-2xl text-muted">
+        <Eyebrow>Sistemas relacionados</Eyebrow>
+        <h2 className="reveal mt-4 text-3xl font-semibold tracking-[-0.03em]">
+          Sistemas conectados
+        </h2>
+        <p className="lead reveal mt-4 max-w-2xl">
           Ninguna de estas capas se sostiene sola. Desde aquí puedes continuar
           por el siguiente componente del mismo sistema.
         </p>
-        <ul className="mt-8 grid gap-3 md:grid-cols-3">
-          {items.map((item) => (
+        <ul className="mt-10 grid gap-3 md:grid-cols-3">
+          {items.map((item, index) => (
             <li key={item.href}>
               <Link
                 href={item.href}
                 scroll
-                className="flex min-h-16 items-center justify-between border border-border bg-background-panel px-4 py-4 text-sm hover:border-cyan hover:text-cyan"
+                className="card-link reveal flex min-h-20 items-center justify-between gap-4 px-5 py-5 text-[0.95rem] text-foreground"
+                style={{ "--i": index % 3 } as React.CSSProperties}
               >
-                <span>{item.label}</span>
-                <span aria-hidden="true" className="font-mono text-cyan">
+                <span className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="port port-idle text-cyan"
+                  />
+                  {item.label}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="card-arrow font-mono text-cyan"
+                >
                   →
                 </span>
               </Link>
@@ -137,14 +173,16 @@ export function CopyBlock({
   return (
     <section
       id={id}
-      className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6"
+      className="scroll-mt-28 border-b border-border px-4 py-20 sm:px-6 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
         <p className="font-mono text-sm tracking-[0.2em] text-cyan">{index}</p>
-        <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight">
+        <h2 className="reveal mt-3 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
           {title}
         </h2>
-        <div className="mt-6 max-w-3xl space-y-4 text-muted">{children}</div>
+        <div className="reveal mt-6 max-w-3xl space-y-4 text-pretty text-muted">
+          {children}
+        </div>
       </div>
     </section>
   );
@@ -168,7 +206,7 @@ export function SplitSection({
   return (
     <section
       id={id}
-      className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6"
+      className="scroll-mt-28 border-b border-border px-4 py-20 sm:px-6 lg:py-24"
     >
       <div
         className={cn(
@@ -179,12 +217,16 @@ export function SplitSection({
           <p className="font-mono text-sm tracking-[0.2em] text-cyan">
             {index}
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+          <h2 className="reveal mt-3 text-balance text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
             {title}
           </h2>
-          <div className="mt-6 space-y-4 text-muted">{body}</div>
+          <div className="reveal mt-6 space-y-4 text-pretty text-muted">
+            {body}
+          </div>
         </div>
-        <div className={reverse ? "lg:order-1" : undefined}>{visual}</div>
+        <div className={cn("reveal", reverse ? "lg:order-1" : undefined)}>
+          {visual}
+        </div>
       </div>
     </section>
   );

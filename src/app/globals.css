@@ -12,6 +12,12 @@
   --border: rgba(148, 163, 184, 0.15);
   --cyan-dim: rgba(0, 240, 255, 0.12);
   --violet-dim: rgba(191, 0, 255, 0.14);
+  /* Superficie al pasar el cursor y borde «encendido». */
+  --background-raised: #0e1626;
+  --border-lit: rgba(0, 240, 255, 0.42);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Deja animar alturas hasta `auto` (acordeón de preguntas). */
+  interpolate-size: allow-keywords;
 }
 
 @theme inline {
@@ -65,6 +71,24 @@ body::before {
     auto,
     64px 64px,
     64px 64px;
+  /* La rejilla se desvanece hacia abajo: da profundidad sin tapar el texto. */
+  mask-image: radial-gradient(
+    ellipse 120% 90% at 50% 0%,
+    #000 35%,
+    rgba(0, 0, 0, 0.35) 75%,
+    transparent 100%
+  );
+}
+
+/* Grano fijo y muy tenue: quita el aspecto plano del negro sin repintar. */
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
@@ -75,17 +99,6 @@ body::before {
 :focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 3px;
-}
-
-.clip-tech {
-  clip-path: polygon(
-    12px 0,
-    100% 0,
-    100% calc(100% - 12px),
-    calc(100% - 12px) 100%,
-    0 100%,
-    0 12px
-  );
 }
 
 .corner-frame {
@@ -117,8 +130,9 @@ body::before {
 
 .tech-label {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--cyan);
 }
@@ -810,5 +824,424 @@ body::before {
   .vd-rise {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* ══ Sistema visual «encendido» ═══════════════════════════════════════
+   Cada sección se enciende al entrar: el piloto de su etiqueta se ilumina
+   y el contenido sube. El estado por defecto es siempre el final (piloto
+   encendido, contenido visible): sin animaciones ligadas al scroll o con
+   movimiento reducido, la página se ve completa desde el principio. */
+
+@layer components {
+  .display-hero {
+    font-size: clamp(2.4rem, 1.1rem + 3.3vw, 3.9rem);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.048em;
+    text-wrap: balance;
+  }
+
+  .display-section {
+    font-size: clamp(2rem, 1.45rem + 2.1vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.036em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+    line-height: 1.65;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  /* Piloto de estado. Encendido por defecto: es el estado final. */
+  .port {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1px solid currentColor;
+    background-color: currentColor;
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, currentColor 14%, transparent),
+      0 0 12px color-mix(in srgb, currentColor 60%, transparent);
+  }
+
+  /* Piloto de tarjeta: apagado hasta que se apunta o se enfoca. */
+  .port-idle {
+    background-color: transparent;
+    box-shadow: none;
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .section-seam {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--seam, rgba(0, 240, 255, 0.3)) 50%,
+      transparent
+    );
+  }
+
+  /* Campos de formulario: el borde se enciende al enfocar. */
+  .field {
+    width: 100%;
+    border: 1px solid var(--border);
+    background-color: #050a14;
+    padding: 0.7rem 0.85rem;
+    color: var(--foreground);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .field:hover {
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14);
+  }
+
+  .field:user-invalid {
+    border-color: rgba(252, 165, 165, 0.7);
+  }
+
+  /* Tarjeta enlazada: se «enciende» al apuntarla. */
+  .card-link {
+    position: relative;
+    border: 1px solid var(--border);
+    background-color: var(--background-panel);
+    transition:
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      translate 0.35s var(--ease-out);
+  }
+
+  .card-arrow {
+    transition: translate 0.35s var(--ease-out);
+  }
+
+  .card-link:focus-visible .port-idle {
+    background-color: currentColor;
+    box-shadow: 0 0 12px color-mix(in srgb, currentColor 60%, transparent);
+  }
+
+  @media (hover: hover) {
+    .card-link:hover {
+      border-color: var(--border-lit);
+      background-color: var(--background-raised);
+    }
+
+    .card-link:hover .port-idle {
+      background-color: currentColor;
+      box-shadow: 0 0 12px color-mix(in srgb, currentColor 60%, transparent);
+    }
+
+    .card-link:hover .card-arrow {
+      translate: 0.3rem 0;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card-link:hover {
+      translate: 0 -3px;
+    }
+  }
+
+  /* Botones: esquinas en bisel con el borde dibujado entero donde hay
+     corner-shape; si no, el principal se recorta y los de contorno quedan
+     rectos (recortarlos cortaría su borde). */
+  .btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-arrow {
+    transition: translate 0.3s var(--ease-out);
+  }
+
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    translate: -110% 0;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 70%
+    );
+  }
+
+  @media (hover: hover) {
+    .btn:hover .btn-arrow {
+      translate: 3px 0;
+    }
+
+    .btn:hover .btn-arrow-down {
+      translate: 0 2px;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn-primary:hover::after {
+      translate: 110% 0;
+      transition: translate 0.75s var(--ease-out);
+    }
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
+    );
+  }
+}
+
+@supports (corner-shape: bevel) {
+  .btn {
+    border-radius: 10px 0;
+    corner-shape: bevel;
+  }
+}
+
+@supports not (corner-shape: bevel) {
+  .btn-primary {
+    clip-path: polygon(
+      10px 0,
+      100% 0,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      0 100%,
+      0 10px
+    );
+  }
+
+  /* El recorte taparía el contorno de foco: se dibuja por dentro. */
+  .btn-primary:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px #031014;
+  }
+}
+
+/* Acordeón de preguntas: la respuesta se despliega en vez de aparecer. */
+details.faq::details-content {
+  block-size: 0;
+  overflow-y: clip;
+}
+
+details.faq[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.faq::details-content {
+    transition:
+      block-size 0.4s var(--ease-out),
+      content-visibility 0.4s;
+    transition-behavior: allow-discrete;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1.75rem;
+  }
+}
+
+@keyframes port-on {
+  from {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+@keyframes draw-in {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes node-on {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes unit-on {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@keyframes led-on {
+  from {
+    fill: #1e293b;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Encendido ligado al scroll. El piloto conmuta (steps), no se funde:
+   así se lee como un interruptor. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal {
+      animation: rise-in auto var(--ease-out) backwards;
+      animation-timeline: view();
+      animation-range: cover calc(var(--i, 0) * 3%) cover
+        calc(22% + var(--i, 0) * 3%);
+    }
+
+    .reveal-port {
+      animation: port-on auto steps(1, end) backwards;
+      animation-timeline: view();
+      /* --i escalona puertos que comparten fila (los pasos del proceso). */
+      animation-range: cover calc(var(--i, 0) * 4%) cover
+        calc(24% + var(--i, 0) * 4%);
+    }
+
+    /* Pila de capas: las unidades se encienden en orden de trabajo. */
+    .stack-canvas {
+      view-timeline-name: --stack;
+      view-timeline-axis: block;
+    }
+
+    .stack-unit {
+      animation: unit-on auto linear backwards;
+      animation-timeline: --stack;
+      animation-range: cover calc(14% + var(--i, 0) * 3.5%) cover
+        calc(18% + var(--i, 0) * 3.5%);
+    }
+
+    .stack-led {
+      animation: led-on auto steps(1, end) backwards;
+      animation-timeline: --stack;
+      animation-range: cover calc(14% + var(--i, 0) * 3.5%) cover
+        calc(18% + var(--i, 0) * 3.5%);
+    }
+
+    .stack-glow {
+      animation: fade-in auto linear backwards;
+      animation-timeline: --stack;
+      animation-range: cover calc(17% + var(--i, 0) * 3.5%) cover
+        calc(21% + var(--i, 0) * 3.5%);
+    }
+
+    .reveal-draw {
+      stroke-dasharray: 100;
+      animation: draw-in auto linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 40%;
+    }
+  }
+
+  /* Arranque de la portada, por tiempo: primero la base, la IA al final. */
+  .boot {
+    animation: rise-in 0.9s var(--ease-out) backwards;
+    animation-delay: calc(80ms + var(--d, 0) * 90ms);
+  }
+
+  .boot-port {
+    animation: port-on 1ms steps(1, end) backwards;
+    animation-delay: calc(80ms + var(--d, 0) * 90ms);
+  }
+
+  .boot-draw {
+    stroke-dasharray: 100;
+    animation: draw-in 0.8s var(--ease-out) backwards;
+    animation-delay: calc(450ms + var(--d, 0) * 120ms);
+  }
+
+  .boot-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: node-on 0.55s var(--ease-out) backwards;
+    animation-delay: calc(450ms + var(--d, 0) * 120ms);
+  }
+
+  .boot-fade {
+    animation: fade-in 0.8s ease backwards;
+    animation-delay: calc(450ms + var(--d, 0) * 120ms);
+  }
+}
+
+/* Las animaciones ligadas al scroll no gastan fuera de pantalla y deben
+   seguir el scroll siempre, aunque MotionGate pause la sección. */
+[data-motion="paused"] .reveal,
+[data-motion="paused"] .reveal-port,
+[data-motion="paused"] .reveal-draw,
+[data-motion="paused"] .stack-unit,
+[data-motion="paused"] .stack-led,
+[data-motion="paused"] .stack-glow {
+  animation-play-state: running !important;
+}
+
+/* Transición entre páginas: la cabecera queda quieta, el contenido sale
+   hacia arriba y el nuevo entra subiendo. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page-out) {
+    animation: 180ms ease-in both vt-out;
+  }
+
+  ::view-transition-new(.page-in) {
+    animation: 460ms var(--ease-out) 90ms both vt-in;
+  }
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
   }
 }

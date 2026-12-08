@@ -13,23 +13,26 @@ import { hubPreviewSectors } from "@/data/site-nav";
 export function SectorPreview() {
   const sectors = hubPreviewSectors
     .map((slug) => getIaSector(slug))
-    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+    // El número de cada tarjeta es su posición en el catálogo: en orden se lee.
+    .sort((a, b) => a.hubOrder - b.hubOrder);
 
   return (
-    <SectionFrame tone="violet" channel="06">
+    <SectionFrame tone="violet">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="DATA CHANNEL // IA BY INDUSTRY"
+          eyebrow="IA por sector"
           title="La misma tecnología. Procesos completamente distintos."
           description="Un agente de IA para una nave industrial no trabaja con los mismos datos ni toma las mismas acciones que uno para una clínica, una comercializadora eléctrica o una empresa agrícola."
         />
         <div className="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {sectors.map((sector) => (
+          {sectors.map((sector, index) => (
             <Link
               key={sector.slug}
               href={iaSectorPath(sector.slug)}
               scroll
-              className="group relative min-h-44 overflow-hidden bg-background-panel p-5 hover:bg-cyan/5"
+              className="group reveal relative min-h-44 overflow-hidden bg-background-panel p-5 transition-colors duration-300 hover:bg-background-raised"
+              style={{ "--i": index % 3 } as React.CSSProperties}
             >
               {sector.image.src ? (
                 <Image
@@ -38,7 +41,7 @@ export function SectorPreview() {
                   width={sector.image.width}
                   height={sector.image.height}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 transition-opacity group-hover:opacity-40"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 transition-[opacity,scale] duration-500 motion-safe:group-hover:scale-[1.03] group-hover:opacity-45"
                 />
               ) : null}
               <div className="relative">
@@ -56,7 +59,7 @@ export function SectorPreview() {
         <p className="mt-4 text-xs text-muted">{conceptualCaption}</p>
         <div className="mt-8">
           <CyberButton href="/ia-por-sector">
-            Explorar los 14 modelos →
+            Explorar los 14 modelos
           </CyberButton>
         </div>
       </div>

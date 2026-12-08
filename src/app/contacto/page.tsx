@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { CircuitLines } from "@/components/graphics/overlays";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { CyberButton } from "@/components/ui/CyberButton";
+import { Eyebrow } from "@/components/ui/SectionHeading";
 import {
   companyConfig,
   formatPostalAddress,
@@ -21,6 +20,29 @@ export const metadata: Metadata = {
     "Solicita un diagnóstico de infraestructura, redes, ciberseguridad o un proyecto de IA para tu empresa en el Levante Almeriense.",
   ),
 };
+
+const step = (d: number) => ({ "--d": d }) as React.CSSProperties;
+
+const channels = [
+  {
+    label: "Teléfono",
+    value: companyConfig.phone,
+    href: phoneHref(),
+    arrow: "→",
+  },
+  {
+    label: "Correo",
+    value: companyConfig.email,
+    href: mailHref(),
+    arrow: "→",
+  },
+  {
+    label: "WhatsApp",
+    value: "Hablar con un técnico",
+    href: technicianHref(),
+    arrow: "↗",
+  },
+];
 
 export default async function ContactPage({
   searchParams,
@@ -42,53 +64,66 @@ export default async function ContactPage({
   const defaultService =
     mapped ?? (motivo === "ia" || selectedSector ? "Proyecto de IA" : "");
   return (
-    <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-16 text-cyan/20">
-        <CircuitLines />
-      </div>
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_minmax(0,28rem)]">
+    <section className="relative overflow-clip">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-56 left-[-10%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(0,240,255,0.09),transparent_62%)]"
+      />
+      <div className="relative mx-auto grid w-full max-w-7xl items-start gap-12 px-4 pt-10 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-20 lg:pb-28">
         <div>
           <Breadcrumbs
             items={[{ name: "Inicio", href: "/" }, { name: "Contacto" }]}
           />
-          <p className="tech-label mt-8">CONTACTO</p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+          <Eyebrow className="boot mt-10">Contacto</Eyebrow>
+          <h1 className="display-hero boot mt-5" style={step(1)}>
             Solicitar diagnóstico
           </h1>
-          <p className="mt-5 max-w-xl text-muted">
+          <p className="lead boot mt-6 max-w-xl" style={step(2)}>
             Cuéntanos qué necesitas mejorar: servidores, red, seguridad, soporte
             técnico o automatización mediante inteligencia artificial.
             Analizaremos el problema y plantearemos una solución adecuada a tu
             entorno.
           </p>
-          <ul className="mt-6 space-y-2 text-sm text-muted">
-            <li>
-              Teléfono:{" "}
-              <a href={phoneHref()} className="text-cyan hover:underline">
-                {companyConfig.phone}
+          <address
+            className="boot mt-10 grid gap-3 not-italic sm:grid-cols-2"
+            style={step(3)}
+          >
+            {channels.map((channel) => (
+              <a
+                key={channel.label}
+                href={channel.href}
+                className="card-link group flex flex-col gap-3 p-5 text-cyan"
+              >
+                <span className="flex items-center justify-between">
+                  <span className="tech-label">{channel.label}</span>
+                  <span aria-hidden="true" className="port port-idle" />
+                </span>
+                <span className="flex items-baseline justify-between gap-3 text-base font-medium text-foreground">
+                  {channel.value}
+                  <span aria-hidden="true" className="card-arrow text-cyan">
+                    {channel.arrow}
+                  </span>
+                </span>
               </a>
-            </li>
-            <li>
-              Correo:{" "}
-              <a href={mailHref()} className="text-cyan hover:underline">
-                {companyConfig.email}
-              </a>
-            </li>
-            <li>{formatPostalAddress()}</li>
-          </ul>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <CyberButton href={technicianHref()} variant="secondary">
-              Hablar con un técnico
-            </CyberButton>
-          </div>
+            ))}
+            <p className="flex flex-col gap-3 border border-border p-5">
+              <span className="tech-label text-muted">Oficina</span>
+              <span className="text-base text-foreground">
+                {formatPostalAddress()}
+              </span>
+            </p>
+          </address>
         </div>
-        <ContactForm
-          defaultService={defaultService}
-          sector={selectedSector?.slug ?? ""}
-          sectorLabel={selectedSector?.name ?? ""}
-          cta={cta ?? ""}
-          origen={origen ?? "/contacto"}
-        />
+        <div className="boot" style={step(2)}>
+          <ContactForm
+            defaultService={defaultService}
+            sector={selectedSector?.slug ?? ""}
+            sectorLabel={selectedSector?.name ?? ""}
+            cta={cta ?? ""}
+            origen={origen ?? "/contacto"}
+            headingAs="h2"
+          />
+        </div>
       </div>
     </section>
   );

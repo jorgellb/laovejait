@@ -16,7 +16,7 @@ export default function NotFound() {
         Esa URL no existe en este sitio. Vuelve al inicio, consulta los
         servicios actuales o abre el formulario de contacto.
       </p>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <CyberButton href="/">Inicio</CyberButton>
         <CyberButton href="/servicios" variant="secondary">
           Servicios

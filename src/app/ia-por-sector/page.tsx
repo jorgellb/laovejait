@@ -82,7 +82,7 @@ export default function IaPorSectorPage() {
               ni la misma automatización. El objetivo es reducir trabajo manual,
               mejorar decisiones y construir procesos mantenibles.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <CyberButton href="#sectores">Explorar sectores</CyberButton>
               <CyberButton
                 href={iaContactHref({

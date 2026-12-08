@@ -22,7 +22,7 @@ export default function GonePage() {
         digitales) que La Oveja IT ya no presta. No existe un equivalente en la
         web actual.
       </p>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <CyberButton href="/">Inicio</CyberButton>
         <CyberButton href="/servicios" variant="secondary">
           Servicios actuales

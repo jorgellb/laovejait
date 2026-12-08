@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { CircuitLines } from "@/components/graphics/overlays";
 import {
   companyConfig,
   formatPostalAddress,
@@ -15,16 +14,29 @@ import { contactHref, serviceLinks } from "@/data/site-nav";
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-border bg-background-secondary">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-10 text-cyan/20">
-        <CircuitLines />
-      </div>
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-5">
+      <span aria-hidden="true" className="section-seam" />
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-5">
         <div>
-          <p className="font-mono text-[0.62rem] tracking-[0.28em] text-cyan">
-            {companyConfig.legalName.toUpperCase()}
+          <p className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="grid size-7 grid-cols-2 gap-0.5"
+            >
+              <span className="bg-cyan" />
+              <span className="border border-cyan" />
+              <span className="border border-violet/80" />
+              <span className="bg-violet/80" />
+            </span>
+            <span className="font-mono text-[0.68rem] tracking-[0.26em] text-foreground">
+              {companyConfig.legalName.toUpperCase()}
+            </span>
           </p>
-          <p className="mt-4 max-w-sm text-sm text-muted">
+          <p className="mt-5 max-w-sm text-sm text-pretty text-muted">
             {companyConfig.tagline}
+          </p>
+          <p className="mt-6 flex items-center gap-2.5 font-mono text-[0.62rem] tracking-[0.18em] text-muted uppercase">
+            <span aria-hidden="true" className="port size-1.5 text-cyan" />
+            Vera · Levante Almeriense
           </p>
         </div>
 
@@ -35,7 +47,7 @@ export function Footer() {
               <Link
                 href="/inteligencia-artificial"
                 scroll
-                className="text-muted hover:text-cyan"
+                className="text-muted transition-colors hover:text-cyan"
               >
                 Inteligencia artificial
               </Link>
@@ -45,7 +57,7 @@ export function Footer() {
                 <Link
                   href={item.href}
                   scroll
-                  className="text-muted hover:text-cyan"
+                  className="text-muted transition-colors hover:text-cyan"
                 >
                   {item.label.replace(", Wi-Fi y TPV", "")}
                 </Link>
@@ -61,7 +73,7 @@ export function Footer() {
               <Link
                 href="/ia-por-sector"
                 scroll
-                className="text-muted hover:text-cyan"
+                className="text-muted transition-colors hover:text-cyan"
               >
                 Todos los modelos
               </Link>
@@ -71,7 +83,7 @@ export function Footer() {
                 <Link
                   href={iaSectorPath(item.slug)}
                   scroll
-                  className="text-muted hover:text-cyan"
+                  className="text-muted transition-colors hover:text-cyan"
                 >
                   {item.label}
                 </Link>
@@ -88,7 +100,7 @@ export function Footer() {
                 <Link
                   href={municipalityHref(item.slug)}
                   scroll
-                  className="text-muted hover:text-cyan"
+                  className="text-muted transition-colors hover:text-cyan"
                 >
                   Informático en {item.name}
                 </Link>

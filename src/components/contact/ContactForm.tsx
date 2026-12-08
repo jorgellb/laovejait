@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { submitContact } from "@/app/contacto/actions";
 import { CyberButton } from "@/components/ui/CyberButton";
 import { GlowBorder } from "@/components/ui/GlowBorder";
+import { Eyebrow } from "@/components/ui/SectionHeading";
 import { municipalities } from "@/data/municipalities";
 import { serviceInquiryOptions } from "@/data/services";
 
@@ -16,12 +17,15 @@ export function ContactForm({
   sectorLabel = "",
   cta = "",
   origen = "",
+  headingAs: Heading = "h3",
 }: {
   defaultService?: string;
   sector?: string;
   sectorLabel?: string;
   cta?: string;
   origen?: string;
+  /** h2 cuando el formulario es la pieza principal de la página. */
+  headingAs?: "h2" | "h3";
 }) {
   const [state, formAction, pending] = useActionState(
     submitContact,
@@ -30,9 +34,11 @@ export function ContactForm({
   const processLabel = sector ? "Proceso que quieres mejorar" : "Mensaje";
 
   return (
-    <GlowBorder className="relative p-5 sm:p-6">
-      <p className="tech-label">SOLICITUD</p>
-      <h3 className="mt-3 text-xl font-semibold">Diagnóstico inicial</h3>
+    <GlowBorder className="relative p-5 sm:p-7">
+      <Eyebrow>Solicitud</Eyebrow>
+      <Heading className="mt-3 text-xl font-semibold tracking-[-0.02em]">
+        Diagnóstico inicial
+      </Heading>
       {sectorLabel ? (
         <p className="mt-2 font-mono text-[0.62rem] tracking-[0.16em] text-cyan uppercase">
           Modelo {"//"} {sectorLabel}
@@ -45,50 +51,49 @@ export function ContactForm({
         <input type="hidden" name="source_url" value={origen} />
         <input type="hidden" name="source_page" value={origen} />
         <input type="hidden" name="cta_position" value={cta} />
-        <label className="grid gap-1 text-sm">
-          Nombre
-          <input
-            name="name"
-            required
-            autoComplete="name"
-            className="border border-border bg-background px-3 py-2 text-foreground"
-          />
-        </label>
-        <label className="grid gap-1 text-sm">
-          Empresa
-          <input
-            name="company"
-            required
-            autoComplete="organization"
-            className="border border-border bg-background px-3 py-2 text-foreground"
-          />
-        </label>
-        <label className="grid gap-1 text-sm">
-          Email
-          <input
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            className="border border-border bg-background px-3 py-2 text-foreground"
-          />
-        </label>
-        <label className="grid gap-1 text-sm">
-          Teléfono
-          <input
-            name="phone"
-            type="tel"
-            required
-            autoComplete="tel"
-            className="border border-border bg-background px-3 py-2 text-foreground"
-          />
-        </label>
-        <label className="grid gap-1 text-sm">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-2 text-sm text-foreground/90">
+            Nombre
+            <input name="name" required autoComplete="name" className="field" />
+          </label>
+          <label className="grid gap-2 text-sm text-foreground/90">
+            Empresa
+            <input
+              name="company"
+              required
+              autoComplete="organization"
+              className="field"
+            />
+          </label>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-2 text-sm text-foreground/90">
+            Email
+            <input
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              className="field"
+            />
+          </label>
+          <label className="grid gap-2 text-sm text-foreground/90">
+            Teléfono
+            <input
+              name="phone"
+              type="tel"
+              required
+              autoComplete="tel"
+              className="field"
+            />
+          </label>
+        </div>
+        <label className="grid gap-2 text-sm text-foreground/90">
           Municipio
           <select
             name="municipality"
             required
-            className="border border-border bg-background px-3 py-2 text-foreground"
+            className="field"
             defaultValue=""
           >
             <option value="" disabled>
@@ -102,12 +107,12 @@ export function ContactForm({
             <option value="Otro">Otro</option>
           </select>
         </label>
-        <label className="grid gap-1 text-sm">
+        <label className="grid gap-2 text-sm text-foreground/90">
           Servicio
           <select
             name="service"
             required
-            className="border border-border bg-background px-3 py-2 text-foreground"
+            className="field"
             defaultValue={defaultService}
           >
             <option value="" disabled>
@@ -120,14 +125,9 @@ export function ContactForm({
             ))}
           </select>
         </label>
-        <label className="grid gap-1 text-sm">
+        <label className="grid gap-2 text-sm text-foreground/90">
           {processLabel}
-          <textarea
-            name="message"
-            required
-            rows={5}
-            className="border border-border bg-background px-3 py-2 text-foreground"
-          />
+          <textarea name="message" required rows={5} className="field" />
         </label>
         <div
           aria-hidden="true"
@@ -141,7 +141,7 @@ export function ContactForm({
             type="checkbox"
             value="on"
             required
-            className="mt-1"
+            className="mt-1 size-4 accent-cyan"
           />
           <span>
             He leído y acepto la{" "}

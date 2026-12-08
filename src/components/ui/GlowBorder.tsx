@@ -1,5 +1,9 @@
 import { cn } from "@/lib/utils";
 
+/**
+ * Panel surface: a faint top light, a deep shadow and two corner marks
+ * (cyan where it starts, violet where it closes).
+ */
 export function GlowBorder({
   children,
   className,
@@ -10,15 +14,19 @@ export function GlowBorder({
   return (
     <div
       className={cn(
-        "relative border border-border bg-background-panel/80",
-        "shadow-[0_0_0_1px_rgba(0,240,255,0.04),0_20px_80px_rgba(0,0,0,0.35)]",
+        "relative border border-border bg-background-panel/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),transparent_38%)]",
+        "shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_30px_70px_-30px_rgba(0,0,0,0.7)]",
         className,
       )}
     >
-      <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-cyan/70" />
-      <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-cyan/70" />
-      <span className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-violet/50" />
-      <span className="pointer-events-none absolute right-0 bottom-0 h-3 w-3 border-r border-b border-violet/50" />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-px -left-px h-3 w-3 border-t border-l border-cyan/80"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-px -bottom-px h-3 w-3 border-r border-b border-violet/60"
+      />
       {children}
     </div>
   );

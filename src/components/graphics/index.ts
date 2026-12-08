@@ -4,10 +4,7 @@ export {
   GridOverlay,
   NeuralMesh,
   RadarPulse,
-  ScanDecor,
   SectionDividerTech,
-  SignalLines,
-  TechGrid,
   VectorFieldDecor,
 } from "@/components/graphics/overlays";
 export { CoverageLegend, CoverageMap } from "@/components/graphics/CoverageMap";
@@ -20,5 +17,4 @@ export {
 } from "@/components/graphics/AIDataPipeline";
 export { DataFlow, FlowNode, FlowPath } from "@/components/graphics/DataFlow";
 export { ServiceScene, SectorScene } from "@/components/graphics/ServiceScenes";
-export { TechSectionDivider } from "@/components/graphics/TechSectionDivider";
 export { FieldLog } from "@/components/graphics/FieldLog";

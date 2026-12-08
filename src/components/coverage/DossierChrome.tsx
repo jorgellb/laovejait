@@ -135,7 +135,7 @@ export function DossierHero({
       {heroSlot(
         layout,
         "actions",
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <CyberButton href={contact}>{municipality.primaryCta}</CyberButton>
           <CyberButton href={municipality.secondaryHref} variant="secondary">
             {municipality.secondaryCta}
@@ -537,7 +537,7 @@ export function DossierCloser({
           {municipality.closingTitle}
         </h2>
         <p className="mt-5 max-w-2xl text-muted">{municipality.closingBody}</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <CyberButton href={contact}>{municipality.primaryCta}</CyberButton>
           {municipality.closingSecondary ? (
             <CyberButton href={technicianHref()} variant="secondary">

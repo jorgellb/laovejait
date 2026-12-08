@@ -127,11 +127,7 @@ export function SectorCollaboration({
   const checkedOn = checkedOnFormat.format(new Date(source.checkedOn));
 
   return (
-    <SectionFrame
-      id={collaboration.id}
-      tone="violet"
-      channel={`COLABORACIÓN // ${product.name.toUpperCase()}`}
-    >
+    <SectionFrame id={collaboration.id} tone="violet">
       <div className="mx-auto max-w-7xl">
         <span id="vd-new-tab" hidden>
           Se abre en una pestaña nueva.
@@ -272,14 +268,13 @@ export function SectorCollaboration({
               ))}
             </ul>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <CyberButton
               href={product.url}
               rel={partnerLinkRel}
               aria-describedby="vd-new-tab"
             >
               Ver {product.name}
-              <ArrowUpRight />
             </CyberButton>
             <CyberButton href={contact} variant="secondary">
               Hablar del servidor de mi clínica

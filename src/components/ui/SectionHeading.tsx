@@ -1,4 +1,3 @@
-import { SignalLines } from "@/components/graphics/overlays";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
@@ -9,6 +8,22 @@ type SectionHeadingProps = {
   id?: string;
 };
 
+/** Section label with a status light that switches on as it scrolls in. */
+export function Eyebrow({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <p className={cn("tech-label flex items-center gap-3", className)}>
+      <span aria-hidden="true" className="port reveal-port" />
+      {children}
+    </p>
+  );
+}
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -18,27 +33,23 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div
-      className={cn(
-        "flex max-w-none items-end gap-8",
-        align === "center" && "mx-auto justify-center text-center",
-      )}
+      className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}
     >
-      <div className="max-w-3xl">
-        {eyebrow ? <p className="tech-label mb-4">{eyebrow}</p> : null}
-        <h2
-          id={id}
-          className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+      {eyebrow ? (
+        <Eyebrow className={cn("mb-5", align === "center" && "justify-center")}>
+          {eyebrow}
+        </Eyebrow>
+      ) : null}
+      <h2 id={id} className="display-section reveal text-foreground">
+        {title}
+      </h2>
+      {description ? (
+        <p
+          className="lead reveal mt-6"
+          style={{ "--i": 1 } as React.CSSProperties}
         >
-          {title}
-        </h2>
-        {description ? (
-          <p className="mt-5 text-base text-muted sm:text-lg">{description}</p>
-        ) : null}
-      </div>
-      {align === "left" ? (
-        <div className="mb-2 hidden min-w-0 flex-1 text-cyan/30 lg:block">
-          <SignalLines className="h-10" />
-        </div>
+          {description}
+        </p>
       ) : null}
     </div>
   );

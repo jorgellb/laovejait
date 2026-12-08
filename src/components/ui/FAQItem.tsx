@@ -6,16 +6,19 @@ export function FAQItem({
   answer: string;
 }) {
   return (
-    <details className="group border-b border-border py-4">
-      <summary className="cursor-pointer list-none font-medium text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
-        <span className="flex items-start justify-between gap-4">
-          <span>{question}</span>
-          <span className="font-mono text-cyan transition group-open:rotate-45">
+    <details className="faq group border-b border-border">
+      <summary className="cursor-pointer list-none py-5 font-medium text-foreground transition-colors marker:hidden hover:text-cyan [&::-webkit-details-marker]:hidden">
+        <span className="flex items-start justify-between gap-6">
+          <span className="text-pretty">{question}</span>
+          <span
+            aria-hidden="true"
+            className="grid size-6 flex-none place-items-center border border-border font-mono text-cyan transition-[rotate,border-color] duration-300 group-open:rotate-45 group-open:border-cyan/60"
+          >
             +
           </span>
         </span>
       </summary>
-      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+      <p className="max-w-3xl pb-6 text-sm leading-relaxed text-pretty text-muted sm:text-base">
         {answer}
       </p>
     </details>

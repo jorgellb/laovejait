@@ -70,7 +70,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
               <span aria-hidden="true">↓</span>
             </a>
           ) : null}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <CyberButton href={contact}>
               Analizar un proceso de mi empresa
             </CyberButton>
@@ -359,7 +359,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
             disponibles y los sistemas implicados antes de proponer una
             arquitectura.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <CyberButton href={finalContact}>Analizar este proceso</CyberButton>
             <CyberButton href={technicianHref()} variant="secondary">
               Hablar con un técnico

@@ -20,12 +20,7 @@ const stack = [
 
 export function Interconnect() {
   return (
-    <SectionFrame
-      id="infraestructura"
-      tone="cyan"
-      className="scroll-mt-28"
-      channel="03"
-    >
+    <SectionFrame id="infraestructura" tone="cyan" className="scroll-mt-28">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         <div>
           <SectionHeading
@@ -37,7 +32,7 @@ export function Interconnect() {
             Construimos desde la base. Cada capa de la pila tiene página propia;
             aquí se ve por qué van juntas.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <CyberButton href="/infraestructura-ti">
               Infraestructura TI
             </CyberButton>
@@ -47,7 +42,7 @@ export function Interconnect() {
           </div>
         </div>
         <DiagramFigure
-          title="STACK SECTION"
+          title="Orden de trabajo · de la base a la IA"
           caption="Hardware, red, identidad, almacenamiento, datos y seguridad sostienen la IA y la automatización. No es una ilustración comercial: es el orden de trabajo."
         >
           <div className="hidden sm:block">

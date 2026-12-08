@@ -70,6 +70,25 @@ export function ServiceGlyph({
       </GlyphFrame>
     );
   }
+  if (id === "soporte") {
+    return (
+      <GlyphFrame className={className}>
+        <path d="M8 19 V16 A8 8 0 0 1 24 16 V19" />
+        <rect x="6" y="18" width="4" height="7" />
+        <rect x="22" y="18" width="4" height="7" />
+        <path d="M24 25 Q24 28 19 28 H16" />
+      </GlyphFrame>
+    );
+  }
+  if (id === "mantenimiento") {
+    return (
+      <GlyphFrame className={className}>
+        <rect x="6" y="8" width="20" height="18" />
+        <path d="M6 13 H26 M11 5 V10 M21 5 V10" />
+        <path d="M12 19 L15 22 L21 16" />
+      </GlyphFrame>
+    );
+  }
   return (
     <GlyphFrame className={className}>
       <rect x="8" y="7" width="16" height="18" />

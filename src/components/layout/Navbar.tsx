@@ -54,8 +54,12 @@ export function Navbar() {
 
   return (
     <header
+      style={{ viewTransitionName: "site-header" }}
       className={cn(
-        "sticky top-0 z-50 border-b border-border bg-[#030712]/80 backdrop-blur-md transition-[padding] duration-200",
+        "sticky top-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300",
+        compact || open
+          ? "border-border bg-[#030712]/90 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)]"
+          : "border-transparent bg-[#030712]/55",
       )}
     >
       <a

@@ -11,7 +11,6 @@ export function AIArchitecture() {
       aliasId="ia"
       tone="violet"
       className="scroll-mt-28"
-      channel="04"
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeading
@@ -22,7 +21,7 @@ export function AIArchitecture() {
         <div className="mt-10">
           <AIDataPipeline />
         </div>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <CyberButton href="/inteligencia-artificial">
             Arquitectura de IA
           </CyberButton>

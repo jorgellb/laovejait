@@ -26,7 +26,7 @@ const statuses: Record<string, string | undefined> = {
 
 export function ServiceGrid() {
   return (
-    <SectionFrame id="servicios" className="scroll-mt-28" channel="03">
+    <SectionFrame id="servicios" className="scroll-mt-28">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="SERVICIOS"
