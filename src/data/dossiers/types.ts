@@ -6,12 +6,6 @@ export const businessProfileLabel: Record<BusinessProfile, string> = {
   mixed: "Mixto / interior",
 };
 
-export const businessProfileCode: Record<BusinessProfile, string> = {
-  tourism: "TOURISM NODE",
-  industry: "BUSINESS NODE",
-  mixed: "MIXED NODE",
-};
-
 export type MunicipalityImage = {
   src: string;
   width: number;

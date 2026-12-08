@@ -122,7 +122,10 @@ export default function ServiciosPage() {
         }
       />
 
-      <CopyBlock index="00" title="Por qué no trabajamos cada pieza aislada">
+      <CopyBlock
+        index="Contexto"
+        title="Por qué no trabajamos cada pieza aislada"
+      >
         <p>
           Una empresa no nota «el servidor» o «la IA» por separado: nota si se
           puede facturar, si se abre el almacén, si un hotel da Wi-Fi o si un

@@ -121,7 +121,7 @@ export default function InfraestructuraPage() {
         }
       />
 
-      <CopyBlock index="00" id="topologia" title="El problema que evita">
+      <CopyBlock index="Contexto" id="topologia" title="El problema que evita">
         <p>
           Cuando el servidor es «el de siempre», nadie sabe qué hay instalado ni
           cómo volver atrás. Un disco que muere se lleva facturación, albaranes

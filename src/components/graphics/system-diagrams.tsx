@@ -380,40 +380,6 @@ export function HumanLoop({ className }: { className?: string }) {
   );
 }
 
-export function ProcessCycle({ className }: { className?: string }) {
-  const steps = ["SCAN", "ARCHITECT", "DEPLOY", "MONITOR", "IMPROVE"];
-  return (
-    <svg
-      className={cn(
-        "arch-canvas hidden h-auto w-full text-signal md:block",
-        className,
-      )}
-      viewBox="0 0 720 150"
-      role="img"
-      aria-labelledby="cycle-title cycle-desc"
-    >
-      <title id="cycle-title">Ciclo técnico</title>
-      <desc id="cycle-desc">
-        Analizar, diseñar, desplegar, monitorizar y mejorar. Improve vuelve a
-        Scan: no es un embudo.
-      </desc>
-      <Grid width={720} height={150} />
-      <Connector d="M 40 70 H 680" />
-      <Connector d="M 650 92 C 650 130 70 130 70 92" delay="0.6s" />
-      {steps.map((label, index) => (
-        <Block
-          key={label}
-          x={20 + index * 140}
-          y={48}
-          w={120}
-          h={44}
-          label={label}
-        />
-      ))}
-    </svg>
-  );
-}
-
 export function InfraTopology({ className }: { className?: string }) {
   return (
     <svg
@@ -611,9 +577,9 @@ export function VerticalSteps({
       {items.map((item, index) => (
         <li
           key={item}
-          className="flex items-center gap-3 border border-border bg-background-panel px-3 py-3"
+          className="flex items-center gap-3 rounded-xl border border-border bg-background-panel px-3 py-2.5"
         >
-          <span className="font-mono text-[0.62rem] tracking-[0.16em] text-signal">
+          <span className="grid size-7 flex-none place-items-center rounded-full bg-calima font-mono text-[0.62rem] text-tinta">
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className="text-sm">{item}</span>

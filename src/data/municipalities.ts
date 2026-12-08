@@ -1,5 +1,4 @@
 export {
-  businessProfileCode,
   businessProfileLabel,
   type BusinessProfile,
   type DossierFaq,

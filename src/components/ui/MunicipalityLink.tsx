@@ -16,7 +16,7 @@ export function MunicipalityLink({
       href={municipalityHref(slug)}
       scroll
       className={cn(
-        "border border-border bg-background-panel px-3 py-2 font-mono text-xs tracking-wide text-foreground transition-colors duration-300 hover:border-signal hover:text-signal",
+        "rounded-full border border-border bg-background-panel px-3.5 py-2 text-sm text-foreground transition-colors duration-300 hover:border-foreground hover:bg-background-secondary",
         className,
       )}
     >

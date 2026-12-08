@@ -408,6 +408,56 @@ body {
   pointer-events: auto;
 }
 
+/* Mapa de cobertura con la tinta de la carta: mar en calima, tierra en
+   vidrio de mar, nodos blancos con trazo de tinta. */
+.cov-sea {
+  fill: color-mix(in oklab, var(--calima) 40%, var(--background-panel));
+}
+
+.cov-land {
+  fill: color-mix(in oklab, var(--vidrio) 26%, var(--background-panel));
+  stroke: color-mix(in oklab, var(--foreground) 18%, transparent);
+  stroke-width: 1;
+}
+
+.cov-coast {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.cov-sea-label,
+.cov-note {
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  fill: var(--muted);
+}
+
+.cov-sea-label {
+  font-size: 9px;
+}
+
+.cov-note {
+  font-size: 8px;
+}
+
+.node-shell {
+  fill: var(--background-panel);
+  stroke: var(--foreground);
+}
+
+.coverage-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  fill: var(--foreground);
+  paint-order: stroke;
+  stroke: var(--background-panel);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
 .coverage-node:hover .node-shell,
 .coverage-node:focus-visible .node-shell,
 .coverage-node.is-active .node-shell {
@@ -1422,6 +1472,12 @@ details.faq[open]::details-content {
   }
 }
 
+@keyframes line-in {
+  from {
+    scale: 0 1;
+  }
+}
+
 /* La plancha pastel llega desplazada y encaja con el trazo. */
 @keyframes plate-in {
   from {
@@ -1792,6 +1848,21 @@ details.faq[open]::details-content {
       animation-range: cover 60% cover 66%;
     }
 
+    /* Ciclo de trabajo: la línea se traza de fase en fase y después
+       aparece el retorno al análisis. */
+    .process-line {
+      transform-origin: left center;
+      animation: line-in auto linear backwards;
+      animation-timeline: view();
+      animation-range: cover 12% cover 38%;
+    }
+
+    .process-loop {
+      animation: fade-in auto linear backwards;
+      animation-timeline: view();
+      animation-range: cover 30% cover 42%;
+    }
+
     /* Las piezas de las maquetas caen en su sitio al entrar en pantalla. */
     .iso-scene {
       view-timeline-name: --iso;
@@ -1900,7 +1971,9 @@ details.faq[open]::details-content {
 [data-motion="paused"] .iso-drop,
 [data-motion="paused"] .sec-layer,
 [data-motion="paused"] .sec-fall,
-[data-motion="paused"] .sec-stop {
+[data-motion="paused"] .sec-stop,
+[data-motion="paused"] .process-line,
+[data-motion="paused"] .process-loop {
   animation-play-state: running !important;
 }
 

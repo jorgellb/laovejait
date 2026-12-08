@@ -170,10 +170,8 @@ export function CopyBlock({
       className="scroll-mt-28 border-b border-border px-4 py-20 sm:px-6 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <p className="font-mono text-sm tracking-[0.2em] text-signal">
-          {index}
-        </p>
-        <h2 className="reveal mt-3 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+        <p className="eyebrow">{index}</p>
+        <h2 className="reveal mt-5 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
           {title}
         </h2>
         <div className="reveal mt-6 max-w-3xl space-y-4 text-pretty text-muted">
@@ -210,10 +208,8 @@ export function SplitSection({
         )}
       >
         <div className={reverse ? "lg:order-2" : undefined}>
-          <p className="font-mono text-sm tracking-[0.2em] text-signal">
-            {index}
-          </p>
-          <h2 className="reveal mt-3 text-balance text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+          <p className="eyebrow">{index}</p>
+          <h2 className="reveal mt-5 text-balance text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
             {title}
           </h2>
           <div className="reveal mt-6 space-y-4 text-pretty text-muted">

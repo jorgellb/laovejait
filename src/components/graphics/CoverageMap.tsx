@@ -10,7 +10,7 @@ import {
   coastPath,
 } from "@/data/coverage-geo";
 import {
-  businessProfileCode,
+  businessProfileLabel,
   getMunicipality,
   municipalityHref,
   type BusinessProfile,
@@ -31,7 +31,7 @@ function nodeBySlug(slug: string) {
 function previewFor(municipality: Municipality) {
   return {
     title: municipality.name,
-    code: businessProfileCode[municipality.businessProfile],
+    code: businessProfileLabel[municipality.businessProfile],
     profile: municipality.cardBlurb,
     items: municipality.previewItems.slice(0, 4),
     href: municipalityHref(municipality.slug),
@@ -80,11 +80,11 @@ export function CoverageMap({
   return (
     <div className={cn("relative", className)}>
       <label className="mb-3 grid gap-1 sm:hidden">
-        <span className="font-mono text-[0.62rem] tracking-[0.16em] text-muted">
-          SELECTOR TERRITORIAL
+        <span className="font-mono text-[0.62rem] tracking-[0.16em] text-muted uppercase">
+          Selector territorial
         </span>
         <select
-          className="border border-border bg-background px-3 py-2 text-sm text-foreground"
+          className="field text-sm"
           value={selected}
           onChange={(event) => setSelected(event.target.value)}
           aria-label="Seleccionar municipio de cobertura"
@@ -109,15 +109,16 @@ export function CoverageMap({
         aria-label="Red territorial de cobertura en el Levante Almeriense"
       >
         <rect
+          className="cov-sea"
           width={coverageViewBox.width}
           height={coverageViewBox.height}
-          fill="transparent"
+          rx="18"
           pointerEvents="none"
           aria-hidden="true"
         />
         <g
           className="coverage-grid"
-          opacity="0.12"
+          opacity="0.1"
           stroke="currentColor"
           strokeWidth="0.4"
           pointerEvents="none"
@@ -143,26 +144,14 @@ export function CoverageMap({
           ))}
         </g>
         <path
-          className="fill-signal/5"
+          className="cov-land"
           d={landPath}
-
           pointerEvents="none"
           aria-hidden="true"
         />
         <path
-          d={landPath}
-          fill="none"
-          stroke="rgba(148,163,184,0.35)"
-          strokeWidth="1.2"
-          pointerEvents="none"
-          aria-hidden="true"
-        />
-        <path
+          className="cov-coast"
           d={coastPath}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          opacity="0.7"
           pointerEvents="none"
           aria-hidden="true"
         />
@@ -180,13 +169,9 @@ export function CoverageMap({
           />
         ) : null}
         <text
+          className="cov-sea-label"
           x="400"
           y="390"
-          fill="currentColor"
-          opacity="0.35"
-          fontSize="9"
-          fontFamily="ui-monospace, monospace"
-          letterSpacing="0.18em"
           pointerEvents="none"
           aria-hidden="true"
         >
@@ -251,9 +236,7 @@ export function CoverageMap({
                 cx={node.x}
                 cy={node.y}
                 r={hub ? 12 : active ? 11 : 9}
-                fill="rgba(3,7,18,0.92)"
-                stroke="currentColor"
-                strokeWidth={hub || active ? 1.8 : 1}
+                strokeWidth={hub || active ? 1.8 : 1.1}
               />
               <circle
                 cx={node.x}
@@ -262,45 +245,34 @@ export function CoverageMap({
                 className={profileClass[municipality.businessProfile]}
               />
               <text
-                className="coverage-label fill-foreground"
+                className="coverage-label"
                 x={labelX}
                 y={node.y + node.dy}
                 textAnchor={node.anchor}
-
-                fontSize="11"
-                fontFamily="ui-monospace, monospace"
-                letterSpacing="0.04em"
               >
                 {municipality.name}
               </text>
             </a>
           );
         })}
-        <g
-          fill="currentColor"
-          opacity="0.55"
-          fontSize="8"
-          fontFamily="ui-monospace, monospace"
-          pointerEvents="none"
-          aria-hidden="true"
-        >
-          <text x="24" y="22" letterSpacing="0.2em">
-            LEVANTE_ALMERIENSE_NETWORK
+        <g className="cov-note" pointerEvents="none" aria-hidden="true">
+          <text x="24" y="26">
+            LEVANTE ALMERIENSE · RED DE COBERTURA
           </text>
-          <text x="24" y="488" letterSpacing="0.16em">
-            VERA = NODO DE REFERENCIA
+          <text x="24" y="488">
+            VERA · OFICINA DE REFERENCIA
           </text>
-          <text x="320" y="488" letterSpacing="0.16em">
-            12 NODOS LOCALES
+          <text x="320" y="488">
+            12 MUNICIPIOS
           </text>
         </g>
       </svg>
       {preview ? (
-        <div className="coverage-preview pointer-events-none absolute right-3 bottom-3 hidden w-[17.5rem] noche border border-signal/40 bg-noche/95 p-3 sm:block">
+        <div className="coverage-preview noche pointer-events-none absolute right-3 bottom-3 hidden w-[17.5rem] rounded-2xl bg-noche/95 p-3 shadow-(--shadow-lift) sm:block">
           {preview.image ? (
             <div
               data-layer="infra"
-              className="duotone relative mb-3 aspect-video overflow-hidden border border-border"
+              className="duotone relative mb-3 aspect-video overflow-hidden rounded-xl"
             >
               <Image
                 src={preview.image.src}
@@ -315,7 +287,7 @@ export function CoverageMap({
           <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
             {preview.title.toUpperCase()}
           </p>
-          <p className="mt-1 font-mono text-[0.58rem] tracking-[0.14em] text-muted">
+          <p className="mt-1 font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase">
             {preview.code}
           </p>
           <p className="mt-1 text-[0.7rem] text-muted">{preview.profile}</p>
@@ -330,11 +302,11 @@ export function CoverageMap({
         </div>
       ) : null}
       {preview ? (
-        <div className="mt-4 border border-border bg-background-panel/90 p-4 sm:hidden">
+        <div className="mt-4 rounded-2xl border border-border bg-background-panel p-4 sm:hidden">
           {preview.image ? (
             <div
               data-layer="infra"
-              className="duotone relative mb-3 aspect-video overflow-hidden border border-border"
+              className="duotone relative mb-3 aspect-video overflow-hidden rounded-xl"
             >
               <Image
                 src={preview.image.src}
@@ -349,7 +321,7 @@ export function CoverageMap({
           <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
             {preview.title.toUpperCase()}
           </p>
-          <p className="mt-1 font-mono text-[0.58rem] tracking-[0.14em] text-muted">
+          <p className="mt-1 font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase">
             {preview.code}
           </p>
           <p className="mt-2 text-sm text-muted">{preview.profile}</p>
@@ -381,7 +353,7 @@ export function CoverageLegend() {
     <ul className="flex flex-wrap gap-4 font-mono text-[0.62rem] tracking-[0.16em] text-muted uppercase">
       {items.map((item) => (
         <li key={item.label} className="flex items-center gap-2">
-          <span className={cn("size-2", item.tone)} />
+          <span className={cn("size-2.5 rounded-full", item.tone)} />
           {item.label}
         </li>
       ))}
