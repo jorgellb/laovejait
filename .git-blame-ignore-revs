@@ -1,0 +1,5 @@
+# Commits de solo formato que git blame debe saltarse.
+# Activar en local: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Formatea el proyecto con oxfmt.
+f0235dc521e36868cfd21384a6917fd317e72be4
