@@ -3,43 +3,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
+import { atRuleBlocks, cssRules, stripComments } from "../design/css-blocks.ts";
 import { layers } from "../design/layers.ts";
 import { patchPorts, portX } from "./patch-panel.ts";
 
 const src = join(dirname(fileURLToPath(import.meta.url)), "..");
 const patched = patchPorts.filter((port) => port.href);
-
-/** Every `@media (prefers-reduced-motion: no-preference) { … }` block, cut
- * out by counting braces, and the stylesheet that is left without them. */
-function splitMotionBlocks(css: string): { inside: string; outside: string } {
-  const opener = /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{/g;
-  let inside = "";
-  let outside = "";
-  let cursor = 0;
-  for (const match of css.matchAll(opener)) {
-    if (match.index < cursor) continue;
-    outside += css.slice(cursor, match.index);
-    let depth = 1;
-    let i = match.index + match[0].length;
-    while (depth > 0 && i < css.length) {
-      if (css[i] === "{") depth++;
-      if (css[i] === "}") depth--;
-      i++;
-    }
-    inside += css.slice(match.index, i);
-    cursor = i;
-  }
-  outside += css.slice(cursor);
-  return { inside, outside };
-}
-
-/** Innermost rules (`selector { declarations }`) of a piece of CSS. */
-function rules(css: string): { selector: string; body: string }[] {
-  return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((match) => ({
-    selector: match[1].trim(),
-    body: match[2],
-  }));
-}
 
 const animates = /(^|[;\s])animation(-name)?\s*:/;
 
@@ -82,17 +51,20 @@ describe("panel de parcheo", () => {
   });
 
   it("opts patch-panel and page-cable motion in", () => {
-    const css = readFileSync(join(src, "app/globals.css"), "utf8").replace(
-      /\/\*[\s\S]*?\*\//g,
-      "",
+    const css = stripComments(
+      readFileSync(join(src, "app/globals.css"), "utf8"),
     );
-    const { inside, outside } = splitMotionBlocks(css);
+    const { blocks, outside } = atRuleBlocks(
+      css,
+      /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{/g,
+    );
+    const inside = blocks.map((block) => block.body).join("\n");
     const motion = (selector: string) =>
       [".pp-", ".label-print", ".page-cable", ".section-jack"].some((name) =>
         selector.includes(name),
       );
 
-    for (const rule of rules(outside)) {
+    for (const rule of cssRules(outside)) {
       assert.ok(
         !(motion(rule.selector) && animates.test(rule.body)),
         `«${rule.selector}» anima fuera de prefers-reduced-motion: no-preference`,
@@ -107,7 +79,7 @@ describe("panel de parcheo", () => {
       ".section-jack-led",
     ]) {
       assert.ok(
-        rules(inside).some(
+        cssRules(inside).some(
           (rule) => rule.selector.includes(needed) && animates.test(rule.body),
         ),
         `falta la animación de ${needed}`,

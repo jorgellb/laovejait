@@ -82,7 +82,7 @@ export function Navbar() {
         >
           <span
             aria-hidden="true"
-            className="grid size-8 grid-cols-2 gap-0.5 bg-rack p-1"
+            className="rack grid size-8 grid-cols-2 gap-0.5 p-1"
           >
             <span className="bg-pair-blue" />
             <span className="border border-pair-blue" />

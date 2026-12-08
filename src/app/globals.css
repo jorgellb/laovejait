@@ -195,6 +195,15 @@ body::after {
   mix-blend-mode: multiply;
 }
 
+/* Con colores forzados el fondo pasa a ser el del sistema (negro en un tema
+   oscuro) y multiplicar sobre él dejaría la ilustración en negro. */
+@media (forced-colors: active) {
+  .duotone img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+}
+
 /* Tornillo de chapa: cabeza redonda con la ranura en diagonal. */
 .screw {
   position: absolute;
@@ -248,12 +257,16 @@ body::after {
   color: var(--muted);
 }
 
-/* Titulares del oficio: Archivo estrecha, como la rotulación de un equipo. */
-h1,
-h2,
-h3,
-h4 {
-  font-variation-settings: "wdth" 80;
+/* Titulares del oficio: Archivo estrecha, como la rotulación de un equipo.
+   Va en la capa base para que .display-hero y .display-section (y cualquier
+   utilidad) puedan estrecharla más. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-variation-settings: "wdth" 80;
+  }
 }
 
 .marquee-track {
@@ -1286,11 +1299,11 @@ h4 {
     display: none;
   }
 
-  @media (min-width: 1400px) {
+  @media (min-width: 87.5rem) {
     .page-cable {
       position: absolute;
       inset-block: 0;
-      left: calc(50% - 640px - 2.25rem);
+      left: calc(50% - 40rem - 2.25rem);
       z-index: 1;
       display: block;
       width: 3px;
@@ -1321,7 +1334,7 @@ h4 {
     .has-page-cable .section-jack {
       position: absolute;
       top: 0;
-      left: calc(50% - 640px - 2.25rem);
+      left: calc(50% - 40rem - 2.25rem);
       z-index: 2;
       display: block;
       width: 0.9rem;
@@ -1372,9 +1385,11 @@ h4 {
     );
   }
 
-  /* El recorte taparía el contorno de foco: se dibuja por dentro. */
+  /* El recorte taparía el contorno de foco: se dibuja por dentro. El contorno
+     transparente solo se ve en alto contraste, que elimina la sombra. */
   .btn-primary:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: -4px;
     box-shadow: inset 0 0 0 2px var(--on-foreground);
   }
 }

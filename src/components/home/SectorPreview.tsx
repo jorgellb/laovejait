@@ -37,7 +37,7 @@ export function SectorPreview() {
               {sector.image.src ? (
                 <span
                   data-layer="datos"
-                  className="duotone pointer-events-none absolute inset-0 opacity-25 transition-opacity duration-500 group-hover:opacity-45"
+                  className="duotone pointer-events-none absolute inset-0 opacity-10 transition-opacity duration-500 group-hover:opacity-14"
                 >
                   <Image
                     src={sector.image.src}

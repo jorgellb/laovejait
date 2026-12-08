@@ -18,7 +18,7 @@ export function MunicipalityDossierGrid() {
               data-layer="infra"
               className={cn(
                 "relative aspect-video overflow-hidden",
-                item.image ? "duotone" : "bg-rack",
+                item.image ? "duotone" : "rack",
               )}
             >
               {item.image ? (

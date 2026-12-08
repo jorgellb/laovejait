@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "oxlint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/config/site-url.test.ts src/config/legacy-routes.test.ts src/data/ia-sectors.test.ts src/data/collaborations.test.ts src/data/site-nav.test.ts src/data/municipalities.test.ts src/lib/web-mercator.test.ts src/design/theme.test.ts src/design/legacy-theme.test.ts src/data/patch-panel.test.ts",
+    "test": "node --experimental-strip-types --test src/config/site-url.test.ts src/config/legacy-routes.test.ts src/data/ia-sectors.test.ts src/data/collaborations.test.ts src/data/site-nav.test.ts src/data/municipalities.test.ts src/lib/web-mercator.test.ts src/design/theme.test.ts src/design/legacy-theme.test.ts src/data/patch-panel.test.ts src/design/rendering.test.ts",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
   },
