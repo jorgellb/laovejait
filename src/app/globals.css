@@ -1,23 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #030712;
-  --background-secondary: #050914;
-  --background-elevated: #080d18;
-  --background-panel: #0b1120;
-  --foreground: #f8fafc;
-  --muted: #94a3b8;
-  --cyan: #00f0ff;
-  --violet: #bf00ff;
-  --border: rgba(148, 163, 184, 0.15);
-  --cyan-dim: rgba(0, 240, 255, 0.12);
-  --violet-dim: rgba(191, 0, 255, 0.14);
-  /* Superficie al pasar el cursor y borde «encendido». */
-  --background-raised: #0e1626;
-  --border-lit: rgba(0, 240, 255, 0.42);
+  /* Armario de comunicaciones: chapa gris claro (RAL 7035). */
+  --background: #cdd1ce;
+  --background-secondary: #e2e5e2;
+  --background-elevated: #eaedea;
+  --background-panel: #e2e5e2;
+  --background-raised: #f0f2f0;
+  --foreground: #121416;
+  --on-foreground: #f7f7f2;
+  --muted: #454b48;
+  --border: rgba(18, 20, 22, 0.16);
+  --border-lit: rgba(18, 20, 22, 0.55);
+  --field-border: #7d8480;
+  /* Acentos de interfaz: enlaces y foco (azul) y apoyo (naranja). */
+  --signal: #1f4f93;
+  --spark: #8a3c0c;
+  --signal-dim: rgba(31, 79, 147, 0.1);
+  --spark-dim: rgba(138, 60, 12, 0.1);
+  /* Materiales fijos. */
+  --tape: #f7f7f2;
+  --rack: #121416;
+  --rack-2: #1e2225;
+  /* Código T568B: un par por capa de servicio. Los vivos van sobre negro;
+     las variantes «ink» son las que se leen sobre el gris. */
+  --pair-blue: #2c64b0;
+  --pair-orange: #e2702b;
+  --pair-green: #2e9455;
+  --pair-brown: #8a5a38;
+  --pair-blue-ink: #1f4f93;
+  --pair-orange-ink: #8a3c0c;
+  --pair-green-ink: #175f33;
+  --pair-brown-ink: #6a4429;
+  --led-link: #3bd16f;
+  --led-act: #f5a623;
+  /* Alias temporales de la migración: desaparecen al renombrar las clases. */
+  --cyan: var(--signal);
+  --violet: var(--spark);
+  --cyan-dim: var(--signal-dim);
+  --violet-dim: var(--spark-dim);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   /* Deja animar alturas hasta `auto` (acordeón de preguntas). */
   interpolate-size: allow-keywords;
+}
+
+/* Equipo negro dentro del armario: los mismos tokens, invertidos. Todo lo
+   que va dentro (diagramas, pie, panel de parcheo) se adapta solo. */
+.rack {
+  --background: #121416;
+  --background-secondary: #1e2225;
+  --background-elevated: #24292c;
+  --background-panel: #1e2225;
+  --background-raised: #2a2f33;
+  --foreground: #f7f7f2;
+  --on-foreground: #121416;
+  --muted: #9aa29e;
+  --border: rgba(247, 247, 242, 0.14);
+  --border-lit: rgba(247, 247, 242, 0.5);
+  --field-border: #6c7470;
+  --signal: #6fa3ec;
+  --spark: #f08a45;
+  --signal-dim: rgba(111, 163, 236, 0.14);
+  --spark-dim: rgba(240, 138, 69, 0.14);
+  --pair-blue-ink: #6fa3ec;
+  --pair-orange-ink: #f08a45;
+  --pair-green-ink: #4cc27a;
+  --pair-brown-ink: #c9936a;
+  --cyan: var(--signal);
+  --violet: var(--spark);
+  --cyan-dim: var(--signal-dim);
+  --violet-dim: var(--spark-dim);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Capa de servicio de un elemento: color vivo y su variante legible. */
+[data-layer="infra"] {
+  --layer: var(--pair-blue);
+  --layer-ink: var(--pair-blue-ink);
+}
+
+[data-layer="redes"] {
+  --layer: var(--pair-orange);
+  --layer-ink: var(--pair-orange-ink);
+}
+
+[data-layer="seguridad"] {
+  --layer: var(--pair-green);
+  --layer-ink: var(--pair-green-ink);
+}
+
+[data-layer="datos"] {
+  --layer: var(--pair-brown);
+  --layer-ink: var(--pair-brown-ink);
 }
 
 @theme inline {
@@ -25,11 +100,28 @@
   --color-background-secondary: var(--background-secondary);
   --color-background-elevated: var(--background-elevated);
   --color-background-panel: var(--background-panel);
+  --color-background-raised: var(--background-raised);
   --color-foreground: var(--foreground);
+  --color-on-foreground: var(--on-foreground);
   --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-signal: var(--signal);
+  --color-spark: var(--spark);
+  --color-signal-dim: var(--signal-dim);
+  --color-spark-dim: var(--spark-dim);
+  --color-tape: var(--tape);
+  --color-rack: var(--rack);
+  --color-layer: var(--layer);
+  --color-layer-ink: var(--layer-ink);
+  --color-pair-blue: var(--pair-blue);
+  --color-pair-orange: var(--pair-orange);
+  --color-pair-green: var(--pair-green);
+  --color-pair-brown: var(--pair-brown);
+  --color-led-link: var(--led-link);
+  --color-led-act: var(--led-act);
+  /* Alias temporales de la migración. */
   --color-cyan: var(--cyan);
   --color-violet: var(--violet);
-  --color-border: var(--border);
   --color-cyan-dim: var(--cyan-dim);
   --color-violet-dim: var(--violet-dim);
   --font-sans: var(--font-geist-sans);
