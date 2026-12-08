@@ -149,6 +149,54 @@ export const supportFaqs: FaqItem[] = [
   },
 ];
 
+export const mantenimientoFaqs: FaqItem[] = [
+  {
+    question: "¿Qué incluye un contrato de mantenimiento informático?",
+    answer:
+      "Incluye lo que se firme: revisiones periódicas de ordenadores y portátiles, actualizaciones, comprobación de copias, revisión de red o servidor y soporte, en la medida en que cada punto esté en el documento. El número de intervenciones, la periodicidad y las exclusiones se escriben antes de empezar. Esta página no publica un paquete cerrado ni un precio.",
+  },
+  {
+    question: "¿Es recomendable para empresas pequeñas?",
+    answer:
+      "Sí, cuando el día depende de unos pocos puestos, de una impresora compartida o de un programa de gestión. El contrato se dimensiona a ese inventario y a la asistencia que haga falta. No hay un tamaño mínimo publicado.",
+  },
+  {
+    question: "¿Cuántos equipos pueden incluirse?",
+    answer:
+      "Los que la empresa quiera cubrir: sobremesa, portátiles y, si entra en el alcance, servidor u otros dispositivos de la red. El presupuesto se hace con ese recuento. No hay un cupo fijo en esta página.",
+  },
+  {
+    question: "¿Las reparaciones están incluidas?",
+    answer:
+      "La reparación no entra de forma automática. El contrato nombra las intervenciones cubiertas. Una pieza, una licencia o un trabajo fuera de ese alcance se presupuesta aparte y se hace cuando hay acuerdo.",
+  },
+  {
+    question: "¿Se ofrece asistencia remota y presencial?",
+    answer:
+      "Las dos formas existen y se usan según el contrato y el tipo de incidencia. Muchas revisiones de software se hacen en remoto. El hardware, la impresora o la red pueden exigir una visita en el Levante Almeriense. Esa visita queda descrita en el contrato, igual que el resto de la asistencia.",
+  },
+  {
+    question: "¿Se revisan las copias de seguridad?",
+    answer:
+      "Se puede incluir la comprobación de que las tareas se ejecutan, de que hay espacio y de que los errores no se quedan sin ver. Una tarea terminada indica que el trabajo corrió. Que los archivos se puedan recuperar se comprueba con una prueba de restauración, y esa prueba solo se hace si está contratada.",
+  },
+  {
+    question: "¿Qué ocurre si un equipo necesita una pieza nueva?",
+    answer:
+      "Se explica qué falla y se prepara un presupuesto de la pieza, de la ampliación o del equipo de sustitución. Comprar e instalar no forma parte automática de la cuota. A veces basta más memoria o un disco nuevo; esa recomendación sale de la revisión, antes de comprar.",
+  },
+  {
+    question: "¿Cómo se establecen los tiempos de respuesta?",
+    answer:
+      "Si se acuerda un plazo de atención, queda escrito en el contrato. Sin esa cláusula, la asistencia sigue los canales acordados —teléfono, correo y WhatsApp— y el alcance que sí esté firmado. Esta página no publica horas ni un régimen de guardia.",
+  },
+  {
+    question: "¿Es posible solicitar un presupuesto personalizado?",
+    answer:
+      "Sí. Se parte del número de equipos y de si hay servidor, red, impresoras o copias que cubrir. La cuota mensual o anual se acuerda en ese presupuesto. La factura lleva IVA. Los extras se citan aparte.",
+  },
+];
+
 export const coverageFaqs: FaqItem[] = [
   {
     question: "¿Cubris todo el Levante Almeriense?",

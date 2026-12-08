@@ -35,6 +35,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full scroll-pt-28 antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
+        <noscript>
+          <style>
+            {".dossier-motion{opacity:1!important;transform:none!important;clip-path:none!important}.dossier-motion-fx{visibility:hidden!important}"}
+          </style>
+        </noscript>
         <Suspense fallback={null}>
           <RouteScroll />
         </Suspense>

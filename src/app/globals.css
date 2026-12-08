@@ -462,4 +462,16 @@ body::before {
   .sector-card {
     transform: none !important;
   }
+
+  .dossier-motion {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .dossier-motion-fx {
+    visibility: hidden !important;
+  }
 }

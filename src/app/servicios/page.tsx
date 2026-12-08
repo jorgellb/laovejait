@@ -136,6 +136,26 @@ export default function ServiciosPage() {
         </p>
       </CopyBlock>
 
+      <section className="border-b border-border px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-7xl">
+          <TechPanel className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="tech-label">CONTRATO</p>
+              <h2 className="mt-3 text-2xl font-semibold">
+                Mantenimiento informático antes de la avería
+              </h2>
+              <p className="mt-3 text-sm text-muted">
+                Revisiones de equipos, actualizaciones, servidores, red y copias,
+                con la cuota y el alcance escritos en el presupuesto.
+              </p>
+            </div>
+            <CyberButton href="/mantenimiento-informatico" variant="secondary">
+              Ver mantenimiento
+            </CyberButton>
+          </TechPanel>
+        </div>
+      </section>
+
       <section id="matriz" className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">ÁREAS</p>

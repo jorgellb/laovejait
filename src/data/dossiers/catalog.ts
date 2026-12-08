@@ -10,15 +10,22 @@ import { mojacar } from "./mojacar.ts";
 import { pulpi } from "./pulpi.ts";
 import { turre } from "./turre.ts";
 import { vera } from "./vera.ts";
+import { maintenanceBySlug } from "./maintenance.ts";
 import { officeBySlug } from "./office.ts";
 import type { Municipality } from "./types.ts";
 
-function withOffice(item: Omit<Municipality, "office">): Municipality {
+function withLocalBlocks(
+  item: Omit<Municipality, "office" | "maintenance">,
+): Municipality {
   const office = officeBySlug[item.slug];
+  const maintenance = maintenanceBySlug[item.slug];
   if (!office) {
     throw new Error(`Sin bloque de oficina para ${item.slug}`);
   }
-  return { ...item, office };
+  if (!maintenance) {
+    throw new Error(`Sin bloque de mantenimiento para ${item.slug}`);
+  }
+  return { ...item, office, maintenance };
 }
 
 export const municipalities: Municipality[] = (
@@ -35,8 +42,8 @@ export const municipalities: Municipality[] = (
     bedar,
     lubrin,
     losGallardos,
-  ] as Array<Omit<Municipality, "office">>
-).map(withOffice);
+  ] as Array<Omit<Municipality, "office" | "maintenance">>
+).map(withLocalBlocks);
 
 export function getMunicipality(slug: string): Municipality | undefined {
   return municipalities.find((item) => item.slug === slug);

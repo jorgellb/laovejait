@@ -21,6 +21,7 @@ La Oveja IT diseña y mantiene infraestructura, copias, redes, seguridad y siste
 - https://laoveja.es/ciberseguridad
 - https://laoveja.es/redes-wifi-tpv
 - https://laoveja.es/soporte-tecnico
+- https://laoveja.es/mantenimiento-informatico
 - https://laoveja.es/cobertura
 
 ## Cobertura local

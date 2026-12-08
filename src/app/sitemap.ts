@@ -16,6 +16,7 @@ const staticRoutes: Array<{
   { path: "/ciberseguridad", changeFrequency: "monthly", priority: 0.8 },
   { path: "/redes-wifi-tpv", changeFrequency: "monthly", priority: 0.8 },
   { path: "/soporte-tecnico", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/mantenimiento-informatico", changeFrequency: "monthly", priority: 0.9 },
   { path: "/cobertura", changeFrequency: "monthly", priority: 0.85 },
   { path: "/contacto", changeFrequency: "monthly", priority: 0.7 },
   { path: "/aviso-legal", changeFrequency: "yearly", priority: 0.2 },

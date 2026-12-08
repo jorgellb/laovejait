@@ -14,6 +14,7 @@ export type NavGroup = {
 };
 
 export const serviceLinks: NavLink[] = [
+  { href: "/mantenimiento-informatico", label: "Mantenimiento informático" },
   { href: "/infraestructura-ti", label: "Infraestructura TI" },
   { href: "/ciberseguridad", label: "Ciberseguridad" },
   { href: "/redes-wifi-tpv", label: "Redes, Wi-Fi y TPV" },
@@ -56,8 +57,8 @@ export const primaryNav = {
 
 export const relatedByPage: Record<string, NavLink[]> = {
   "/servicios": [
+    { href: "/mantenimiento-informatico", label: "Mantenimiento informático" },
     { href: "/inteligencia-artificial", label: "Inteligencia artificial" },
-    { href: "/ia-por-sector", label: "IA por sector" },
     { href: "/cobertura", label: "Cobertura" },
   ],
   "/inteligencia-artificial": [
@@ -81,14 +82,19 @@ export const relatedByPage: Record<string, NavLink[]> = {
     { href: "/soporte-tecnico", label: "Soporte técnico" },
   ],
   "/soporte-tecnico": [
+    { href: "/mantenimiento-informatico", label: "Mantenimiento informático" },
     { href: "/infraestructura-ti", label: "Infraestructura TI" },
-    { href: "/redes-wifi-tpv", label: "Redes y Wi-Fi" },
+    { href: "/ciberseguridad", label: "Ciberseguridad" },
+  ],
+  "/mantenimiento-informatico": [
+    { href: "/soporte-tecnico", label: "Soporte técnico" },
+    { href: "/infraestructura-ti", label: "Infraestructura TI" },
     { href: "/ciberseguridad", label: "Ciberseguridad" },
   ],
   "/cobertura": [
     { href: "/servicios", label: "Servicios" },
     { href: "/ia-por-sector", label: "IA por sector" },
-    { href: "/soporte-tecnico", label: "Soporte técnico" },
+    { href: "/mantenimiento-informatico", label: "Mantenimiento informático" },
   ],
 };
 
@@ -100,6 +106,7 @@ export const serviceQueryMap: Record<string, ServiceInquiryOption> = {
   ciberseguridad: "Ciberseguridad",
   redes: "Redes / Wi-Fi",
   soporte: "Soporte informático",
+  mantenimiento: "Mantenimiento informático",
   backup: "Backup",
 };
 

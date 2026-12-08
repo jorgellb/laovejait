@@ -168,6 +168,35 @@ describe("municipality dossiers are unique", () => {
     assert.equal(new Set(questions).size, 48);
   });
 
+  it("keeps municipal maintenance copy unique to each town", () => {
+    const fields = ["eyebrow", "title", "lead", "development", "cta"] as const;
+    for (const field of fields) {
+      const raw = municipalities.map((item) => item.maintenance[field].trim());
+      assert.equal(new Set(raw).size, 12, `maintenance.${field}`);
+      if (field === "eyebrow") continue;
+      const stripped = raw.map((value) => stripTownNames(value, names));
+      assert.equal(
+        new Set(stripped).size,
+        12,
+        `maintenance.${field} still looks templated after stripping town names`,
+      );
+    }
+    for (const item of municipalities) {
+      assert.ok(
+        item.maintenance.title.includes(item.name),
+        `${item.slug} maintenance title`,
+      );
+      assert.ok(item.maintenance.lead.length >= 80, item.slug);
+      assert.ok(item.maintenance.development.length >= 80, item.slug);
+      assert.ok(item.maintenance.cta.length >= 40, item.slug);
+    }
+    const source = readFileSync(
+      join(root, "src/components/coverage/MunicipalityTemplate.tsx"),
+      "utf8",
+    );
+    assert.equal(source.split("<MunicipalityMaintenance").length - 1, 12);
+  });
+
   it("gives every town a full office desk with unique wording", () => {
     const labels: string[] = [];
     const details: string[] = [];

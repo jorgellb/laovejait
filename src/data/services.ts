@@ -1,5 +1,6 @@
 export const serviceInquiryOptions = [
   "Soporte informático",
+  "Mantenimiento informático",
   "Servidores",
   "Redes / Wi-Fi",
   "Ciberseguridad",
@@ -92,6 +93,20 @@ export const mainServices: ServiceCardContent[] = [
       "Respuesta prioritaria en el Levante Almeriense",
     ],
     href: "/soporte-tecnico",
+  },
+  {
+    index: "06",
+    id: "mantenimiento",
+    title: "Mantenimiento informático",
+    description:
+      "Contrato preventivo para ordenadores, servidores, redes y copias. La cuota, las revisiones y la asistencia se acuerdan según el número de equipos, no con una tarifa genérica.",
+    features: [
+      "Revisión periódica de puestos y portátiles",
+      "Actualizaciones y protección",
+      "Servidores, red e impresoras de red",
+      "Comprobación de copias y soporte dentro del contrato",
+    ],
+    href: "/mantenimiento-informatico",
   },
 ];
 

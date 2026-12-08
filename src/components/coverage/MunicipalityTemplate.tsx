@@ -1,3 +1,4 @@
+import { CorridorSpan, TwinPair } from "@/components/coverage/dossier-motion";
 import { MunicipalityFigure } from "@/components/coverage/MunicipalityFigure";
 import { MunicipalityMap } from "@/components/coverage/MunicipalityMap";
 import {
@@ -11,6 +12,7 @@ import {
   DossierStory,
 } from "@/components/coverage/DossierChrome";
 import { DossierOffice } from "@/components/coverage/DossierOffice";
+import { MunicipalityMaintenance } from "@/components/coverage/MunicipalityMaintenance";
 import { TechPanel } from "@/components/ui/GlowBorder";
 import type { ComponentType } from "react";
 import type { Municipality, MunicipalityLayout } from "@/data/municipalities";
@@ -34,6 +36,9 @@ function VeraHub({ municipality }: { municipality: Municipality }) {
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
       </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
+      </DossierSection>
       <DossierSection>
         <DossierStory municipality={municipality} />
         <div className="mt-10">
@@ -56,6 +61,9 @@ function MojacarSeason({ municipality }: { municipality: Municipality }) {
       </DossierSection>
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
+      </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
       </DossierSection>
       <DossierSection>
         <DossierPanels municipality={municipality} variant="grid" />
@@ -86,6 +94,9 @@ function GarruchaWatch({ municipality }: { municipality: Municipality }) {
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
       </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
+      </DossierSection>
       <DossierSection id="ficha">
         <div className="grid items-start gap-8 lg:grid-cols-2">
           <MunicipalityFigure municipality={municipality} priority />
@@ -110,7 +121,16 @@ function GarruchaWatch({ municipality }: { municipality: Municipality }) {
 function HuercalStack({ municipality }: { municipality: Municipality }) {
   return (
     <>
-      <DossierHero municipality={municipality} />
+      <DossierHero
+        municipality={municipality}
+        media={
+          <MunicipalityFigure
+            municipality={municipality}
+            priority
+            sizes="(min-width: 1024px) 42vw, 100vw"
+          />
+        }
+      />
       <DossierSection>
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <DossierStory municipality={municipality} />
@@ -120,6 +140,9 @@ function HuercalStack({ municipality }: { municipality: Municipality }) {
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
       </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
+      </DossierSection>
       <DossierSection id="mapa">
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <MunicipalityMap municipality={municipality} />
@@ -127,9 +150,6 @@ function HuercalStack({ municipality }: { municipality: Municipality }) {
             <DossierFocus municipality={municipality} variant="numbered" />
           </TechPanel>
         </div>
-      </DossierSection>
-      <DossierSection id="ficha">
-        <MunicipalityFigure municipality={municipality} />
       </DossierSection>
       <DossierNearby municipality={municipality} />
       <DossierFaqs municipality={municipality} />
@@ -154,6 +174,9 @@ function CuevasSpan({ municipality }: { municipality: Municipality }) {
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
       </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
+      </DossierSection>
       <DossierSection id="ficha">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <DossierStory municipality={municipality} />
@@ -175,18 +198,23 @@ function PulpiTwin({ municipality }: { municipality: Municipality }) {
     <>
       <DossierHero municipality={municipality} />
       <DossierSection id="ficha">
-        <div className="grid items-start gap-4 lg:grid-cols-2">
-          <MunicipalityFigure municipality={municipality} priority />
-          <div id="mapa">
-            <MunicipalityMap municipality={municipality} />
-          </div>
-        </div>
+        <TwinPair
+          still={<MunicipalityFigure municipality={municipality} priority />}
+          map={
+            <div id="mapa">
+              <MunicipalityMap municipality={municipality} />
+            </div>
+          }
+        />
       </DossierSection>
       <DossierSection>
         <DossierPanels municipality={municipality} variant="grid" />
       </DossierSection>
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
+      </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
       </DossierSection>
       <DossierSection>
         <DossierStory municipality={municipality} />
@@ -213,6 +241,9 @@ function CarbonerasDual({ municipality }: { municipality: Municipality }) {
       </DossierSection>
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
+      </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
       </DossierSection>
       <DossierSection id="mapa">
         <MunicipalityMap municipality={municipality} />
@@ -241,6 +272,9 @@ function AntasBaseline({ municipality }: { municipality: Municipality }) {
       </DossierSection>
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
+      </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
       </DossierSection>
       <DossierSection id="mapa" className="py-12">
         <div className="space-y-6">
@@ -276,6 +310,9 @@ function TurreProfiles({ municipality }: { municipality: Municipality }) {
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
       </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
+      </DossierSection>
       <DossierSection id="mapa">
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <MunicipalityMap municipality={municipality} />
@@ -309,6 +346,9 @@ function BedarScan({ municipality }: { municipality: Municipality }) {
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
       </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
+      </DossierSection>
       <DossierSection>
         <DossierStory municipality={municipality} prose />
         <div className="mt-10">
@@ -334,6 +374,9 @@ function LubrinLetter({ municipality }: { municipality: Municipality }) {
       </DossierSection>
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
+      </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
       </DossierSection>
       <DossierSection id="ficha">
         <MunicipalityFigure municipality={municipality} />
@@ -364,15 +407,20 @@ function GallardosCorridor({ municipality }: { municipality: Municipality }) {
         }
       />
       <DossierSection>
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <DossierFocus municipality={municipality} variant="numbered" />
-          <div id="ficha">
-            <MunicipalityFigure municipality={municipality} />
-          </div>
-        </div>
+        <CorridorSpan
+          start={<DossierFocus municipality={municipality} variant="numbered" />}
+          end={
+            <div id="ficha">
+              <MunicipalityFigure municipality={municipality} />
+            </div>
+          }
+        />
       </DossierSection>
       <DossierSection id="oficina">
         <DossierOffice municipality={municipality} />
+      </DossierSection>
+      <DossierSection id="mantenimiento">
+        <MunicipalityMaintenance municipality={municipality} />
       </DossierSection>
       <DossierSection>
         <DossierStory municipality={municipality} />

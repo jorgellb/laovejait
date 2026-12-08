@@ -38,7 +38,14 @@ const areas = [
     title: "SOPORTE",
     href: "/soporte-tecnico",
     body: "Diagnóstico de causa raíz en puesto, servidor, red y software. Remoto cuando basta; visita en la comarca cuando hay que tocar la instalación.",
-    items: ["Incidencia y documentación", "PCs, servidor y red", "Mantenimiento preventivo"],
+    items: ["Incidencia y documentación", "PCs, servidor y red", "De la avería al mantenimiento"],
+  },
+  {
+    index: "06",
+    title: "MANTENIMIENTO",
+    href: "/mantenimiento-informatico",
+    body: "Contrato para revisar ordenadores, servidores, red y copias antes de que paren la oficina. La cuota y el alcance se escriben en el presupuesto.",
+    items: ["Revisión periódica", "Actualizaciones y copias", "Soporte dentro del contrato"],
   },
 ];
 

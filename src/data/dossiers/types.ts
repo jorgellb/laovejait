@@ -67,6 +67,14 @@ export type OfficeDesk = {
   tasks: OfficeTask[];
 };
 
+export type MaintenanceBlock = {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  development: string;
+  cta: string;
+};
+
 export type Municipality = {
   slug: string;
   name: string;
@@ -112,5 +120,6 @@ export type Municipality = {
   closingBody: string;
   closingSecondary: string | null;
   office: OfficeDesk;
+  maintenance: MaintenanceBlock;
   previewItems: string[];
 };
