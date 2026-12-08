@@ -80,10 +80,11 @@ export function KnowledgePipeline() {
               className="arch-block"
             />
             <text
+              className="fill-foreground"
               x={96 + index * 180}
               y={41}
               textAnchor="middle"
-              fill="#f8fafc"
+
               fontSize="9"
               fontFamily="ui-monospace, monospace"
               letterSpacing="0.12em"
@@ -129,10 +130,11 @@ export function KnowledgePipeline() {
                 className={stage.id === "human" ? "arch-gate" : "arch-block"}
               />
               <text
+                className="fill-foreground"
                 x={x + 84}
                 y={y + 27}
                 textAnchor="middle"
-                fill="#f8fafc"
+
                 fontSize="9"
                 fontFamily="ui-monospace, monospace"
                 letterSpacing="0.1em"

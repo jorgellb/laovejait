@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { contrastRatio, readCustomProperties } from "./contrast.ts";
 import { layers } from "./layers.ts";
+import { rackColors } from "./rack-colors.ts";
 
 const src = join(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(join(src, "app/globals.css"), "utf8");
@@ -103,5 +104,26 @@ describe("paleta del armario", () => {
     for (const layer of layers) {
       assert.match(css, new RegExp(`\\[data-layer="${layer}"\\]`));
     }
+  });
+
+  it("keeps the rack colour constants in step with .rack", () => {
+    assert.equal(
+      rackColors.background.toUpperCase(),
+      rack["--background"].toUpperCase(),
+    );
+    assert.equal(
+      rackColors.panel.toUpperCase(),
+      rack["--background-panel"].toUpperCase(),
+    );
+    assert.equal(
+      rackColors.foreground.toUpperCase(),
+      rack["--foreground"].toUpperCase(),
+    );
+    assert.equal(rackColors.muted.toUpperCase(), rack["--muted"].toUpperCase());
+    assert.equal(
+      rackColors.signal.toUpperCase(),
+      rack["--signal"].toUpperCase(),
+    );
+    assert.equal(rackColors.spark.toUpperCase(), rack["--spark"].toUpperCase());
   });
 });

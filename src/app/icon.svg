@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="La Oveja">
-  <rect width="32" height="32" fill="#030712"/>
-  <rect x="4" y="4" width="10" height="10" fill="#00F0FF"/>
-  <rect x="18" y="4" width="10" height="10" fill="none" stroke="#00F0FF"/>
-  <rect x="4" y="18" width="10" height="10" fill="none" stroke="#BF00FF"/>
-  <rect x="18" y="18" width="10" height="10" fill="#BF00FF"/>
+  <rect width="32" height="32" fill="#121416"/>
+  <rect x="4" y="4" width="10" height="10" fill="#2C64B0"/>
+  <rect x="18.5" y="4.5" width="9" height="9" fill="none" stroke="#2C64B0"/>
+  <rect x="4.5" y="18.5" width="9" height="9" fill="none" stroke="#E2702B"/>
+  <rect x="18" y="18" width="10" height="10" fill="#E2702B"/>
 </svg>

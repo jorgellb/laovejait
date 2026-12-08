@@ -15,14 +15,6 @@ const delay = (d: number) => ({ "--d": d }) as React.CSSProperties;
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-border">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-[-10%] h-[42rem] w-[42rem] rounded-full bg-[radial-gradient(circle,rgba(0,240,255,0.13),transparent_62%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-18rem] left-[-12%] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(191,0,255,0.09),transparent_65%)]"
-      />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] lg:py-20">
         <div>
           <p

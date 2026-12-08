@@ -42,10 +42,6 @@ export function PageHero({
       className="relative scroll-mt-28 overflow-hidden border-b border-border px-4 pt-10 pb-16 sm:px-6 lg:pb-20"
     >
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-48 right-[-8%] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(0,240,255,0.1),transparent_62%)]"
-      />
-      <div
         className={cn(
           "relative mx-auto grid max-w-7xl items-start gap-12",
           diagram ? "lg:grid-cols-2" : false,

@@ -58,13 +58,13 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300",
         compact || open
-          ? "border-border bg-[#030712]/90 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)]"
-          : "border-transparent bg-[#030712]/55",
+          ? "border-border bg-background/90 shadow-[0_14px_30px_-24px_rgba(18,20,22,0.55)]"
+          : "border-transparent bg-background/70",
       )}
     >
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-signal focus:px-3 focus:py-2 focus:text-[#031014]"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-foreground focus:px-3 focus:py-2 focus:text-on-foreground"
       >
         Saltar al contenido
       </a>
@@ -81,10 +81,10 @@ export function Navbar() {
           scroll
         >
           <span aria-hidden="true" className="grid size-8 grid-cols-2 gap-0.5">
-            <span className="bg-signal" />
-            <span className="border border-signal" />
-            <span className="border border-spark/80" />
-            <span className="bg-spark/80" />
+            <span className="bg-pair-blue" />
+            <span className="border border-pair-blue" />
+            <span className="border border-pair-orange" />
+            <span className="bg-pair-orange" />
           </span>
           <span className="leading-none">
             <span className="block font-mono text-[0.62rem] tracking-[0.28em] text-signal">

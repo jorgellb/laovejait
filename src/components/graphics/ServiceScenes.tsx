@@ -102,27 +102,30 @@ export function ServiceScene({ id }: { id: string }) {
         </text>
         <FlowPath d="M28 40 V50" delay="0.4s" />
         <text
+          className="fill-muted"
           x="56"
           y="22"
-          fill="#94a3b8"
+
           fontSize="6.5"
           fontFamily="ui-monospace, monospace"
         >
           STAFF
         </text>
         <text
+          className="fill-muted"
           x="56"
           y="36"
-          fill="#94a3b8"
+
           fontSize="6.5"
           fontFamily="ui-monospace, monospace"
         >
           TPV
         </text>
         <text
+          className="fill-muted"
           x="56"
           y="50"
-          fill="#94a3b8"
+
           fontSize="6.5"
           fontFamily="ui-monospace, monospace"
         >
@@ -139,18 +142,20 @@ export function ServiceScene({ id }: { id: string }) {
           3-2-1
         </text>
         <text
+          className="fill-muted"
           x="118"
           y="36"
-          fill="#94a3b8"
+
           fontSize="6.5"
           fontFamily="ui-monospace, monospace"
         >
           LOCAL
         </text>
         <text
+          className="fill-muted"
           x="118"
           y="52"
-          fill="#94a3b8"
+
           fontSize="6.5"
           fontFamily="ui-monospace, monospace"
         >
@@ -179,18 +184,20 @@ export function ServiceScene({ id }: { id: string }) {
         <circle cx="90" cy="52" r="5" stroke="currentColor" />
         <circle cx="152" cy="52" r="5" stroke="currentColor" />
         <text
+          className="fill-muted"
           x="20"
           y="40"
-          fill="#94a3b8"
+
           fontSize="6"
           fontFamily="ui-monospace, monospace"
         >
           AP
         </text>
         <text
+          className="fill-muted"
           x="142"
           y="40"
-          fill="#94a3b8"
+
           fontSize="6"
           fontFamily="ui-monospace, monospace"
         >
@@ -254,18 +261,20 @@ export function SectorScene({ id }: { id: "tourism" | "industry" | "mixed" }) {
         <rect x="70" y="41" width="16" height="14" stroke="currentColor" />
         <circle cx="146" cy="48" r="4" stroke="currentColor" />
         <text
+          className="fill-muted"
           x="8"
           y="34"
-          fill="#94a3b8"
+
           fontSize="6"
           fontFamily="ui-monospace, monospace"
         >
           BOOKING → PMS → GUEST
         </text>
         <text
+          className="fill-muted"
           x="8"
           y="66"
-          fill="#94a3b8"
+
           fontSize="6"
           fontFamily="ui-monospace, monospace"
         >
@@ -294,9 +303,10 @@ export function SectorScene({ id }: { id: "tourism" | "industry" | "mixed" }) {
           PDF / EMAIL / ALBARÁN
         </text>
         <text
+          className="fill-muted"
           x="52"
           y="58"
-          fill="#94a3b8"
+
           fontSize="6.5"
           fontFamily="ui-monospace, monospace"
         >
@@ -314,9 +324,10 @@ export function SectorScene({ id }: { id: "tourism" | "industry" | "mixed" }) {
       <circle cx="168" cy="32" r="5" stroke="currentColor" />
       <circle cx="204" cy="32" r="5" fill="currentColor" />
       <text
+        className="fill-muted"
         x="12"
         y="54"
-        fill="#94a3b8"
+
         fontSize="6.5"
         fontFamily="ui-monospace, monospace"
       >

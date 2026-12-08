@@ -16,7 +16,7 @@ type CyberButtonProps = {
 
 function variantClass(variant: Variant): string {
   if (variant === "primary") {
-    return "btn-primary border border-signal bg-signal text-[#031014] hover:bg-[#62f6ff] hover:shadow-[0_10px_34px_-8px_rgba(0,240,255,0.55)]";
+    return "btn-primary border border-foreground bg-foreground text-on-foreground hover:bg-foreground/85";
   }
   if (variant === "secondary") {
     return "border border-signal/55 bg-signal/[0.03] text-signal hover:border-signal hover:bg-signal/10";

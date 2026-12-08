@@ -28,4 +28,13 @@ describe("identidad anterior retirada", () => {
       [],
     );
   });
+
+  it("drops the neon hex values", () => {
+    assert.deepEqual(
+      filesMatching(
+        /#00f0ff|#bf00ff|#62f6ff|#031014|#030712|#050914|#080d18|#0b1120|#94a3b8|#f8fafc|#64748b|rgba\(\s*(0,\s*240,\s*255|191,\s*0,\s*255)/i,
+      ),
+      [],
+    );
+  });
 });

@@ -13,7 +13,7 @@ import { contactHref, serviceLinks } from "@/data/site-nav";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-background-secondary">
+    <footer className="rack relative overflow-hidden border-t border-rack">
       <span aria-hidden="true" className="section-seam" />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-5">
         <div>
@@ -22,10 +22,10 @@ export function Footer() {
               aria-hidden="true"
               className="grid size-7 grid-cols-2 gap-0.5"
             >
-              <span className="bg-signal" />
-              <span className="border border-signal" />
-              <span className="border border-spark/80" />
-              <span className="bg-spark/80" />
+              <span className="bg-pair-blue" />
+              <span className="border border-pair-blue" />
+              <span className="border border-pair-orange" />
+              <span className="bg-pair-orange" />
             </span>
             <span className="font-mono text-[0.68rem] tracking-[0.26em] text-foreground">
               {companyConfig.legalName.toUpperCase()}

@@ -17,7 +17,7 @@ export function SectorBlueprintFigure({
   );
 
   return (
-    <figure className="border border-border bg-[#050914]">
+    <figure className="rack border border-border">
       <div className="relative p-3 sm:p-4">
         <span className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-signal/70" />
         <span className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-signal/70" />

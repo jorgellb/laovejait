@@ -29,7 +29,7 @@ export function IsoCore() {
 
   return (
     <div
-      className="infra-core relative mx-auto w-full max-w-[38rem] overflow-visible border border-border bg-background-panel/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_50px_110px_-50px_rgba(0,240,255,0.3)]"
+      className="infra-core relative mx-auto w-full max-w-[38rem] overflow-visible border border-border bg-background-panel/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
       onMouseMove={(event) => {
         if (reduce) return;
         const container = event.currentTarget;
@@ -96,8 +96,8 @@ export function IsoCore() {
               />
             ))}
           </g>
-          <circle cx="280" cy="258" r="92" fill="rgba(0,240,255,0.05)" />
-          <circle cx="280" cy="258" r="48" fill="rgba(191,0,255,0.05)" />
+          <circle className="fill-signal/5" cx="280" cy="258" r="92" />
+          <circle className="fill-spark/5" cx="280" cy="258" r="48" />
           <FlowPath d="M280 51 V119" boot={4.5} />
           <FlowPath d="M280 141 V236" delay="0.4s" boot={8.4} />
           <FlowPath d="M291 130 H439" delay="0.8s" boot={5.5} />

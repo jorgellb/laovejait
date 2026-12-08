@@ -237,7 +237,10 @@ function CheckList({ items }: { items: readonly string[] }) {
           key={item}
           className="flex gap-3 text-sm leading-relaxed text-muted"
         >
-          <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-signal" />
+          <span
+            aria-hidden="true"
+            className="mt-2 size-1.5 shrink-0 bg-signal"
+          />
           <span>{item}</span>
         </li>
       ))}

@@ -17,10 +17,6 @@ export function FinalCTA({
 }) {
   return (
     <SectionFrame id="contacto" className="scroll-mt-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-[-10%] h-[40rem] w-[40rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,240,255,0.08),transparent_65%)]"
-      />
       <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-20">
         <div>
           <Eyebrow>Siguiente paso</Eyebrow>

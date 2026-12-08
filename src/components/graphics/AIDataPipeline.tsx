@@ -90,9 +90,10 @@ export function RagExplain() {
       aria-label="Cómo un RAG convierte documentos en respuestas: trozos, embeddings, búsqueda y modelo"
     >
       <text
+        className="fill-muted"
         x="8"
         y="16"
-        fill="#94a3b8"
+
         fontSize="8"
         fontFamily="ui-monospace, monospace"
         letterSpacing="0.16em"
@@ -112,9 +113,10 @@ export function RagExplain() {
         />
       ))}
       <text
+        className="fill-foreground"
         x="110"
         y="46"
-        fill="#f8fafc"
+
         fontSize="9"
         fontFamily="ui-monospace, monospace"
       >
@@ -133,9 +135,10 @@ export function RagExplain() {
         />
       ))}
       <text
+        className="fill-muted"
         x="110"
         y="100"
-        fill="#94a3b8"
+
         fontSize="8"
         fontFamily="ui-monospace, monospace"
       >
@@ -146,9 +149,10 @@ export function RagExplain() {
         <circle key={i} cx={20 + i * 8} cy="144" r="1.6" fill="currentColor" />
       ))}
       <text
+        className="fill-muted"
         x="130"
         y="148"
-        fill="#94a3b8"
+
         fontSize="8"
         fontFamily="ui-monospace, monospace"
       >
@@ -164,9 +168,10 @@ export function RagExplain() {
         stroke="currentColor"
       />
       <text
+        className="fill-foreground"
         x="28"
         y="203"
-        fill="#f8fafc"
+
         fontSize="8"
         fontFamily="ui-monospace, monospace"
       >
@@ -174,9 +179,10 @@ export function RagExplain() {
       </text>
       <FlowPath d="M53 210 V234" delay="1.2s" />
       <text
+        className="fill-signal"
         x="18"
         y="252"
-        fill="#00f0ff"
+
         fontSize="9"
         fontFamily="ui-monospace, monospace"
         letterSpacing="0.12em"

@@ -160,8 +160,7 @@ export function DossierHero({
       className={cn(
         "relative border-b border-border px-4 py-12 sm:px-6",
         (corridor || stack) && "overflow-x-clip",
-        stack &&
-          "bg-[radial-gradient(120%_80%_at_100%_0%,rgba(0,240,255,0.07),transparent_55%),linear-gradient(180deg,rgba(5,9,20,0.55)_0%,transparent_70%)]",
+        stack && "bg-background-secondary",
       )}
     >
       <div

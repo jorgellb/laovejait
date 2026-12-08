@@ -65,10 +65,6 @@ export default async function ContactPage({
     mapped ?? (motivo === "ia" || selectedSector ? "Proyecto de IA" : "");
   return (
     <section className="relative overflow-clip">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-56 left-[-10%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(0,240,255,0.09),transparent_62%)]"
-      />
       <div className="relative mx-auto grid w-full max-w-7xl items-start gap-12 px-4 pt-10 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-20 lg:pb-28">
         <div>
           <Breadcrumbs

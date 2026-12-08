@@ -80,8 +80,9 @@ export function FlowNode({
           />
         ) : null}
         <circle
+          className="fill-background"
           r={r}
-          fill="#050914"
+
           stroke="currentColor"
           strokeWidth={hub ? 1.8 : 1.1}
         />
@@ -91,9 +92,10 @@ export function FlowNode({
           <circle r="3" fill="currentColor" />
         )}
         <text
+          className="fill-foreground"
           y={hub ? 48 : 26}
           textAnchor="middle"
-          fill="#f8fafc"
+
           fontSize={hub ? 11 : 9}
           fontFamily="ui-monospace, monospace"
           letterSpacing="0.12em"
@@ -102,9 +104,10 @@ export function FlowNode({
         </text>
         {sub ? (
           <text
+            className="fill-muted"
             y={hub ? 62 : 38}
             textAnchor="middle"
-            fill="#94a3b8"
+
             fontSize="8"
             fontFamily="ui-monospace, monospace"
             letterSpacing="0.08em"

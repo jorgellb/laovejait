@@ -49,17 +49,17 @@ function HandshakeLink({ label }: { label: string }) {
         <path
           d="M6 0 V56"
           pathLength={100}
-          stroke="#00f0ff"
+
           strokeWidth="2.4"
-          className="vd-packet"
+          className="vd-packet stroke-signal"
           style={{ animationDuration: "2.2s" }}
         />
         <path
           d="M6 56 V0"
           pathLength={100}
-          stroke="#bf00ff"
+
           strokeWidth="2.4"
-          className="vd-packet"
+          className="vd-packet stroke-spark"
           style={{ animationDuration: "2.2s", animationDelay: "1.1s" }}
         />
       </svg>
@@ -187,7 +187,7 @@ export function SectorCollaboration({
         </div>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
-          <figure className="relative border border-border bg-[#050914]">
+          <figure className="rack relative border border-border">
             <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-signal/70" />
             <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-signal/70" />
             <span className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-spark/50" />

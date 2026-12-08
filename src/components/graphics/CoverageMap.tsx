@@ -143,8 +143,9 @@ export function CoverageMap({
           ))}
         </g>
         <path
+          className="fill-signal/5"
           d={landPath}
-          fill="rgba(0,240,255,0.05)"
+
           pointerEvents="none"
           aria-hidden="true"
         />
@@ -261,11 +262,11 @@ export function CoverageMap({
                 className={profileClass[municipality.businessProfile]}
               />
               <text
-                className="coverage-label"
+                className="coverage-label fill-foreground"
                 x={labelX}
                 y={node.y + node.dy}
                 textAnchor={node.anchor}
-                fill="#f8fafc"
+
                 fontSize="11"
                 fontFamily="ui-monospace, monospace"
                 letterSpacing="0.04em"
@@ -295,9 +296,9 @@ export function CoverageMap({
         </g>
       </svg>
       {preview ? (
-        <div className="coverage-preview pointer-events-none absolute right-3 bottom-3 hidden w-[17.5rem] border border-signal/40 bg-[#030712]/95 p-3 sm:block">
+        <div className="coverage-preview pointer-events-none absolute right-3 bottom-3 hidden w-[17.5rem] rack border border-signal/40 bg-rack/95 p-3 sm:block">
           {preview.image ? (
-            <div className="relative mb-3 aspect-video overflow-hidden border border-border bg-[#050914]">
+            <div className="relative mb-3 aspect-video overflow-hidden border border-border bg-rack">
               <Image
                 src={preview.image.src}
                 alt=""
@@ -328,7 +329,7 @@ export function CoverageMap({
       {preview ? (
         <div className="mt-4 border border-border bg-background-panel/90 p-4 sm:hidden">
           {preview.image ? (
-            <div className="relative mb-3 aspect-video overflow-hidden border border-border bg-[#050914]">
+            <div className="relative mb-3 aspect-video overflow-hidden border border-border bg-rack">
               <Image
                 src={preview.image.src}
                 alt={`Ilustración conceptual de servicio informático en ${preview.title}.`}

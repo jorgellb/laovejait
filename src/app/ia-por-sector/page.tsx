@@ -95,7 +95,7 @@ export default function IaPorSectorPage() {
               </CyberButton>
             </div>
           </div>
-          <figure className="border border-border bg-[#050914]">
+          <figure className="rack border border-border">
             <div className="relative p-4">
               <span className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-signal/70" />
               <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-signal/70" />

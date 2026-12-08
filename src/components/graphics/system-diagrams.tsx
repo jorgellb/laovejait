@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Screws } from "@/components/ui/Screws";
 
 function Grid({
   width,
@@ -74,10 +75,11 @@ function Block({
         rx="0"
       />
       <text
+        className="fill-foreground"
         x={x + w / 2}
         y={y + (sub ? h / 2 - 4 : h / 2 + 4)}
         textAnchor="middle"
-        fill="#f8fafc"
+
         fontSize="9"
         fontFamily="ui-monospace, monospace"
         letterSpacing="0.12em"
@@ -86,10 +88,11 @@ function Block({
       </text>
       {sub ? (
         <text
+          className="fill-muted"
           x={x + w / 2}
           y={y + h / 2 + 12}
           textAnchor="middle"
-          fill="#94a3b8"
+
           fontSize="8"
           fontFamily="ui-monospace, monospace"
           letterSpacing="0.08em"
@@ -115,23 +118,18 @@ export function DiagramFigure({
   return (
     <figure
       className={cn(
-        "relative border border-border bg-background-panel/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_40px_90px_-45px_rgba(0,0,0,0.85)]",
+        "rack relative border border-rack shadow-[0_24px_48px_-30px_rgba(18,20,22,0.7)]",
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-px -left-px h-3 w-3 border-t border-l border-signal/80"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-px -bottom-px h-3 w-3 border-r border-b border-spark/60"
-      />
-      <p className="border-b border-border px-4 py-2.5 font-mono text-[0.6rem] tracking-[0.18em] text-muted uppercase">
-        {title}
+      <Screws />
+      <p className="border-b border-border px-8 py-2.5">
+        <span className="inline-flex bg-foreground px-2 py-1 font-mono text-[0.6rem] tracking-[0.14em] text-on-foreground uppercase">
+          {title}
+        </span>
       </p>
       <div className="p-3 sm:p-4">{children}</div>
-      <figcaption className="border-t border-border px-4 py-3 text-sm text-pretty text-muted">
+      <figcaption className="border-t border-border px-8 py-3 text-sm text-pretty text-muted">
         {caption}
       </figcaption>
     </figure>
@@ -208,9 +206,10 @@ export function SystemStack({ className }: { className?: string }) {
               style={style}
             />
             <text
+              className="fill-muted"
               x={80}
               y={y + 22}
-              fill="#64748b"
+
               fontSize="9"
               fontFamily="ui-monospace, monospace"
               letterSpacing="0.12em"
@@ -218,9 +217,10 @@ export function SystemStack({ className }: { className?: string }) {
               {String(index + 1).padStart(2, "0")}
             </text>
             <text
+              className="fill-foreground"
               x={104}
               y={y + 22}
-              fill="#f8fafc"
+
               fontSize="10"
               fontFamily="ui-monospace, monospace"
               letterSpacing="0.14em"
@@ -229,13 +229,14 @@ export function SystemStack({ className }: { className?: string }) {
             </text>
             {[0, 1, 2, 3].map((port) => (
               <rect
+                className="stroke-muted"
                 key={port}
                 x={276 + port * 13}
                 y={y + 13}
                 width={8}
                 height={10}
                 fill="none"
-                stroke="#94a3b8"
+
                 strokeWidth="0.8"
                 opacity="0.45"
               />
@@ -475,8 +476,8 @@ export function DefenceDepth({ className }: { className?: string }) {
         cx="80"
         cy="28"
         r="4"
-        fill="#00f0ff"
-        className="packet-ok"
+
+        className="packet-ok fill-signal"
         aria-hidden="true"
       />
       <circle

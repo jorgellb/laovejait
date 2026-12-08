@@ -496,7 +496,7 @@ export function StackPulse({ count }: { count: number }) {
   return (
     <motion.span
       aria-hidden
-      className="dossier-motion-fx pointer-events-none absolute top-0 left-0 z-[1] size-2 -translate-x-1/2 bg-signal shadow-[0_0_12px_rgba(0,240,255,0.75)]"
+      className="dossier-motion-fx pointer-events-none absolute top-0 left-0 z-[1] size-2 -translate-x-1/2 bg-signal shadow-[0_0_12px_color-mix(in_srgb,var(--signal)_75%,transparent)]"
       initial={{ opacity: 0, y: 0, scale: 0.4 }}
       whileInView={
         reduce
@@ -733,7 +733,7 @@ export function StackCtaShell({ children }: { children: ReactNode }) {
       ))}
       <motion.span
         aria-hidden
-        className="dossier-motion-fx pointer-events-none absolute inset-0 shadow-[0_0_22px_rgba(0,240,255,0.35)]"
+        className="dossier-motion-fx pointer-events-none absolute inset-0 shadow-[0_0_22px_color-mix(in_srgb,var(--signal)_35%,transparent)]"
         initial={{ opacity: 0, scale: 0.92 }}
         animate={
           reduce
@@ -756,7 +756,7 @@ export function StackCtaShell({ children }: { children: ReactNode }) {
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0 shadow-[0_0_18px_rgba(0,240,255,0.4)] transition-opacity duration-300 group-hover/stack-cta:opacity-100 group-focus-within/stack-cta:opacity-100 motion-reduce:hidden motion-reduce:transition-none"
+        className="pointer-events-none absolute inset-0 opacity-0 shadow-[0_0_18px_color-mix(in_srgb,var(--signal)_40%,transparent)] transition-opacity duration-300 group-hover/stack-cta:opacity-100 group-focus-within/stack-cta:opacity-100 motion-reduce:hidden motion-reduce:transition-none"
       />
       <motion.div
         className="dossier-motion relative z-[1]"
@@ -945,7 +945,7 @@ export function MapLock({ immediate = false }: { immediate?: boolean }) {
       <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
         <motion.span
           aria-hidden
-          className="dossier-motion block size-2.5 bg-signal shadow-[0_0_16px_rgba(0,240,255,0.85)]"
+          className="dossier-motion block size-2.5 bg-signal shadow-[0_0_16px_color-mix(in_srgb,var(--signal)_85%,transparent)]"
           initial={{ scale: 0, opacity: 0 }}
           {...played(reduce, play, { scale: 1, opacity: 1 }, 0.18, 0.28)}
         />

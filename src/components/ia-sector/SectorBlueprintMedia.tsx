@@ -46,7 +46,7 @@ export function SectorCardMedia({
   priority?: boolean;
 }) {
   return (
-    <div className="relative aspect-video overflow-hidden bg-[#050914]">
+    <div className="relative aspect-video overflow-hidden bg-rack">
       {sector.image.src ? (
         <Image
           src={sector.image.src}

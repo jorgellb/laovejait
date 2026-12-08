@@ -13,7 +13,7 @@ export function MunicipalityDossierGrid() {
             scroll
             className="sector-card group block border border-border bg-background-panel"
           >
-            <div className="relative aspect-video overflow-hidden bg-[#050914]">
+            <div className="relative aspect-video overflow-hidden bg-rack">
               {item.image ? (
                 <Image
                   src={item.image.src}
@@ -27,7 +27,7 @@ export function MunicipalityDossierGrid() {
                   className="h-full w-full object-cover object-center"
                 />
               ) : (
-                <div className="flex h-full flex-col justify-between bg-[linear-gradient(180deg,rgba(0,240,255,0.06),transparent_42%),repeating-linear-gradient(90deg,rgba(148,163,184,0.08)_0,rgba(148,163,184,0.08)_1px,transparent_1px,transparent_28px)] p-4">
+                <div className="flex h-full flex-col justify-between bg-[linear-gradient(180deg,var(--signal-dim),transparent_42%),repeating-linear-gradient(90deg,rgba(148,163,184,0.08)_0,rgba(148,163,184,0.08)_1px,transparent_1px,transparent_28px)] p-4">
                   <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
                     NODO SIN STILL
                   </p>

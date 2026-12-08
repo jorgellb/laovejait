@@ -12,12 +12,12 @@ export function goneHtml(): string {
     <meta name="robots" content="noindex, nofollow, nocache" />
     <title>Contenido retirado | ${companyConfig.legalName}</title>
     <style>
-      :root { color-scheme: dark; }
+      :root { color-scheme: light; }
       body {
         margin: 0;
         min-height: 100vh;
-        background: #030712;
-        color: #f8fafc;
+        background: #cdd1ce;
+        color: #121416;
         font-family: ui-sans-serif, system-ui, sans-serif;
         line-height: 1.6;
       }
@@ -25,17 +25,20 @@ export function goneHtml(): string {
       .label {
         font-family: ui-monospace, monospace;
         font-size: 0.7rem;
-        letter-spacing: 0.22em;
-        color: #00f0ff;
+        letter-spacing: 0.16em;
+        color: #f7f7f2;
+        background: #121416;
+        display: inline-block;
+        padding: 0.3rem 0.55rem;
         text-transform: uppercase;
       }
       h1 { font-size: 2rem; font-weight: 600; margin: 1rem 0; }
-      p { color: #94a3b8; }
+      p { color: #454b48; }
       .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
       a {
-        color: #00f0ff;
+        color: #121416;
         text-decoration: none;
-        border: 1px solid #00f0ff;
+        border: 1px solid #121416;
         padding: 0.7rem 1.1rem;
         font-family: ui-monospace, monospace;
         font-size: 0.72rem;
@@ -43,7 +46,7 @@ export function goneHtml(): string {
         text-transform: uppercase;
       }
       a.secondary { background: transparent; }
-      a.primary { background: #00f0ff; color: #031014; }
+      a.primary { background: #121416; color: #f7f7f2; }
     </style>
   </head>
   <body>
