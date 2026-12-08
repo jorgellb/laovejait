@@ -19,8 +19,11 @@ npm run dev
 Scripts:
 
 ```bash
-npm run lint
+npm run lint          # oxlint (.oxlintrc.json)
+npm run format        # oxfmt: formatea en el sitio (.oxfmtrc.json)
+npm run format:check  # oxfmt: solo comprueba, no escribe
 npm run typecheck
+npm test
 npm run build
 ```
 

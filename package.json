@@ -2,16 +2,15 @@
   "name": "laoveja",
   "version": "0.1.0",
   "private": true,
-  "engines": {
-    "node": ">=20"
-  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "oxlint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/config/site-url.test.ts src/config/legacy-routes.test.ts src/data/ia-sectors.test.ts src/data/collaborations.test.ts src/data/site-nav.test.ts src/data/municipalities.test.ts src/lib/web-mercator.test.ts"
+    "test": "node --experimental-strip-types --test src/config/site-url.test.ts src/config/legacy-routes.test.ts src/data/ia-sectors.test.ts src/data/collaborations.test.ts src/data/site-nav.test.ts src/data/municipalities.test.ts src/lib/web-mercator.test.ts",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "framer-motion": "^15.0.1",
@@ -24,9 +23,12 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.5.1",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

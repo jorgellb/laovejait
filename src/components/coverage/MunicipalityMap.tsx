@@ -51,7 +51,7 @@ export function MunicipalityMap({
           {tiles.map((tile) => (
             <div key={`${tile.col}-${tile.row}`} className="relative overflow-hidden">
               {/* Native img: Esri public canvas tiles, no API key. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {/* oxlint-disable-next-line nextjs/no-img-element */}
               <img
                 src={tile.baseUrl}
                 alt=""
@@ -61,7 +61,7 @@ export function MunicipalityMap({
                 loading="lazy"
                 className="block h-full w-full object-cover"
               />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {/* oxlint-disable-next-line nextjs/no-img-element */}
               <img
                 src={tile.labelUrl}
                 alt=""
