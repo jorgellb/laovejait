@@ -299,21 +299,6 @@ h4 {
   );
 }
 
-.infra-core {
-  transition:
-    box-shadow 0.45s ease,
-    border-color 0.45s ease;
-}
-
-@media (hover: hover) {
-  .infra-core:hover {
-    border-color: color-mix(in srgb, var(--signal) 35%, transparent);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--signal) 16%, transparent),
-      0 18px 50px rgba(0, 0, 0, 0.35);
-  }
-}
-
 .scene-status {
   opacity: 0.7;
   transition: opacity 0.3s ease;
@@ -1137,6 +1122,146 @@ h4 {
     }
   }
 
+  /* Panel de parcheo de la portada. Por defecto todo está conectado y con
+     el enlace encendido; la conexión al cargar es una mejora. */
+  .pp {
+    --pp-off: color-mix(in srgb, var(--tape) 22%, var(--rack));
+  }
+
+  .pp-ear {
+    background-color: var(--background-secondary);
+  }
+
+  .pp-port {
+    min-width: 0;
+    padding-inline: 0.125rem;
+  }
+
+  .pp-port,
+  .pp-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .pp-num {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .pp-tape {
+    height: 1rem;
+  }
+
+  .pp .label-tape {
+    padding: 0 0.25rem;
+    font-size: 0.5rem;
+    font-variation-settings: "wdth" 75;
+    letter-spacing: 0.04em;
+  }
+
+  /* En móvil la columna mide unos 26 px: la cinta se aprieta para caber. */
+  @media (max-width: 639px) {
+    .pp .label-tape {
+      padding-inline: 0.15rem;
+      font-size: 0.46rem;
+      letter-spacing: 0;
+    }
+  }
+
+  .pp-link {
+    width: 100%;
+  }
+
+  .pp-leds {
+    display: flex;
+    gap: 3px;
+  }
+
+  .pp-led,
+  .pp-act {
+    width: 4px;
+    height: 4px;
+    background-color: var(--pp-off);
+  }
+
+  .pp-patched .pp-led {
+    background-color: var(--led-link);
+  }
+
+  /* Hueco RJ45: marco de chapa y boca con la muesca de la pestaña. */
+  .pp-jack {
+    position: relative;
+    width: 100%;
+    max-width: 2.1rem;
+    aspect-ratio: 6 / 5;
+    overflow: hidden;
+    background-color: var(--background-raised);
+    transition: background-color 0.2s ease;
+  }
+
+  .pp-jack::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background-color: color-mix(in srgb, var(--rack) 55%, #000);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 80%,
+      68% 80%,
+      68% 100%,
+      32% 100%,
+      32% 80%,
+      0 80%
+    );
+  }
+
+  .pp-plug {
+    position: absolute;
+    inset-inline: 22%;
+    top: 28%;
+    bottom: 0;
+    background-color: var(--layer);
+    box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.28);
+  }
+
+  .pp-link:focus-visible .pp-num {
+    color: var(--layer-ink);
+  }
+
+  .pp-link:focus-visible .pp-jack {
+    background-color: var(--layer);
+  }
+
+  @media (hover: hover) {
+    .pp-link:hover .pp-num {
+      color: var(--layer-ink);
+    }
+
+    .pp-link:hover .pp-jack {
+      background-color: var(--layer);
+    }
+  }
+
+  /* Pasacables: el haz de latiguillos baja por aquí. */
+  .pp-gland {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 8%;
+    height: 0.4rem;
+    translate: -50% 0;
+    border: 1px solid var(--border-lit);
+    border-bottom: 0;
+    background-color: color-mix(in srgb, var(--rack) 55%, #000);
+  }
+
   .marquee-mask {
     mask-image: linear-gradient(
       90deg,
@@ -1244,6 +1369,28 @@ details.faq[open]::details-content {
   }
 }
 
+@keyframes pp-plug-in {
+  from {
+    opacity: 0;
+    translate: 0 1.1rem;
+  }
+}
+
+@keyframes pp-led-on {
+  from {
+    background-color: var(--pp-off);
+  }
+}
+
+@keyframes pp-act {
+  from {
+    background-color: var(--led-act);
+  }
+  50% {
+    background-color: var(--pp-off);
+  }
+}
+
 @keyframes label-print {
   from {
     clip-path: inset(0 100% 0 0);
@@ -1341,6 +1488,23 @@ details.faq[open]::details-content {
   .boot-fade {
     animation: fade-in 0.8s ease backwards;
     animation-delay: calc(450ms + var(--d, 0) * 120ms);
+  }
+
+  /* Panel de parcheo: los latiguillos entran uno a uno, encajan y su
+     enlace se enciende; la actividad parpadea tres veces y se apaga. */
+  .pp-plug {
+    animation: pp-plug-in 420ms var(--ease-out) backwards;
+    animation-delay: calc(500ms + var(--d, 0) * 110ms);
+  }
+
+  .pp-patched .pp-led {
+    animation: pp-led-on 1ms steps(1, end) backwards;
+    animation-delay: calc(1010ms + var(--d, 0) * 110ms);
+  }
+
+  .pp-patched .pp-act {
+    animation: pp-act 0.5s steps(1, end) 3;
+    animation-delay: calc(1100ms + var(--d, 0) * 110ms);
   }
 
   /* La cinta de la cabecera se imprime al cargar, no al hacer scroll. */
