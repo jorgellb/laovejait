@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SectorDetail } from "@/components/ia-sector/SectorDetail";
 import { getIaSector, getIaSectors, iaSectorPath } from "@/data/ia-sectors";
-import { absoluteUrl } from "@/lib/metadata";
+import { absoluteUrl, shareImage } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -43,7 +43,7 @@ export async function generateMetadata({
               },
             ],
           }
-        : {}),
+        : { images: [shareImage] }),
     },
     twitter: {
       card: "summary_large_image",

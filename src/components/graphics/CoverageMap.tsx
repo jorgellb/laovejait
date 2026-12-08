@@ -98,11 +98,11 @@ export function CoverageMap({
         viewBox={`0 0 ${coverageViewBox.width} ${coverageViewBox.height}`}
         width={coverageViewBox.width}
         height={coverageViewBox.height}
-        role="img"
+        role="group"
         aria-label="Red territorial de cobertura en el Levante Almeriense"
       >
-        <rect width={coverageViewBox.width} height={coverageViewBox.height} fill="transparent" pointerEvents="none" />
-        <g className="coverage-grid" opacity="0.12" stroke="currentColor" strokeWidth="0.4" pointerEvents="none">
+        <rect width={coverageViewBox.width} height={coverageViewBox.height} fill="transparent" pointerEvents="none" aria-hidden="true" />
+        <g className="coverage-grid" opacity="0.12" stroke="currentColor" strokeWidth="0.4" pointerEvents="none" aria-hidden="true">
           {Array.from({ length: 16 }, (_, i) => (
             <line key={`gv-${i}`} x1={32 * i} y1="0" x2={32 * i} y2={coverageViewBox.height} />
           ))}
@@ -110,9 +110,9 @@ export function CoverageMap({
             <line key={`gh-${i}`} x1="0" y1={32 * i} x2={coverageViewBox.width} y2={32 * i} />
           ))}
         </g>
-        <path d={landPath} fill="rgba(0,240,255,0.05)" pointerEvents="none" />
-        <path d={landPath} fill="none" stroke="rgba(148,163,184,0.35)" strokeWidth="1.2" pointerEvents="none" />
-        <path d={coastPath} fill="none" stroke="currentColor" strokeWidth="2" opacity="0.7" pointerEvents="none" />
+        <path d={landPath} fill="rgba(0,240,255,0.05)" pointerEvents="none" aria-hidden="true" />
+        <path d={landPath} fill="none" stroke="rgba(148,163,184,0.35)" strokeWidth="1.2" pointerEvents="none" aria-hidden="true" />
+        <path d={coastPath} fill="none" stroke="currentColor" strokeWidth="2" opacity="0.7" pointerEvents="none" aria-hidden="true" />
         {vera ? (
           <circle
             className="coverage-radar node-ring"
@@ -123,9 +123,10 @@ export function CoverageMap({
             stroke="currentColor"
             opacity="0.2"
             pointerEvents="none"
+            aria-hidden="true"
           />
         ) : null}
-        <text x="400" y="390" fill="currentColor" opacity="0.35" fontSize="9" fontFamily="ui-monospace, monospace" letterSpacing="0.18em" pointerEvents="none">
+        <text x="400" y="390" fill="currentColor" opacity="0.35" fontSize="9" fontFamily="ui-monospace, monospace" letterSpacing="0.18em" pointerEvents="none" aria-hidden="true">
           MEDITERRÁNEO
         </text>
         {links.map(({ from, to }) => {
@@ -149,6 +150,7 @@ export function CoverageMap({
               strokeWidth={hot ? 1.4 : 0.8}
               opacity={neighbors ? undefined : hubLink ? 0.32 : 0.16}
               pointerEvents="none"
+              aria-hidden="true"
             />
           );
         })}
@@ -206,7 +208,7 @@ export function CoverageMap({
             </a>
           );
         })}
-        <g fill="currentColor" opacity="0.55" fontSize="8" fontFamily="ui-monospace, monospace" pointerEvents="none">
+        <g fill="currentColor" opacity="0.55" fontSize="8" fontFamily="ui-monospace, monospace" pointerEvents="none" aria-hidden="true">
           <text x="24" y="22" letterSpacing="0.2em">
             LEVANTE_ALMERIENSE_NETWORK
           </text>

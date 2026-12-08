@@ -1,24 +1,49 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import { FlowNode, FlowPath } from "@/components/graphics/DataFlow";
+
+const tiltTransform = (x: number, y: number) =>
+  `perspective(1200px) rotateX(${x}deg) rotateY(${y}deg)`;
+
+const RESTING_TRANSFORM = tiltTransform(0, 0);
 
 export function IsoCore() {
   const reduce = useReducedMotion();
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<number | null>(null);
+
+  const cancelFrame = () => {
+    if (frameRef.current === null) return;
+    cancelAnimationFrame(frameRef.current);
+    frameRef.current = null;
+  };
+
+  useEffect(() => cancelFrame, []);
 
   return (
     <div
       className="infra-core relative mx-auto w-full max-w-[38rem] overflow-visible border border-border/80 bg-background-panel/50"
       onMouseMove={(event) => {
         if (reduce) return;
-        const rect = event.currentTarget.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width - 0.5;
-        const py = (event.clientY - rect.top) / rect.height - 0.5;
-        setTilt({ x: py * -4, y: px * 4 });
+        const container = event.currentTarget;
+        const { clientX, clientY } = event;
+        cancelFrame();
+        frameRef.current = requestAnimationFrame(() => {
+          frameRef.current = null;
+          const target = tiltRef.current;
+          if (!target) return;
+          const rect = container.getBoundingClientRect();
+          const px = (clientX - rect.left) / rect.width - 0.5;
+          const py = (clientY - rect.top) / rect.height - 0.5;
+          target.style.transform = tiltTransform(py * -4, px * 4);
+        });
       }}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+      onMouseLeave={() => {
+        cancelFrame();
+        if (tiltRef.current) tiltRef.current.style.transform = RESTING_TRANSFORM;
+      }}
     >
       <span className="pointer-events-none absolute top-0 left-0 h-4 w-4 border-t border-l border-cyan/70" />
       <span className="pointer-events-none absolute top-0 right-0 h-4 w-4 border-t border-r border-cyan/70" />
@@ -32,10 +57,9 @@ export function IsoCore() {
       </p>
 
       <div
+        ref={tiltRef}
         className="px-1 pt-9 transition-transform duration-500 ease-out"
-        style={{
-          transform: `perspective(1200px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-        }}
+        style={{ transform: RESTING_TRANSFORM }}
       >
         <svg
           className="hidden h-auto w-full text-cyan md:block"

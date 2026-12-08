@@ -20,6 +20,7 @@ export function TrustBar() {
         {sequence.map((item, index) => (
           <span
             key={`${item}-${index}`}
+            aria-hidden={index >= items.length ? true : undefined}
             className="mx-5 inline-flex items-center gap-5 font-mono text-[0.7rem] tracking-[0.28em] text-muted"
           >
             <span className="font-mono text-cyan/35" aria-hidden="true">

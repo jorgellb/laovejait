@@ -3,9 +3,12 @@ import type { IaSector } from "@/data/ia-sectors";
 export function SectorBlueprintFallback({
   sector,
   className,
+  decorative = false,
 }: {
   sector: IaSector;
   className?: string;
+  /** Oculta el esquema a tecnologías de apoyo cuando el texto que lo rodea ya lo nombra. */
+  decorative?: boolean;
 }) {
   const modules = sector.solutions.slice(0, 8);
   const sources = sector.dataSources.slice(0, 6);
@@ -13,8 +16,9 @@ export function SectorBlueprintFallback({
   return (
     <svg
       viewBox="0 0 1672 941"
-      role="img"
-      aria-hidden="true"
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : sector.alt}
+      aria-hidden={decorative ? true : undefined}
       className={className}
     >
       <rect width="1672" height="941" fill="#050914" />

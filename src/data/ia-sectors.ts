@@ -124,7 +124,7 @@ export const iaSectors: IaSector[] = [
       "Ingeniería, fabricación, calidad y mantenimiento leídos sobre la misma base documental.",
     tags: ["CAD", "MES", "CMMS"],
     alt: "Esquema técnico de aplicación de IA en industria e ingeniería, conectando documentación, planificación, fabricación y mantenimiento.",
-    seoTitle: "IA para industria e ingeniería | Automatización empresarial",
+    seoTitle: "IA para industria e ingeniería",
     seoDescription:
       "Modelos de inteligencia artificial para conectar ingeniería, fabricación, calidad, mantenimiento y documentación técnica en empresas industriales.",
     image: img(null, 1672, 941, {
@@ -270,9 +270,9 @@ export const iaSectors: IaSector[] = [
       "Pedidos, rutas, flota y entregas coordinados con información en tiempo real.",
     tags: ["TMS", "GPS", "ERP"],
     alt: "Esquema isométrico de aplicación de IA en logística y transporte, conectando pedidos, rutas, flota, entregas y analítica.",
-    seoTitle: "IA para logística y transporte | Automatización empresarial",
+    seoTitle: "IA para logística y transporte",
     seoDescription:
-      "Modelos de inteligencia artificial para conectar pedidos, rutas, flota, entregas, documentación y sistemas empresariales en compañías de logística y transporte.",
+      "Modelos de IA para conectar pedidos, rutas, flota, entregas, documentación y sistemas empresariales en empresas de logística y transporte.",
     image: img("logistica-transporte.jpg", 1672, 941),
     problem:
       "El trabajo se pierde entre el teléfono, el correo, el TMS y las hojas de ruta. Cada incidencia se reescribe varias veces: al conductor, al cliente y a administración. La planificación mejora cuando esos fragmentos se leen juntos.",
@@ -412,7 +412,7 @@ export const iaSectors: IaSector[] = [
       "Campo, riego, clima y cosecha leídos juntos para decidir con criterio agronómico.",
     tags: ["sensores", "riego", "trazabilidad"],
     alt: "Esquema isométrico de aplicación de IA en agricultura ecológica, conectando sensores, riego, cultivo, cosecha y trazabilidad.",
-    seoTitle: "IA para agricultura ecológica | Automatización e IA aplicada",
+    seoTitle: "IA para agricultura ecológica",
     seoDescription:
       "Modelos de inteligencia artificial para conectar sensores, meteorología, riego, cosecha y trazabilidad en explotaciones de agricultura ecológica.",
     image: img("agricultura-ecologica.jpg", 1536, 1024),
@@ -547,7 +547,7 @@ export const iaSectors: IaSector[] = [
       "De la parcela al cliente: calidad, frío, stock y pedidos en un mismo hilo.",
     tags: ["calidad", "frío", "ERP"],
     alt: "Esquema técnico de aplicación de IA en agroalimentación, conectando cultivo, procesado, calidad, cadena de frío y distribución.",
-    seoTitle: "IA para agroalimentación | Automatización empresarial",
+    seoTitle: "IA y automatización para agroalimentación",
     seoDescription:
       "Modelos de inteligencia artificial para conectar cultivo, calidad, procesado, cadena de frío, inventario y clientes en empresas agroalimentarias.",
     image: img(null, 1672, 941, {
@@ -690,8 +690,7 @@ export const iaSectors: IaSector[] = [
       "Catálogo, stock, presupuesto y entrega alineados para vender sin perderse en fichas.",
     tags: ["catálogo", "stock", "ERP"],
     alt: "Esquema isométrico de aplicación de IA en distribución de materiales de construcción, conectando catálogo, stock, ventas y logística.",
-    seoTitle:
-      "IA para materiales de construcción | Automatización empresarial",
+    seoTitle: "IA para materiales de construcción",
     seoDescription:
       "Modelos de inteligencia artificial para conectar catálogo, presupuestos, stock, almacén y entrega en distribución de materiales de construcción.",
     image: img("materiales-construccion.jpg", 1536, 1024),
@@ -959,7 +958,7 @@ export const iaSectors: IaSector[] = [
       "Surtido, reposición y fresco coordinados para reducir rotura y merma.",
     tags: ["TPV", "merma", "reposición"],
     alt: "Esquema isométrico de aplicación de IA en supermercados, conectando surtido, stock, tienda, logística y clientes.",
-    seoTitle: "IA para supermercados | Automatización empresarial",
+    seoTitle: "IA y automatización para supermercados",
     seoDescription:
       "Modelos de inteligencia artificial para conectar previsión de demanda, surtido, reposición, merma y logística en supermercados.",
     image: img("supermercados.jpg", 1672, 941),
@@ -1094,7 +1093,7 @@ export const iaSectors: IaSector[] = [
       "Captación, inmuebles, visitas y documentación con menos idas y venidas.",
     tags: ["CRM", "catálogo", "contratos"],
     alt: "Esquema técnico de aplicación de IA en actividad inmobiliaria, conectando captación, catálogo, visitas y documentación.",
-    seoTitle: "IA para inmobiliarias | Automatización e IA aplicada",
+    seoTitle: "IA y automatización para inmobiliarias",
     seoDescription:
       "Modelos de inteligencia artificial para conectar captación, catálogo de inmuebles, visitas, atención y documentación en inmobiliarias.",
     image: img(null, 1672, 941, {
@@ -1232,9 +1231,9 @@ export const iaSectors: IaSector[] = [
       "Agenda, atención y administración con apoyo, sin sustituir al odontólogo.",
     tags: ["agenda", "CRM", "documentos"],
     alt: "Esquema técnico de aplicación de IA en clínicas dentales, conectando agenda, atención, documentación y administración.",
-    seoTitle: "IA para clínicas dentales | Automatización administrativa",
+    seoTitle: "IA y software para clínicas dentales",
     seoDescription:
-      "Modelos de inteligencia artificial para apoyar agenda, atención y administración en clínicas dentales, siempre bajo supervisión profesional.",
+      "IA para agenda, atención y administración en clínicas dentales, con supervisión profesional. Y nuestra colaboración en VeodarDental, software dental gratis.",
     image: img("clinicas-dentales.jpg", 1672, 941),
     problem:
       "La clínica pierde tiempo en teléfono, recordatorios, papeles y seguimientos. Eso no se resuelve con un chatbot que finge ser dentista. Se resuelve ordenando administración y dejando el criterio clínico donde debe estar.",
@@ -1352,6 +1351,16 @@ export const iaSectors: IaSector[] = [
         answer:
           "Recordatorios, clasificación de consultas administrativas y borradores. Citas, clínica y envío de información sensible requieren persona.",
       },
+      {
+        question: "¿Qué es VeodarDental y qué relación tiene con La Oveja IT?",
+        answer:
+          "VeodarDental es un programa de gestión gratuito para clínicas dentales que desarrolla Veodar, un estudio de ingeniería de Vera (Almería). En La Oveja IT colaboramos en la parte de sistemas y servidores: servidor en la clínica, red local, copias y continuidad del servicio.",
+      },
+      {
+        question: "¿VeodarDental es gratis y funciona sin internet?",
+        answer:
+          "Sí. Según su ficha pública, se descarga y se usa sin licencia ni pago por puesto o por paciente, y trabaja en los ordenadores de la clínica también sin internet. La conexión solo hace falta para recordatorios, cita online y envío de facturas a la AEAT.",
+      },
     ],
   },
   {
@@ -1366,7 +1375,7 @@ export const iaSectors: IaSector[] = [
       "Catálogo, campus, tutoría y administración conectados sin automatizar el criterio académico.",
     tags: ["LMS", "CRM", "contenidos"],
     alt: "Esquema isométrico de aplicación de IA en empresas de formación, conectando captación, catálogo, campus, tutoría y administración.",
-    seoTitle: "IA para empresas de formación | Automatización e IA aplicada",
+    seoTitle: "IA para empresas de formación",
     seoDescription:
       "Modelos de inteligencia artificial para conectar captación, catálogo, campus, tutoría y administración en empresas de formación.",
     image: img("formacion.jpg", 1672, 941),
@@ -1500,9 +1509,9 @@ export const iaSectors: IaSector[] = [
       "Contratos, facturación, demanda y atención con una capa de control, no de piloto automático.",
     tags: ["contratos", "facturación", "CRM"],
     alt: "Esquema técnico de aplicación de IA en comercializadoras eléctricas, conectando demanda, contratos, facturación y atención.",
-    seoTitle: "IA para comercializadoras eléctricas | Automatización empresarial",
+    seoTitle: "IA para comercializadoras eléctricas",
     seoDescription:
-      "Modelos de inteligencia artificial para conectar demanda, contratos, facturación y atención en comercializadoras eléctricas, sin asumir que operan red o generación.",
+      "Modelos de IA para conectar demanda, contratos, facturación y atención en comercializadoras eléctricas, sin asumir que operan red o generación.",
     image: img("energia.jpg", 1672, 941),
     problem:
       "Una comercializadora vive de contratos, precios, facturas e incidencias. Si se mezcla ese oficio con el de una eléctrica que opera red o generación, el discurso deja de servir. El modelo se adapta a lo que la empresa es de verdad.",
@@ -1636,7 +1645,7 @@ export const iaSectors: IaSector[] = [
       "Redacción, archivo, producción y emisión con la última palabra en manos humanas.",
     tags: ["archivo", "redacción", "emisión"],
     alt: "Esquema isométrico de aplicación de IA en medios y radio, conectando redacción, archivo, producción, emisión y audiencia.",
-    seoTitle: "IA para medios y radio | Automatización e IA aplicada",
+    seoTitle: "IA y automatización para medios y radio",
     seoDescription:
       "Modelos de inteligencia artificial para conectar redacción, archivo, producción y emisión en medios y radio, manteniendo la responsabilidad editorial humana.",
     image: img("medios-radio.jpg", 1672, 941),
@@ -1769,8 +1778,7 @@ export const iaSectors: IaSector[] = [
       "Prescripción, producción, stock y red comercial sobre la misma especificación.",
     tags: ["catálogo", "producción", "CRM"],
     alt: "Esquema isométrico de aplicación de IA en fabricación de superficies y materiales, conectando prescripción, producción, stock y distribución.",
-    seoTitle:
-      "IA para superficies y materiales | Automatización empresarial",
+    seoTitle: "IA para superficies y materiales",
     seoDescription:
       "Modelos de inteligencia artificial para conectar prescripción, catálogo, producción, stock y red comercial en fabricantes de superficies y materiales.",
     image: img("superficies-materiales.jpg", 1672, 941),
@@ -1908,9 +1916,9 @@ export const iaSectors: IaSector[] = [
       "Documentación, atención y operaciones con supervisión. Sin crédito automático.",
     tags: ["documentos", "RAG", "operaciones"],
     alt: "Esquema técnico de aplicación de IA en servicios financieros, conectando documentación, atención, operaciones y control.",
-    seoTitle: "IA para banca y finanzas | Automatización supervisada",
+    seoTitle: "IA supervisada para banca y finanzas",
     seoDescription:
-      "Modelos de inteligencia artificial para asistir documentación, atención y operaciones en servicios financieros, con supervisión humana y sin decisiones autónomas de crédito o inversión.",
+      "Modelos de IA para asistir documentación, atención y operaciones en servicios financieros, con supervisión humana y sin decisiones autónomas de crédito.",
     image: img(null, 1672, 941, {
       flag: "NEEDS_BRAND_NEUTRAL_VERSION",
       brands: ["CaixaBank"],

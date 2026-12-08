@@ -62,6 +62,7 @@ export function SectorCardMedia({
       ) : (
         <SectorBlueprintFallback
           sector={sector}
+          decorative
           className="absolute inset-0 h-full w-full object-contain"
         />
       )}

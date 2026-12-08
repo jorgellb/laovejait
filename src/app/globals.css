@@ -125,6 +125,11 @@ body::before {
   animation: marquee 42s linear infinite;
 }
 
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -147,6 +152,8 @@ body::before {
 }
 
 .pulse-dot {
+  transform-box: fill-box;
+  transform-origin: center;
   animation: pulse-dot 2.2s ease-in-out infinite;
 }
 
@@ -216,14 +223,26 @@ body::before {
   transition: opacity 0.3s ease, filter 0.3s ease;
 }
 
+/* El barrido vive en un pseudo-elemento que se desplaza con transform
+   (compuesto en GPU) en vez de animar background-position (repintado). */
 .hud-scan {
+  position: absolute;
+  overflow: hidden;
+}
+
+.hud-scan::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 220%;
+  pointer-events: none;
   background: linear-gradient(
     180deg,
     transparent 0%,
     rgba(0, 240, 255, 0.05) 48%,
     transparent 52%
   );
-  background-size: 100% 220%;
   animation: hud-scan 7s linear infinite;
 }
 
@@ -267,6 +286,12 @@ body::before {
   transition: opacity 180ms ease;
 }
 
+.arch-canvas .arch-node:focus-visible .arch-block,
+.arch-canvas .arch-node:focus-visible .arch-gate {
+  stroke: #00f0ff;
+  stroke-width: 2.5;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .arch-canvas:hover .arch-node,
   .arch-canvas:focus-within .arch-node {
@@ -292,28 +317,26 @@ body::before {
 .vlan-guest { stroke: #94a3b8; }
 .vlan-iot { stroke: #67e8f9; }
 
+/* Los círculos parten de su cx/cy (inicio del conector); en SVG los px
+   de transform son unidades de usuario: 442 = 470 - 28, 122 = 150 - 28. */
 .packet-ok {
-  offset-path: path("M 80 28 V 470");
-  offset-rotate: 0deg;
   animation: packet-run 5.4s linear infinite;
 }
 
 .packet-block {
-  offset-path: path("M 200 28 V 150");
-  offset-rotate: 0deg;
   animation: packet-block 3.2s ease-in infinite;
 }
 
 @keyframes packet-run {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
+  from { transform: translateY(0); }
+  to { transform: translateY(442px); }
 }
 
 @keyframes packet-block {
-  0% { offset-distance: 0%; opacity: 1; }
-  70% { offset-distance: 100%; opacity: 1; }
-  85% { offset-distance: 100%; opacity: 0; }
-  100% { offset-distance: 0%; opacity: 0; }
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(122px); opacity: 1; }
+  85% { transform: translateY(122px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
 }
 
 @keyframes data-flow-slow {
@@ -355,12 +378,15 @@ body::before {
   filter: saturate(0.55) contrast(1.18) brightness(0.82);
 }
 
+/* Porcentajes sobre la altura del pseudo-elemento (220% del contenedor):
+   45.4545% lo deja justo bajo el borde inferior; -52% saca por arriba el
+   corte del degradado. Ambos extremos son invisibles, así el bucle no salta. */
 @keyframes hud-scan {
   from {
-    background-position: 0 -40%;
+    transform: translateY(45.4545%);
   }
   to {
-    background-position: 0 140%;
+    transform: translateY(-52%);
   }
 }
 
@@ -436,6 +462,13 @@ body::before {
   }
 }
 
+/* MotionGate marca la sección fuera de pantalla. */
+[data-motion="paused"] *,
+[data-motion="paused"] *::before,
+[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -445,7 +478,7 @@ body::before {
   .pulse-dot,
   .flow-line,
   .flow-line-slow,
-  .hud-scan,
+  .hud-scan::before,
   .radar-ring,
   .radar-sweep-arm,
   .node-ring,
@@ -473,5 +506,176 @@ body::before {
 
   .dossier-motion-fx {
     visibility: hidden !important;
+  }
+}
+
+/* ── Colaboración VeodarDental: topología de la clínica ───────────────
+   Paquetes: trazos con pathLength="100"; el hueco de 195 deja un único
+   paquete visible que entra antes del inicio y sale tras el final. */
+.vd-packet {
+  fill: none;
+  stroke-dasharray: 5 195;
+  stroke-dashoffset: 10;
+  stroke-linecap: round;
+  animation: vd-packet 2.8s linear infinite backwards;
+}
+
+.vd-uplink {
+  animation: vd-uplink 14s ease-in-out infinite;
+}
+
+.vd-online {
+  animation: vd-online 14s ease-in-out infinite;
+}
+
+.vd-offline {
+  opacity: 0;
+  animation: vd-offline 14s ease-in-out infinite;
+}
+
+.vd-journal {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: vd-journal 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+}
+
+.vd-saved {
+  animation: vd-saved 4.8s ease infinite;
+}
+
+.vd-check {
+  animation: vd-check 6s ease infinite backwards;
+}
+
+.vd-led {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+.vd-flash {
+  animation: vd-flash 7s linear infinite;
+}
+
+@keyframes vd-packet {
+  from { stroke-dashoffset: 10; }
+  to { stroke-dashoffset: -106; }
+}
+
+@keyframes vd-uplink {
+  0%, 52% { opacity: 1; }
+  58%, 92% { opacity: 0.12; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes vd-online {
+  0%, 52% { opacity: 1; }
+  56%, 94% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes vd-offline {
+  0%, 54% { opacity: 0; }
+  58%, 92% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes vd-journal {
+  0% { transform: scaleX(0); opacity: 0.85; }
+  16%, 78% { transform: scaleX(1); opacity: 0.85; }
+  90%, 100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes vd-saved {
+  0%, 36% { opacity: 0; }
+  42%, 76% { opacity: 1; }
+  86%, 100% { opacity: 0; }
+}
+
+@keyframes vd-check {
+  0% { opacity: 0.18; }
+  10%, 80% { opacity: 1; }
+  92%, 100% { opacity: 0.18; }
+}
+
+@keyframes vd-flash {
+  0%, 86%, 100% { opacity: 0.55; }
+  88% { opacity: 1; }
+  89% { opacity: 0.2; }
+  90% { opacity: 1; }
+  92% { opacity: 0.55; }
+}
+
+@keyframes vd-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes vd-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* MotionGate pausa las animaciones de una sección fuera de pantalla. Las
+   ligadas al scroll no gastan nada ahí y deben seguir el scroll siempre. */
+[data-motion="paused"] .vd-draw,
+[data-motion="paused"] .vd-rise {
+  animation-play-state: running !important;
+}
+
+/* Dibujo y entrada ligados al scroll, solo donde el navegador lo soporta.
+   Longhands a propósito: el shorthand `animation` reinicia el timeline. */
+@supports (animation-timeline: view()) {
+  .vd-topology {
+    view-timeline-name: --vd-topology;
+    view-timeline-axis: block;
+  }
+
+  .vd-draw {
+    stroke-dasharray: 100;
+    animation-name: vd-draw;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --vd-topology;
+    animation-range: entry 0% cover 45%;
+  }
+
+  .vd-rise {
+    animation-name: vd-rise;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-packet,
+  .vd-uplink,
+  .vd-online,
+  .vd-offline,
+  .vd-journal,
+  .vd-saved,
+  .vd-check,
+  .vd-led,
+  .vd-flash,
+  .vd-draw,
+  .vd-rise {
+    animation: none !important;
+  }
+
+  .vd-packet {
+    visibility: hidden;
+  }
+
+  .vd-draw {
+    stroke-dasharray: none !important;
+  }
+
+  .vd-rise {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

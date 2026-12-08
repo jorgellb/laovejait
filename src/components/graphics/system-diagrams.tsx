@@ -50,7 +50,7 @@ function Block({
   gate?: boolean;
 }) {
   return (
-    <g className="arch-node" tabIndex={0}>
+    <g className="arch-node">
       <rect
         x={x}
         y={y}
@@ -320,8 +320,8 @@ export function DefenceDepth({ className }: { className?: string }) {
       </desc>
       <Grid width={280} height={510} />
       <Connector d="M 80 28 V 470" />
-      <circle r="4" fill="#00f0ff" className="packet-ok" aria-hidden="true" />
-      <circle r="4" fill="#f87171" className="packet-block" aria-hidden="true" />
+      <circle cx="80" cy="28" r="4" fill="#00f0ff" className="packet-ok" aria-hidden="true" />
+      <circle cx="200" cy="28" r="4" fill="#f87171" className="packet-block" aria-hidden="true" />
       {layers.map((label, index) => (
         <Block
           key={label}

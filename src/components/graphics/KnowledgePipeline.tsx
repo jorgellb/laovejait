@@ -61,8 +61,9 @@ export function KnowledgePipeline() {
       <svg
         className="arch-canvas hidden h-auto w-full text-cyan lg:block"
         viewBox="0 0 920 280"
-        role="img"
-        aria-labelledby="pipe-title pipe-desc"
+        role="group"
+        aria-labelledby="pipe-title"
+        aria-describedby="pipe-desc"
       >
         <title id="pipe-title">Pipeline de conocimiento</title>
         <desc id="pipe-desc">
@@ -97,6 +98,7 @@ export function KnowledgePipeline() {
           stroke="currentColor"
           className="flow-line-slow"
           opacity="0.7"
+          aria-hidden="true"
         />
         {stages.map((stage, index) => {
           const x = 12 + (index % 5) * 180;
@@ -106,9 +108,18 @@ export function KnowledgePipeline() {
             <g
               key={stage.id}
               className={cn("arch-node", selected && "is-active")}
+              role="button"
               tabIndex={0}
+              aria-pressed={selected}
+              aria-label={stage.label}
               onMouseEnter={() => setActive(stage.id)}
               onFocus={() => setActive(stage.id)}
+              onClick={() => setActive(stage.id)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                setActive(stage.id);
+              }}
             >
               <rect
                 x={x}
@@ -156,7 +167,10 @@ export function KnowledgePipeline() {
         ))}
       </ol>
 
-      <p className="mt-4 hidden border-l border-cyan/50 pl-4 text-sm text-muted lg:block">
+      <p
+        className="mt-4 hidden border-l border-cyan/50 pl-4 text-sm text-muted lg:block"
+        aria-live="polite"
+      >
         <span className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan">
           {current.label}
         </span>

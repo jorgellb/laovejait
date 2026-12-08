@@ -41,6 +41,29 @@ Cada municipio tiene una landing propia. El marcador del mapa es el núcleo urba
 - https://laoveja.es/servicios-informaticos/lubrin
 - https://laoveja.es/servicios-informaticos/los-gallardos
 
+## IA por sector
+
+Modelos conceptuales: procesos, datos, control humano e indicadores posibles. No son casos de cliente.
+
+- Industria e ingeniería: https://laoveja.es/ia-por-sector/industria-ingenieria
+- Logística y transporte: https://laoveja.es/ia-por-sector/logistica-transporte
+- Agricultura ecológica: https://laoveja.es/ia-por-sector/agricultura-ecologica
+- Agroalimentación: https://laoveja.es/ia-por-sector/agroalimentacion
+- Materiales de construcción: https://laoveja.es/ia-por-sector/materiales-construccion
+- Retail: https://laoveja.es/ia-por-sector/retail
+- Supermercados: https://laoveja.es/ia-por-sector/supermercados
+- Inmobiliario: https://laoveja.es/ia-por-sector/inmobiliario
+- Clínicas dentales: https://laoveja.es/ia-por-sector/clinicas-dentales
+- Formación: https://laoveja.es/ia-por-sector/formacion
+- Energía: https://laoveja.es/ia-por-sector/energia
+- Medios y radio: https://laoveja.es/ia-por-sector/medios-radio
+- Superficies y materiales: https://laoveja.es/ia-por-sector/superficies-materiales
+- Banca y finanzas: https://laoveja.es/ia-por-sector/banca-finanzas
+
+## Colaboraciones
+
+- VeodarDental (https://veodar.com/sectores/salud/veodardental/): software gratis para clínicas dentales en España, desarrollado por Veodar S.L. (Vera, Almería). La Oveja IT colaboró en la parte de sistemas y servidores: servidor en la clínica, red local, copias y continuidad del servicio. Se explica en https://laoveja.es/ia-por-sector/clinicas-dentales#veodardental
+
 ## Límites
 
 No hay reseñas, precios públicos, horario 24/7 ni casos de cliente publicados en estas páginas. Las ilustraciones de sector y de municipio son conceptuales.

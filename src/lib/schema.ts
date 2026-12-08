@@ -1,4 +1,8 @@
 import { companyConfig, siteUrl } from "@/config/company";
+import {
+  getSectorCollaboration,
+  type SectorCollaboration,
+} from "@/data/collaborations";
 import type { FaqItem } from "@/data/faqs";
 import {
   getIaSectors,
@@ -59,7 +63,7 @@ function areaServedNodes(): JsonObject[] {
     {
       "@type": "AdministrativeArea",
       name: "Almería",
-      addressCountry: "ES",
+      containedInPlace: { "@type": "Country", name: "España" },
     },
     ...companyConfig.areaServed.map((name) => ({
       "@type": "City",
@@ -165,6 +169,7 @@ export function webPageNode(input: {
   name: string;
   description: string;
   image?: string | null;
+  breadcrumb?: boolean;
 }): JsonObject {
   const url = pageUrl(input.path);
   return omitEmpty({
@@ -176,6 +181,7 @@ export function webPageNode(input: {
     inLanguage: "es-ES",
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": `${siteUrl}/#business` },
+    breadcrumb: input.breadcrumb ? { "@id": `${url}#breadcrumb` } : undefined,
     primaryImageOfPage: input.image
       ? { "@type": "ImageObject", url: input.image }
       : undefined,
@@ -185,15 +191,57 @@ export function webPageNode(input: {
 export function breadcrumbNode(
   items: Array<{ name: string; path: string }>,
 ): JsonObject {
-  return {
+  const current = items[items.length - 1];
+  return omitEmpty({
     "@type": "BreadcrumbList",
+    "@id": current ? `${pageUrl(current.path)}#breadcrumb` : undefined,
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${siteUrl}${item.path}`,
+      item: pageUrl(item.path),
     })),
-  };
+  });
+}
+
+/**
+ * A real product we collaborated on. The @ids are the partner's own, so
+ * search engines merge these nodes with the ones on the partner's page.
+ */
+function collaborationNodes(item: SectorCollaboration): JsonObject[] {
+  const partnerId = `${item.partner.url}#organization`;
+  return [
+    {
+      "@type": "Organization",
+      "@id": partnerId,
+      name: item.partner.name,
+      legalName: item.partner.legalName,
+      url: item.partner.url,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: item.partner.locality,
+        addressRegion: item.partner.region,
+        addressCountry: "ES",
+      },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${item.product.url}#software`,
+      name: item.product.name,
+      url: item.product.url,
+      description: item.product.description,
+      applicationCategory: item.product.applicationCategory,
+      operatingSystem: item.product.operatingSystems.join(", "),
+      softwareVersion: item.product.softwareVersion,
+      inLanguage: "es-ES",
+      isAccessibleForFree: true,
+      featureList: item.product.features,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      author: { "@id": partnerId },
+      publisher: { "@id": partnerId },
+      contributor: { "@id": `${siteUrl}/#business` },
+    },
+  ];
 }
 
 export function municipalityServiceNode(municipality: Municipality): JsonObject {
@@ -216,7 +264,7 @@ export function municipalityServiceNode(municipality: Municipality): JsonObject 
       containedInPlace: {
         "@type": "AdministrativeArea",
         name: "Almería",
-        addressCountry: "ES",
+        containedInPlace: { "@type": "Country", name: "España" },
       },
     },
     serviceType: municipality.previewItems,
@@ -263,6 +311,7 @@ export function municipalityGraph(municipality: Municipality): JsonObject {
         name: municipality.indexHeading,
         description: municipality.metaDescription,
         image,
+        breadcrumb: true,
       }),
       municipalityServiceNode(municipality),
       faqNode(faqs, `${siteUrl}${path}#faq`, pageId),
@@ -304,6 +353,7 @@ export function servicePageGraph(input: {
         name: input.name,
         description: input.description,
         image: `${siteUrl}/opengraph-image`,
+        breadcrumb: input.crumbs.length > 0,
       }),
       breadcrumbNode(input.crumbs),
       {
@@ -333,12 +383,15 @@ export function iaHubGraph(): JsonObject {
       ]),
       {
         "@type": "CollectionPage",
-        "@id": `${siteUrl}${path}#page`,
+        "@id": `${siteUrl}${path}#webpage`,
         name: "IA aplicada por sector",
+        description:
+          "Modelos conceptuales de inteligencia artificial aplicada a catorce sectores: datos, flujo, control humano e indicadores.",
         url: `${siteUrl}${path}`,
         inLanguage: "es-ES",
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#business` },
+        breadcrumb: { "@id": `${siteUrl}${path}#breadcrumb` },
         mainEntity: {
           "@type": "ItemList",
           name: "Modelos de IA por sector",
@@ -360,15 +413,24 @@ export function iaSectorGraph(sector: IaSector): JsonObject {
   const image = sector.image.src
     ? `${siteUrl}${sector.image.src}`
     : `${siteUrl}/opengraph-image`;
+  const collaboration = getSectorCollaboration(sector.slug);
+  const page = webPageNode({
+    path,
+    name: sector.h1,
+    description: sector.seoDescription,
+    image,
+    breadcrumb: true,
+  });
   return {
     "@context": "https://schema.org",
     "@graph": [
-      webPageNode({
-        path,
-        name: sector.h1,
-        description: sector.seoDescription,
-        image,
-      }),
+      collaboration
+        ? {
+            ...page,
+            mentions: [{ "@id": `${collaboration.product.url}#software` }],
+            significantLink: [collaboration.product.url],
+          }
+        : page,
       breadcrumbNode([
         { name: "Inicio", path: "/" },
         { name: "Inteligencia Artificial", path: "/inteligencia-artificial" },
@@ -391,6 +453,7 @@ export function iaSectorGraph(sector: IaSector): JsonObject {
         areaServed: areaServedNodes(),
       },
       faqNode(sector.faqs, `${siteUrl}${path}#faq`, pageId),
+      ...(collaboration ? collaborationNodes(collaboration) : []),
     ],
   };
 }

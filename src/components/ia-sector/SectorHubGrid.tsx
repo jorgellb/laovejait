@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SectorCardMedia } from "@/components/ia-sector/SectorBlueprintMedia";
+import { getSectorCollaboration } from "@/data/collaborations";
 import {
   getIaSectors,
   iaSectorPath,
@@ -56,6 +57,7 @@ export function SectorHubGrid() {
       <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {sectors.map((sector) => {
           const match = visible.includes(sector);
+          const collaboration = getSectorCollaboration(sector.slug);
           return (
             <li
               key={sector.slug}
@@ -69,11 +71,11 @@ export function SectorHubGrid() {
               >
                 <SectorCardMedia sector={sector} />
                 <div className="flex flex-1 flex-col px-4 py-4">
-                  <p className="font-mono text-[0.62rem] tracking-[0.18em] text-cyan">
+                  <h3 className="font-mono text-[0.62rem] font-normal tracking-[0.18em] text-cyan">
                     {String(sector.hubOrder).padStart(2, "0")}
                     {" // "}
                     {sector.name.toUpperCase()}
-                  </p>
+                  </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">
                     {sector.hubPhrase}
                   </p>
@@ -87,6 +89,12 @@ export function SectorHubGrid() {
                       </li>
                     ))}
                   </ul>
+                  {collaboration ? (
+                    <p className="mt-4 inline-flex items-center gap-2 self-start border border-violet/40 bg-violet-dim px-2 py-1 font-mono text-[0.58rem] tracking-[0.14em] text-foreground uppercase">
+                      <span aria-hidden="true" className="size-1 bg-violet" />
+                      Colaboración real · {collaboration.product.name}
+                    </p>
+                  ) : null}
                   <p className="mt-5 font-mono text-[0.62rem] tracking-[0.16em] text-cyan uppercase">
                     Explorar modelo →
                   </p>

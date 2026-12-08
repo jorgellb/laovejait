@@ -1,3 +1,4 @@
+import { MotionGate } from "@/components/graphics/MotionGate";
 import { CircuitLines, TechGrid } from "@/components/graphics/overlays";
 import { TechSectionDivider } from "@/components/graphics/TechSectionDivider";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ export function SectionFrame({
         className,
       )}
     >
+      <MotionGate />
       {aliasId ? (
         <span
           id={aliasId}

@@ -9,23 +9,26 @@ import {
   iaContactHref,
   iaEcosystemImage,
 } from "@/data/ia-sectors";
+import { documentMetadata } from "@/lib/metadata";
 import { iaHubGraph } from "@/lib/schema";
 
+const hubTitle = "IA para empresas por sector | La Oveja IT";
+const hubDescription =
+  "Modelos de IA sobre procesos reales por sector: industria, logística, agricultura, comercio, salud y servicios. Primero el proceso, luego la arquitectura.";
+const hubImage = {
+  url: iaEcosystemImage.src,
+  width: iaEcosystemImage.width,
+  height: iaEcosystemImage.height,
+  alt: iaEcosystemImage.alt,
+};
+const hubBase = documentMetadata("/ia-por-sector", hubTitle, hubDescription, {
+  absolute: true,
+});
+
 export const metadata: Metadata = {
-  title: {
-    absolute:
-      "IA para empresas por sector | Automatización e IA aplicada | La Oveja IT",
-  },
-  description:
-    "Modelos de inteligencia artificial aplicados a procesos reales por sector: industria, logística, agricultura, comercio, salud y servicios. Analizamos un proceso antes de proponer arquitectura.",
-  alternates: { canonical: "/ia-por-sector", languages: { "es-ES": "/ia-por-sector" } },
-  openGraph: {
-    title: "IA para empresas por sector | Automatización e IA aplicada | La Oveja IT",
-    description:
-      "Modelos conceptuales de IA conectada a datos, personas y sistemas empresariales, por sector.",
-    url: "/ia-por-sector",
-    images: [{ url: iaEcosystemImage.src, width: iaEcosystemImage.width, height: iaEcosystemImage.height }],
-  },
+  ...hubBase,
+  openGraph: { ...hubBase.openGraph, images: [hubImage] },
+  twitter: { ...hubBase.twitter, images: [hubImage.url] },
 };
 
 const pipeline = [

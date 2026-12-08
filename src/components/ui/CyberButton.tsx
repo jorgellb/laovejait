@@ -9,6 +9,8 @@ type CyberButtonProps = {
   className?: string;
   variant?: Variant;
   href?: string;
+  /** Overrides the default rel of new-tab links ("noopener noreferrer"). */
+  rel?: string;
   onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onClick">;
 
@@ -27,6 +29,7 @@ export function CyberButton({
   className,
   variant = "primary",
   href,
+  rel,
   type = "button",
   onClick,
   ...rest
@@ -51,8 +54,9 @@ export function CyberButton({
           href={href}
           className={styles}
           onClick={onClick}
+          aria-describedby={rest["aria-describedby"]}
           {...(newTab
-            ? { target: "_blank", rel: "noopener noreferrer" }
+            ? { target: "_blank", rel: rel ?? "noopener noreferrer" }
             : {})}
         >
           {children}

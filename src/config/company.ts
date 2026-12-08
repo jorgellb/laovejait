@@ -17,7 +17,7 @@ export const companyConfig = {
   address: {
     street: "Avenida Juan Sebastian Elcano 1",
     locality: "Vera",
-    postalCode: "004621",
+    postalCode: "04621",
     region: "Almería",
     country: "España",
   },

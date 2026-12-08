@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { FAQ } from "@/components/home/FAQ";
 import { SectorBlueprintFigure } from "@/components/ia-sector/SectorBlueprintFigure";
+import { SectorCollaboration } from "@/components/ia-sector/SectorCollaboration";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CyberButton } from "@/components/ui/CyberButton";
 import { TechPanel } from "@/components/ui/GlowBorder";
 import { technicianHref } from "@/config/company";
+import { getSectorCollaboration } from "@/data/collaborations";
 import {
   getRelatedSectors,
   iaContactHref,
@@ -16,6 +18,7 @@ import { iaSectorGraph } from "@/lib/schema";
 
 export function SectorDetail({ sector }: { sector: IaSector }) {
   const related = getRelatedSectors(sector);
+  const collaboration = getSectorCollaboration(sector.slug);
   const contact = iaContactHref({
     sector: sector.slug,
     cta: "sector-hero",
@@ -48,6 +51,19 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
             {sector.h1}
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-muted">{sector.lead}</p>
+          {collaboration ? (
+            <a
+              href={`#${collaboration.id}`}
+              className="mt-6 inline-flex max-w-full items-center gap-3 border border-violet/40 bg-violet-dim px-3 py-2 font-mono text-[0.62rem] tracking-[0.16em] text-foreground uppercase transition-colors duration-200 hover:border-violet hover:text-cyan"
+            >
+              <span aria-hidden="true" className="pulse-dot size-1.5 shrink-0 bg-violet" />
+              <span>
+                Colaboración real: {collaboration.product.name}
+                <span className="text-muted"> · {collaboration.scope}</span>
+              </span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          ) : null}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <CyberButton href={contact}>
               Analizar un proceso de mi empresa
@@ -122,6 +138,10 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
         </div>
       </section>
 
+      {collaboration ? (
+        <SectorCollaboration collaboration={collaboration} />
+      ) : null}
+
       <section className="border-b border-border px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">CAPA DE IA</p>
@@ -184,9 +204,15 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
       </section>
 
       <section className="border-b border-border px-4 py-16 sm:px-6">
-        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3">
+        <div className="mx-auto max-w-7xl">
+          <p className="tech-label">CONTROL</p>
+          <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">
+            Qué se automatiza y qué decide una persona
+          </h2>
+        </div>
+        <div className="mx-auto mt-8 grid max-w-7xl gap-6 lg:grid-cols-3">
           <TechPanel>
-            <p className="tech-label">PUEDE AUTOMATIZARSE</p>
+            <h3 className="tech-label">PUEDE AUTOMATIZARSE</h3>
             <ul className="mt-4 space-y-2 text-sm text-muted">
               {sector.automatable.map((item) => (
                 <li key={item} className="flex gap-2">
@@ -197,7 +223,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
             </ul>
           </TechPanel>
           <TechPanel>
-            <p className="tech-label">REQUIERE CONFIRMACIÓN</p>
+            <h3 className="tech-label">REQUIERE CONFIRMACIÓN</h3>
             <ul className="mt-4 space-y-2 text-sm text-muted">
               {sector.needsConfirmation.map((item) => (
                 <li key={item} className="flex gap-2">
@@ -208,7 +234,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
             </ul>
           </TechPanel>
           <TechPanel>
-            <p className="tech-label">HUMAN IN THE LOOP</p>
+            <h3 className="tech-label">HUMAN IN THE LOOP</h3>
             <ul className="mt-4 space-y-2 text-sm text-muted">
               {sector.humanControl.map((item) => (
                 <li key={item} className="flex gap-2">
