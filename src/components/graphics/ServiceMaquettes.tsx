@@ -13,6 +13,7 @@ import { isoScenes } from "@/components/graphics/IsoScenes";
 import {
   Callout,
   cue,
+  DrawnStroke,
   MaquetteSvg,
   Packet,
   Part,
@@ -593,10 +594,10 @@ export function MaintenanceMaquette({ className }: { className?: string }) {
               h={h}
             />
             {done ? (
-              <path
-                className="iso-ink pl-draw"
-                pathLength={100}
-                style={cue(0.5 + k * 0.09, 0.4)}
+              <DrawnStroke
+                className="iso-ink"
+                at={0.5 + k * 0.09}
+                len={0.4}
                 d={isoPath([
                   [x + 4, y + 7, top],
                   [x + 7, y + 10, top],
@@ -787,8 +788,9 @@ export function ServiceBoard({ className }: { className?: string }) {
 }
 
 /**
- * Leyenda del tablero para pantallas estrechas, donde los rótulos de las
- * casillas no se leen: los nombres en la misma rejilla de tres por dos.
+ * Leyenda del tablero: los rótulos de las casillas quedan por debajo de un
+ * tamaño legible en casi todos los anchos. Los nombres, en la misma rejilla
+ * de tres por dos.
  */
 export function ServiceBoardKey({ className }: { className?: string }) {
   return (

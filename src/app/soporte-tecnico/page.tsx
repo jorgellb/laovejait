@@ -53,7 +53,7 @@ export default function SoportePage() {
           >
             <IncidentRoute />
             <VerticalSteps
-              className="mt-2 sm:hidden"
+              className="mt-2 sm:sr-only"
               items={[
                 "Detectar",
                 "Clasificar",

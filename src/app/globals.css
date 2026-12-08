@@ -738,7 +738,7 @@ body {
 
 /* Dibujo y entrada ligados al scroll, solo donde el navegador lo soporta.
    Longhands a propósito: el shorthand `animation` reinicia el timeline. */
-@supports (animation-timeline: view()) {
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
   .vd-topology {
     view-timeline-name: --vd-topology;
     view-timeline-axis: block;
@@ -1789,6 +1789,16 @@ details.faq[open]::details-content {
   stroke: var(--vidrio);
 }
 
+/* Máscara que descubre un trazo de grosor fijo: ancha de sobra para cubrirlo
+   a cualquier escala, sin tapar el tramo siguiente de una marca pequeña. */
+.mq-draw-mask {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .mq-port {
   stroke: var(--tinta);
   stroke-width: 0.8;
@@ -2499,6 +2509,12 @@ details.faq[open]::details-content {
       animation-timeline: --play;
       animation-range: cover calc(8% + var(--at, 0) / var(--span, 4) * 36%)
         cover calc(8% + (var(--at, 0) + var(--len, 0.7)) / var(--span, 4) * 36%);
+    }
+
+    /* Un aviso ligado al scroll se quedaría a medio apagar si el lector se
+       detiene dentro de su tramo: en estas láminas no se emite. */
+    .play-scroll .pl-ping {
+      animation-name: none;
     }
   }
 }

@@ -119,7 +119,7 @@ export default function ServiciosPage() {
             caption="Soporte, infraestructura, redes, ciberseguridad, mantenimiento e IA se diseñan juntos. Si una pieza falla, las de al lado heredan el problema."
           >
             <ServiceBoard />
-            <ServiceBoardKey className="mt-3 sm:hidden" />
+            <ServiceBoardKey className="mt-3" />
           </DiagramFigure>
         }
       />

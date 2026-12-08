@@ -210,7 +210,10 @@ export function Ficha({
   children: ReactNode;
 }) {
   return (
-    <g transform={`translate(${ride.final[0]} ${ride.final[1]})`}>
+    <g
+      transform={`translate(${ride.final[0]} ${ride.final[1]})`}
+      pointerEvents="none"
+    >
       <g className="pl-fade" style={cue(at - 0.35, 0.35)}>
         <g
           className="pl-ride"

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { isoBox, isoPath, isoPoint, type Point3 } from "@/design/iso";
 import { cn } from "@/lib/utils";
 import type { Tone, Vars } from "@/components/graphics/iso-parts";
@@ -30,6 +30,40 @@ export function Part({
   );
 }
 
+/**
+ * Trazo de grosor fijo en pantalla que se dibuja de un extremo al otro.
+ * Con `non-scaling-stroke` el navegador mide el guion en píxeles de pantalla
+ * pero el `pathLength` en unidades del dibujo: si la maqueta se amplía, el
+ * trazo se queda corto o sale discontinuo. Por eso lo que avanza es una
+ * máscara en unidades del dibujo, y el trazo visible no lleva guiones.
+ */
+export function DrawnStroke({
+  d,
+  className,
+  at,
+  len,
+}: {
+  d: string;
+  className: string;
+  at: number;
+  len?: number;
+}) {
+  const mask = useId();
+  return (
+    <>
+      <mask id={mask} maskUnits="userSpaceOnUse">
+        <path
+          className="mq-draw-mask pl-draw"
+          d={d}
+          pathLength={100}
+          style={cue(at, len)}
+        />
+      </mask>
+      <path className={className} d={d} mask={`url(#${mask})`} />
+    </>
+  );
+}
+
 /** Tendido por el suelo de la maqueta: se dibuja de un extremo al otro. */
 export function Run({
   points,
@@ -42,13 +76,17 @@ export function Run({
   len?: number;
   dashed?: boolean;
 }) {
+  if (dashed) {
+    return (
+      <path
+        className="mq-air pl-fade"
+        d={isoPath(points)}
+        style={cue(at, len)}
+      />
+    );
+  }
   return (
-    <path
-      className={cn(dashed ? "mq-air pl-fade" : "iso-link pl-draw")}
-      d={isoPath(points)}
-      pathLength={dashed ? undefined : 100}
-      style={cue(at, len)}
-    />
+    <DrawnStroke className="iso-link" d={isoPath(points)} at={at} len={len} />
   );
 }
 

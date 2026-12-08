@@ -168,7 +168,7 @@ export default function InteligenciaArtificialPage() {
           >
             <AgentRoute />
             <VerticalSteps
-              className="mt-2 lg:hidden"
+              className="mt-2 lg:sr-only"
               items={[
                 "Entra un correo",
                 "Clasifica",
