@@ -26,20 +26,20 @@ capa de servicio.
 
 ## Tokens
 
-| Papel | Nombre | Hex | Uso |
-|---|---|---|---|
-| Fondo | Armario (RAL 7035) | `#CDD1CE` | fondo general |
-| Superficie | Chapa clara | `#E2E5E2` | tarjetas y bandas alternas |
-| Equipo | Negro rack | `#121416` | hero, diagramas, figuras, pie |
-| Tinta | Tinta | `#121416` | texto principal |
-| Tinta suave | Grafito | `#454B48` | texto secundario (≥ 4,5:1 sobre armario) |
-| Cinta | Etiqueta | `#F7F7F2` | cinta de rotuladora, texto sobre negro |
-| Par azul | Infraestructura | `#2C64B0` / texto `#1F4F93` | |
-| Par naranja | Redes | `#E2702B` / texto `#9A4510` | |
-| Par verde | Ciberseguridad | `#2E9455` / texto `#1D6B3B` | |
-| Par marrón | Datos e IA | `#8A5A38` / texto `#6A4429` | |
-| LED enlace | — | `#3BD16F` | solo sobre negro |
-| LED actividad | — | `#F5A623` | solo sobre negro |
+| Papel         | Nombre             | Hex                         | Uso                                      |
+| ------------- | ------------------ | --------------------------- | ---------------------------------------- |
+| Fondo         | Armario (RAL 7035) | `#CDD1CE`                   | fondo general                            |
+| Superficie    | Chapa clara        | `#E2E5E2`                   | tarjetas y bandas alternas               |
+| Equipo        | Negro rack         | `#121416`                   | hero, diagramas, figuras, pie            |
+| Tinta         | Tinta              | `#121416`                   | texto principal                          |
+| Tinta suave   | Grafito            | `#454B48`                   | texto secundario (≥ 4,5:1 sobre armario) |
+| Cinta         | Etiqueta           | `#F7F7F2`                   | cinta de rotuladora, texto sobre negro   |
+| Par azul      | Infraestructura    | `#2C64B0` / texto `#1F4F93` |                                          |
+| Par naranja   | Redes              | `#E2702B` / texto `#9A4510` |                                          |
+| Par verde     | Ciberseguridad     | `#2E9455` / texto `#1D6B3B` |                                          |
+| Par marrón    | Datos e IA         | `#8A5A38` / texto `#6A4429` |                                          |
+| LED enlace    | —                  | `#3BD16F`                   | solo sobre negro                         |
+| LED actividad | —                  | `#F5A623`                   | solo sobre negro                         |
 
 Los tonos vivos de los pares se usan sobre negro rack; sobre el gris se usan
 sus variantes oscuras («texto») para cumplir contraste.

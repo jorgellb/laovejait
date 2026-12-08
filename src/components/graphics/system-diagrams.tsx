@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Screws } from "@/components/ui/Screws";
+import type { Layer } from "@/design/layers";
 
 function Grid({
   width,
@@ -141,15 +142,16 @@ export function DiagramFigure({
  * power on in work order, 01 to 08 (see `.stack-*` in globals.css).
  */
 export function SystemStack({ className }: { className?: string }) {
-  const layers = [
-    "HARDWARE",
-    "RED",
-    "IDENTIDAD",
-    "ALMACENAMIENTO",
-    "DATOS",
-    "SEGURIDAD",
-    "IA",
-    "AUTOMATIZACIÓN",
+  // Cada unidad lleva el par de su capa de servicio.
+  const layers: [string, Layer][] = [
+    ["HARDWARE", "infra"],
+    ["RED", "redes"],
+    ["IDENTIDAD", "seguridad"],
+    ["ALMACENAMIENTO", "infra"],
+    ["DATOS", "datos"],
+    ["SEGURIDAD", "seguridad"],
+    ["IA", "datos"],
+    ["AUTOMATIZACIÓN", "datos"],
   ];
   return (
     <svg
@@ -169,12 +171,17 @@ export function SystemStack({ className }: { className?: string }) {
       </desc>
       <Grid width={360} height={420} />
       <Connector d="M 22 42 V 378" />
-      {layers.map((label, index) => {
+      {layers.map(([label, layer], index) => {
         const y = 24 + index * 48;
         const gate = label === "SEGURIDAD";
         const style = { "--i": index } as React.CSSProperties;
         return (
-          <g key={label} className="arch-node stack-unit" style={style}>
+          <g
+            key={label}
+            data-layer={layer}
+            className="arch-node stack-unit"
+            style={style}
+          >
             <path
               d={`M 22 ${y + 18} H 44`}
               stroke="currentColor"
@@ -192,17 +199,15 @@ export function SystemStack({ className }: { className?: string }) {
               cx={62}
               cy={y + 18}
               r={8}
-              fill="currentColor"
               opacity="0.22"
-              className={cn("stack-glow", gate && "text-spark")}
+              className="stack-glow fill-layer"
               style={style}
             />
             <circle
               cx={62}
               cy={y + 18}
               r={3.5}
-              fill="currentColor"
-              className={cn("stack-led", gate && "text-spark")}
+              className="stack-led fill-layer"
               style={style}
             />
             <text

@@ -37,10 +37,12 @@
 ### Task 1: Paleta, contraste y capas como datos comprobables
 
 **Files:**
+
 - Create: `src/design/contrast.ts`, `src/design/layers.ts`, `src/design/theme.test.ts`
 - Modify: `src/app/globals.css` (bloques `:root`, `.rack` nuevo, `[data-layer]`, `@theme inline`), `package.json` (script `test`)
 
 **Interfaces:**
+
 - Produces: `relativeLuminance(hex: string): number`, `contrastRatio(a: string, b: string): number` y `readCustomProperties(css: string, selector: ":root" | ".rack"): Record<string, string>` en `contrast.ts`. Este último devuelve los valores en crudo del primer bloque de nivel superior con ese selector.
 - Produces: `type Layer = "infra" | "redes" | "seguridad" | "datos"`, `const layers: readonly Layer[]` y `layerNames: Record<Layer, string>` (Infraestructura, Redes, Ciberseguridad, Datos e IA) en `layers.ts`, sin imports.
 - Produces (CSS): tokens `--background`, `--background-secondary`, `--background-elevated`, `--background-panel`, `--background-raised`, `--foreground`, `--on-foreground`, `--muted`, `--border`, `--border-lit`, `--field-border`, `--signal`, `--spark`, `--tape`, `--rack`, `--rack-2`, `--pair-{blue,orange,green,brown}`, `--pair-{…}-ink`, `--led-link` y `--led-act`; utilidades Tailwind `signal`, `spark`, `tape`, `rack`, `on-foreground`, `layer`, `layer-ink` y `pair-*`; regla `[data-layer=x]` que fija `--layer` y `--layer-ink`.
@@ -51,7 +53,7 @@
   - `meets contrast inside rack equipment`: con los valores de `rack`, `--foreground`, `--muted`, `--signal` y los 4 `--pair-*-ink` dan ≥ 4.5 contra `--background`; los 4 pares vivos y los 2 LED dan ≥ 3 contra `--rack`.
   - `keeps the focus ring visible`: `contrastRatio(root["--signal"], root["--background"]) ≥ 3` y `contrastRatio(rack["--signal"], rack["--background"]) ≥ 3`.
   - `redefines every color token inside .rack`: cada clave de `--background*`, `--foreground`, `--on-foreground`, `--muted`, `--border`, `--border-lit`, `--field-border`, `--signal`, `--spark` y `--pair-*-ink` presente en `root` está también en `rack`.
-  - `gives every layer a data-layer rule`: para cada `layer` de `layers`, el CSS casa con ``[data-layer="${layer}"]``.
+  - `gives every layer a data-layer rule`: para cada `layer` de `layers`, el CSS casa con `[data-layer="${layer}"]`.
   - Además, `contrastRatio("#000000", "#FFFFFF")` se redondea a `21`.
 - [ ] **Step 2: Run** `node --experimental-strip-types --test src/design/theme.test.ts`. Expected: FAIL (no existe el módulo / faltan tokens).
 - [ ] **Step 3: Implement** `contrast.ts` (luminancia WCAG 2.x con sRGB linealizado) y `layers.ts`. En `globals.css`:
@@ -66,10 +68,12 @@
 ### Task 2: Tipografía y migración de clases neón
 
 **Files:**
+
 - Create: `src/design/legacy-theme.test.ts`
 - Modify: `src/app/layout.tsx`, `src/app/globals.css`, todos los `.tsx` con clases `cyan`/`violet` (~325 usos) y `src/components/graphics/SectionFrame.tsx`, `package.json`
 
 **Interfaces:**
+
 - Consumes: los tokens y utilidades de la Tarea 1.
 - Produces: variables de fuente `--font-archivo` y `--font-martian`; `--font-sans` y `--font-display` → Archivo; `--font-mono` → Martian Mono; `SectionFrame` con `tone?: "cabinet" | "panel"` (por defecto `"cabinet"`).
 
@@ -90,10 +94,12 @@
 ### Task 3: Colores fijos a tokens, equipos negros, logo y metadatos
 
 **Files:**
+
 - Modify: los 31 archivos de `grep -rlE "#[0-9a-fA-F]{6}\b|rgba\(" src --include=*.tsx --include=*.ts`, `src/app/globals.css` (reglas antiguas de diagramas, `vd-*` y `dossier`), `src/app/icon.svg`, `src/app/opengraph-image.tsx`, `src/lib/gone-html.ts`, `src/components/graphics/system-diagrams.tsx` (`DiagramFigure`), `src/components/ui/GlowBorder.tsx`, `src/components/layout/Footer.tsx`
 - Test: `src/design/legacy-theme.test.ts`
 
 **Interfaces:**
+
 - Consumes: `.rack` y las utilidades `fill-*`/`stroke-*` de los tokens.
 - Produces: `DiagramFigure`, `TechPanel` y `Footer` llevan la clase `rack`; marca del logo con 4 cuadrados: arriba a la izquierda relleno `#2C64B0`, arriba a la derecha contorno `#2C64B0`, abajo a la izquierda contorno `#E2702B`, abajo a la derecha relleno `#E2702B`.
 
@@ -113,10 +119,12 @@
 ### Task 4: Componentes del oficio — botón, cinta, toma, campo
 
 **Files:**
+
 - Create: `src/components/ui/Jack.tsx`
 - Modify: `src/components/ui/CyberButton.tsx`, `src/components/ui/SectionHeading.tsx` (`Eyebrow`), `src/components/ui/FAQItem.tsx`, `src/app/globals.css` (`.btn*`, `.label-tape`, `.label-print`, `.jack`, `.plug`, `.card-link`, `.field`), `src/components/home/Capabilities.tsx`, `src/components/pages/PageChrome.tsx` (`RelatedSystems`), `src/app/contacto/page.tsx`, `src/components/layout/Navbar.tsx`
 
 **Interfaces:**
+
 - Produces: `Jack({ className?: string })`, que renderiza `<span class="jack" aria-hidden><span class="plug"/></span>`.
 - Produces: `Eyebrow` con el mismo contrato de props, que ahora renderiza `<p class="label-tape label-print">`.
 - Produces: `CyberButton` con las mismas props y variantes; la primaria usa `bg-foreground text-on-foreground`.
@@ -138,11 +146,13 @@
 ### Task 5: Firma — panel de parcheo en la portada
 
 **Files:**
+
 - Create: `src/data/patch-panel.ts`, `src/data/patch-panel.test.ts`, `src/components/home/PatchPanel.tsx`
 - Modify: `src/components/home/Hero.tsx`, `src/app/globals.css` (`.pp-*`), `package.json`
 - Delete: `src/components/home/IsoCore.tsx`
 
 **Interfaces:**
+
 - Consumes: `Layer`, `layers` y `layerNames` (Tarea 1); `Jack`-like styling (Tarea 4).
 - Produces: `type PatchPort = { n: number; label?: string; layer?: Layer; href?: string }`, `patchPorts: PatchPort[]` (24) y `portX(n: number, cols: 12 | 24): number`, que da el centro del puerto en un viewBox de 1200 de ancho. `patch-panel.ts` solo usa `import type`.
 - Produces: `PatchPanel()`, componente de servidor sin JS de cliente.
@@ -157,22 +167,23 @@
 - [ ] **Step 2: Run** `node --experimental-strip-types --test src/data/patch-panel.test.ts`. Expected: FAIL.
 - [ ] **Step 3: Implement** `patch-panel.ts`. Puertos con cable:
 
-  | Puerto | Etiqueta | Capa | Destino |
-  |---|---|---|---|
-  | 1 | SRV | infra | `/infraestructura-ti` |
-  | 2 | NAS | infra | `/infraestructura-ti` |
-  | 3 | BKP | infra | `/infraestructura-ti` |
-  | 7 | SW | redes | `/redes-wifi-tpv` |
-  | 8 | WIFI | redes | `/redes-wifi-tpv` |
-  | 9 | TPV | redes | `/redes-wifi-tpv` |
-  | 13 | FW | seguridad | `/ciberseguridad` |
-  | 14 | VPN | seguridad | `/ciberseguridad` |
-  | 15 | MFA | seguridad | `/ciberseguridad` |
-  | 19 | RAG | datos | `/inteligencia-artificial` |
-  | 20 | IA | datos | `/inteligencia-artificial` |
-  | 21 | ERP | datos | `/inteligencia-artificial` |
+  | Puerto | Etiqueta | Capa      | Destino                    |
+  | ------ | -------- | --------- | -------------------------- |
+  | 1      | SRV      | infra     | `/infraestructura-ti`      |
+  | 2      | NAS      | infra     | `/infraestructura-ti`      |
+  | 3      | BKP      | infra     | `/infraestructura-ti`      |
+  | 7      | SW       | redes     | `/redes-wifi-tpv`          |
+  | 8      | WIFI     | redes     | `/redes-wifi-tpv`          |
+  | 9      | TPV      | redes     | `/redes-wifi-tpv`          |
+  | 13     | FW       | seguridad | `/ciberseguridad`          |
+  | 14     | VPN      | seguridad | `/ciberseguridad`          |
+  | 15     | MFA      | seguridad | `/ciberseguridad`          |
+  | 19     | RAG      | datos     | `/inteligencia-artificial` |
+  | 20     | IA       | datos     | `/inteligencia-artificial` |
+  | 21     | ERP      | datos     | `/inteligencia-artificial` |
 
   El resto son puertos libres. Añadir el test al script.
+
 - [ ] **Step 4: Implement** `PatchPanel.tsx` como `<figure class="rack pp">`:
   - Orejas con dos tornillos por lado.
   - Rejilla HTML `<ol>` de 24 `<li>`: `grid-cols-12` en móvil (2 filas) y `lg:grid-cols-24` (1 fila).
@@ -187,6 +198,7 @@
   - Cables: la clase `boot-draw` existente con el mismo `--d`.
 
   Por defecto, todo conectado y encendido.
+
 - [ ] **Step 5: Implement** `Hero.tsx`:
   - Fondo armario; cabecera en `lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] items-end`: h1 `display-hero` a la izquierda; entradilla, CTAs y «Hablar con un técnico» a la derecha.
   - Debajo, `PatchPanel` a todo el ancho de `max-w-7xl`.
@@ -200,10 +212,12 @@
 ### Task 6: Cable que recorre la portada y tomas de sección
 
 **Files:**
+
 - Create: `src/components/layout/PageCable.tsx`
 - Modify: `src/app/page.tsx`, `src/components/graphics/SectionFrame.tsx`, `src/app/globals.css`
 
 **Interfaces:**
+
 - Consumes: `SectionFrame`.
 - Produces: `PageCable({ children: React.ReactNode })`, que envuelve las secciones posteriores al hero en `<div class="has-page-cable relative">` y pinta `<span class="page-cable" aria-hidden>`. `SectionFrame` añade `<span class="section-jack" aria-hidden>`, visible solo dentro de `.has-page-cable`.
 
@@ -220,10 +234,12 @@
 ### Task 7: Ilustraciones en duotono
 
 **Files:**
+
 - Modify: `src/app/globals.css` (`.duotone`), `src/app/ia-por-sector/page.tsx`, `src/components/coverage/MunicipalityFigure.tsx`, `src/components/coverage/MunicipalityDossier.tsx`, `src/components/home/SectorPreview.tsx`, `src/components/ia-sector/SectorBlueprintMedia.tsx`, `src/components/graphics/CoverageMap.tsx`
 - Test: `src/design/legacy-theme.test.ts`
 
 **Interfaces:**
+
 - Produces: la clase `.duotone` en el contenedor de la imagen más `data-layer`. Las imágenes de IA por sector usan `datos`; las de municipios y mapas, `infra`.
 
 - [ ] **Step 1: Write the failing test** `illustrations use duotone`: cada archivo de `src/` que contiene `from "next/image"` contiene también `duotone`.
@@ -238,9 +254,11 @@
 ### Task 8: Pila de capas, transición tipo bandeja y repaso final
 
 **Files:**
+
 - Modify: `src/components/graphics/system-diagrams.tsx` (`SystemStack`), `src/app/globals.css` (`vt-*`, `.stack-*`)
 
 **Interfaces:**
+
 - Consumes: `data-layer` y `--led-link`.
 
 - [ ] **Step 1: Implement.**
