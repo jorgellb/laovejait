@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MotionGate } from "@/components/graphics/MotionGate";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +21,8 @@ export function TerritoryMotion({
   const ref = useRef<HTMLElement>(null);
   const frame = useRef(0);
   const [paused, setPaused] = useState(false);
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   function place(x: number, y: number) {
     const element = ref.current;

@@ -15,7 +15,7 @@ const layerLinks: { layer: Layer; href: string }[] = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-x-clip">
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 lg:pt-14 lg:pb-24">
         <p className="eyebrow boot" style={delay(0)}>
           Servicios IT · IA generativa · Levante Almeriense

@@ -118,7 +118,7 @@ export function DiagramFigure({
   return (
     <figure
       className={cn(
-        "noche relative overflow-hidden rounded-[1.5rem] shadow-(--shadow-lift)",
+        "noche relative overflow-clip rounded-[1.5rem] shadow-(--shadow-lift)",
         className,
       )}
     >

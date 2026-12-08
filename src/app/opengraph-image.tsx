@@ -6,11 +6,16 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// Paleta de la carta del Levante: porcelana, tinta y los pasteles por capa.
+const ink = "#141925";
+const layers = [
+  { label: "Infraestructura", color: "#C9D7F6" },
+  { label: "Redes", color: "#BFE7D7" },
+  { label: "Ciberseguridad", color: "#DDD1F6" },
+  { label: "Datos e IA", color: "#F6CDD6" },
+];
+
 export default function OpenGraphImage() {
-  // Cuatro pares T568B, tres puertos por capa: el panel de la portada.
-  const ports = ["#2C64B0", "#E2702B", "#2E9455", "#8A5A38"].flatMap(
-    (color) => [color, color, color],
-  );
   return new ImageResponse(
     <div
       style={{
@@ -19,59 +24,78 @@ export default function OpenGraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#CDD1CE",
-        color: "#121416",
+        background: "#F4F5F8",
+        color: ink,
         padding: 72,
       }}
     >
       <div
         style={{
           display: "flex",
+          alignItems: "center",
+          gap: 12,
           alignSelf: "flex-start",
           fontSize: 18,
           letterSpacing: 4,
-          background: "#121416",
-          color: "#F7F7F2",
-          padding: "8px 14px",
+          background: "#C9D7F6",
+          color: ink,
+          padding: "10px 20px",
+          borderRadius: 999,
           fontFamily: "monospace",
         }}
       >
+        <div
+          style={{ width: 10, height: 10, borderRadius: 999, background: ink }}
+        />
         LA OVEJA IT · LEVANTE ALMERIENSE
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.02 }}>
+        <div
+          style={{
+            fontSize: 72,
+            fontWeight: 700,
+            lineHeight: 1.0,
+            letterSpacing: -2,
+          }}
+        >
           Infraestructura e IA para empresas
         </div>
         <div
           style={{
             marginTop: 24,
             fontSize: 28,
-            color: "#454B48",
+            color: "#4A5164",
             maxWidth: 860,
           }}
         >
           {companyConfig.tagline}
         </div>
       </div>
-      <div
-        style={{
-          display: "flex",
-          gap: 14,
-          background: "#121416",
-          padding: "18px 22px",
-        }}
-      >
-        {ports.map((color, index) => (
+      <div style={{ display: "flex", gap: 14 }}>
+        {layers.map((layer) => (
           <div
-            key={index}
+            key={layer.label}
             style={{
               display: "flex",
-              width: 56,
-              height: 40,
-              border: "2px solid #3a4044",
-              borderBottom: `8px solid ${color}`,
+              alignItems: "center",
+              gap: 12,
+              background: layer.color,
+              color: ink,
+              fontSize: 24,
+              padding: "14px 24px",
+              borderRadius: 999,
             }}
-          />
+          >
+            <div
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 999,
+                background: ink,
+              }}
+            />
+            {layer.label}
+          </div>
         ))}
       </div>
     </div>,
