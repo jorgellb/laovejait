@@ -176,6 +176,23 @@ body::after {
   outline-offset: 3px;
 }
 
+/* Ilustraciones en duotono: la imagen en grises se multiplica sobre el
+   color de su capa, así los fondos quedan negros y los trazos teñidos. Va
+   fuera de las capas de Tailwind para ganar a cualquier bg-* del contenedor. */
+.duotone {
+  isolation: isolate;
+  background-color: color-mix(
+    in oklab,
+    var(--layer, var(--pair-blue)) 32%,
+    #f7f7f2
+  );
+}
+
+.duotone img {
+  filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: multiply;
+}
+
 /* Tornillo de chapa: cabeza redonda con la ranura en diagonal. */
 .screw {
   position: absolute;

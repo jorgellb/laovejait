@@ -28,14 +28,16 @@ export function MunicipalityFigure({
   const stillId = `STILL_${municipality.slug.replace(/-/g, "_").toUpperCase()}`;
 
   const media = (
-    <Image
-      src={municipality.image.src}
-      alt={municipality.figureAlt}
-      width={municipality.image.width}
-      height={municipality.image.height}
-      sizes={sizes}
-      className="h-auto w-full object-contain"
-    />
+    <div className="duotone" data-layer="infra">
+      <Image
+        src={municipality.image.src}
+        alt={municipality.figureAlt}
+        width={municipality.image.width}
+        height={municipality.image.height}
+        sizes={sizes}
+        className="h-auto w-full object-contain"
+      />
+    </div>
   );
 
   const lightbox = (
@@ -69,17 +71,19 @@ export function MunicipalityFigure({
         )}
         {municipality.layout === "vera-hub" ? <StillSweep /> : null}
         {stack ? <StackSweep /> : null}
-        <Image
-          src={municipality.image.src}
-          alt={municipality.figureAlt}
-          width={municipality.image.width}
-          height={municipality.image.height}
-          sizes={sizes}
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : "auto"}
-          decoding="async"
-          className={cn("h-auto w-full object-contain")}
-        />
+        <div className="duotone" data-layer="infra">
+          <Image
+            src={municipality.image.src}
+            alt={municipality.figureAlt}
+            width={municipality.image.width}
+            height={municipality.image.height}
+            sizes={sizes}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            decoding="async"
+            className={cn("h-auto w-full object-contain")}
+          />
+        </div>
       </div>
       <figcaption className="flex flex-col gap-4 border-t border-border px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
         {stack ? (

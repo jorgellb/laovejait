@@ -101,15 +101,17 @@ export default function IaPorSectorPage() {
               <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-signal/70" />
               <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-spark/50" />
               <span className="pointer-events-none absolute right-4 bottom-4 h-3 w-3 border-r border-b border-spark/50" />
-              <Image
-                src={iaEcosystemImage.src}
-                alt={iaEcosystemImage.alt}
-                width={iaEcosystemImage.width}
-                height={iaEcosystemImage.height}
-                priority
-                sizes="(min-width: 1024px) 520px, 100vw"
-                className="h-auto w-full object-contain"
-              />
+              <div className="duotone" data-layer="datos">
+                <Image
+                  src={iaEcosystemImage.src}
+                  alt={iaEcosystemImage.alt}
+                  width={iaEcosystemImage.width}
+                  height={iaEcosystemImage.height}
+                  priority
+                  sizes="(min-width: 1024px) 520px, 100vw"
+                  className="h-auto w-full object-contain"
+                />
+              </div>
               <ul
                 className="mt-4 flex flex-wrap gap-2"
                 aria-label="Capas del ecosistema"

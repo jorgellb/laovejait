@@ -24,17 +24,19 @@ export function SectorBlueprintMedia({
   }
 
   return (
-    <Image
-      src={sector.image.src}
-      alt={sector.alt}
-      width={sector.image.width}
-      height={sector.image.height}
-      sizes={sizes}
-      priority={priority}
-      loading={priority ? undefined : "lazy"}
-      decoding="async"
-      className={cn("h-auto w-full object-contain", className)}
-    />
+    <div className="duotone" data-layer="datos">
+      <Image
+        src={sector.image.src}
+        alt={sector.alt}
+        width={sector.image.width}
+        height={sector.image.height}
+        sizes={sizes}
+        priority={priority}
+        loading={priority ? undefined : "lazy"}
+        decoding="async"
+        className={cn("h-auto w-full object-contain", className)}
+      />
+    </div>
   );
 }
 
@@ -46,7 +48,13 @@ export function SectorCardMedia({
   priority?: boolean;
 }) {
   return (
-    <div className="relative aspect-video overflow-hidden bg-rack">
+    <div
+      data-layer="datos"
+      className={cn(
+        "relative aspect-video overflow-hidden",
+        sector.image.src ? "duotone" : "bg-rack",
+      )}
+    >
       {sector.image.src ? (
         <Image
           src={sector.image.src}

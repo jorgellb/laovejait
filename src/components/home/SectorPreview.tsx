@@ -35,14 +35,19 @@ export function SectorPreview() {
               style={{ "--i": index % 3 } as React.CSSProperties}
             >
               {sector.image.src ? (
-                <Image
-                  src={sector.image.src}
-                  alt=""
-                  width={sector.image.width}
-                  height={sector.image.height}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 transition-[opacity,scale] duration-500 motion-safe:group-hover:scale-[1.03] group-hover:opacity-45"
-                />
+                <span
+                  data-layer="datos"
+                  className="duotone pointer-events-none absolute inset-0 opacity-25 transition-opacity duration-500 group-hover:opacity-45"
+                >
+                  <Image
+                    src={sector.image.src}
+                    alt=""
+                    width={sector.image.width}
+                    height={sector.image.height}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="h-full w-full object-cover transition-[scale] duration-500 motion-safe:group-hover:scale-[1.03]"
+                  />
+                </span>
               ) : null}
               <div className="relative">
                 <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">

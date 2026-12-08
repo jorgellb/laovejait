@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { municipalities, municipalityHref } from "@/data/municipalities";
+import { cn } from "@/lib/utils";
 import { formatGeoReadout } from "@/lib/web-mercator";
 
 export function MunicipalityDossierGrid() {
@@ -13,7 +14,13 @@ export function MunicipalityDossierGrid() {
             scroll
             className="sector-card group block border border-border bg-background-panel"
           >
-            <div className="relative aspect-video overflow-hidden bg-rack">
+            <div
+              data-layer="infra"
+              className={cn(
+                "relative aspect-video overflow-hidden",
+                item.image ? "duotone" : "bg-rack",
+              )}
+            >
               {item.image ? (
                 <Image
                   src={item.image.src}

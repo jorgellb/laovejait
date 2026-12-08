@@ -29,6 +29,13 @@ describe("identidad anterior retirada", () => {
     );
   });
 
+  it("illustrations use duotone", () => {
+    const withoutDuotone = filesMatching(/from "next\/image"/).filter(
+      (file) => !readFileSync(join(src, file), "utf8").includes("duotone"),
+    );
+    assert.deepEqual(withoutDuotone, []);
+  });
+
   it("drops the neon hex values", () => {
     assert.deepEqual(
       filesMatching(
