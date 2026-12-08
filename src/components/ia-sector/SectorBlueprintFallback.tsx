@@ -38,7 +38,7 @@ export function SectorBlueprintFallback({
         fontSize="18"
         letterSpacing="4"
       >
-        MODELO SECTORIAL // {String(sector.hubOrder).padStart(2, "0")}
+        MODELO SECTORIAL · {String(sector.hubOrder).padStart(2, "0")}
       </text>
       <text
         className="fill-foreground"

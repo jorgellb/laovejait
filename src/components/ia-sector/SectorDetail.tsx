@@ -46,9 +46,8 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
               { name: sector.name },
             ]}
           />
-          <p className="tech-label mt-8">
-            MODELO SECTORIAL {"// "}
-            {String(sector.hubOrder).padStart(2, "0")}
+          <p className="eyebrow mt-8" data-layer="datos">
+            Modelo sectorial · {String(sector.hubOrder).padStart(2, "0")}
           </p>
           <h1 className="mt-4 max-w-4xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
             {sector.h1}

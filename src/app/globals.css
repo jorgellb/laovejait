@@ -232,16 +232,6 @@ body {
   animation: data-flow 1.6s linear infinite;
 }
 
-.scanline {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 3px,
-    rgba(255, 255, 255, 0.015) 3px,
-    rgba(255, 255, 255, 0.015) 4px
-  );
-}
-
 .scene-status {
   opacity: 0.7;
   transition: opacity 0.3s ease;
@@ -252,29 +242,6 @@ body {
   transition:
     opacity 0.3s ease,
     filter 0.3s ease;
-}
-
-/* El barrido vive en un pseudo-elemento que se desplaza con transform
-   (compuesto en GPU) en vez de animar background-position (repintado). */
-.hud-scan {
-  position: absolute;
-  overflow: hidden;
-}
-
-.hud-scan::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 220%;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    color-mix(in srgb, var(--signal) 5%, transparent) 48%,
-    transparent 52%
-  );
-  animation: hud-scan 7s linear infinite;
 }
 
 .radar-ring {
@@ -428,20 +395,32 @@ body {
   opacity: 0.7;
 }
 
+/* Plano claro del núcleo: teselas grises con el pastel de la capa encima
+   y el alfiler de la carta. */
 .municipality-map-tiles {
-  filter: saturate(0.55) contrast(1.18) brightness(0.82);
+  filter: grayscale(1) contrast(1.05);
 }
 
-/* Porcentajes sobre la altura del pseudo-elemento (220% del contenedor):
-   45.4545% lo deja justo bajo el borde inferior; -52% saca por arriba el
-   corte del degradado. Ambos extremos son invisibles, así el bucle no salta. */
-@keyframes hud-scan {
-  from {
-    transform: translateY(45.4545%);
-  }
-  to {
-    transform: translateY(-52%);
-  }
+.municipality-map-tint {
+  background: var(--layer, var(--calima));
+  mix-blend-mode: multiply;
+  opacity: 0.38;
+}
+
+.map-pin {
+  fill: var(--albero);
+  stroke: var(--tinta);
+  stroke-width: 2.4;
+}
+
+.map-pin-core {
+  fill: var(--tinta);
+}
+
+.map-ping {
+  fill: none;
+  stroke: var(--spark);
+  stroke-width: 1.6;
 }
 
 @keyframes radar-ring {
@@ -468,22 +447,16 @@ body {
 .sector-card {
   transition:
     border-color 180ms ease,
-    transform 180ms ease,
-    background-color 180ms ease;
+    translate 180ms ease,
+    box-shadow 240ms ease;
 }
 
 @media (hover: hover) {
   .sector-card:hover,
   .sector-card:focus-within {
-    border-color: color-mix(in srgb, var(--signal) 45%, transparent);
-    transform: translateY(-2px);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--signal) 4%, transparent),
-        transparent 48%
-      ),
-      var(--background-panel);
+    border-color: color-mix(in oklab, var(--tinta) 55%, transparent);
+    translate: 0 -2px;
+    box-shadow: var(--shadow-lift);
   }
 
   .service-card:hover,
@@ -543,20 +516,16 @@ body {
   .pulse-dot,
   .flow-line,
   .flow-line-slow,
-  .hud-scan::before,
   .radar-ring,
   .radar-sweep-arm,
   .node-ring {
     animation: none;
   }
 
-  .municipality-map-tiles {
-    filter: none;
-  }
-
   .service-card,
   .sector-card {
     transform: none !important;
+    translate: none !important;
   }
 
   .dossier-motion {
@@ -2092,6 +2061,108 @@ details.faq[open]::details-content {
   fill: var(--tinta);
 }
 
+/* Línea de estaciones en HTML (pasos con texto). Las medidas salen del
+   punto de estación: 1.3rem de diámetro, línea de 0.45rem centrada en él. */
+.station-row {
+  --dot: 1.3rem;
+  --rail: 0.45rem;
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  view-timeline: --stations block;
+}
+
+.station-row::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--dot) / 2);
+  bottom: calc(var(--dot) / 2);
+  left: calc((var(--dot) - var(--rail)) / 2);
+  width: var(--rail);
+  border-radius: 999px;
+  background: var(--layer, var(--calima));
+  box-shadow: 0 0 0 1.5px var(--tinta);
+}
+
+.station {
+  position: relative;
+  padding-left: calc(var(--dot) + 0.9rem);
+}
+
+.station-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: var(--dot);
+  height: var(--dot);
+  place-items: center;
+  border: 2.5px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--background-panel);
+}
+
+.station-dot > span {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--tinta);
+}
+
+.station-loop {
+  position: absolute;
+  top: 0;
+  left: calc(50% / var(--n));
+  right: calc(50% / var(--n));
+  height: calc(1.75rem + var(--dot, 1.3rem) / 2);
+  border: 2px dashed color-mix(in oklab, var(--tinta) 40%, transparent);
+  border-bottom: 0;
+  border-radius: 1.4rem 1.4rem 0 0;
+  pointer-events: none;
+}
+
+.station-loop-label {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  translate: -50% 0;
+  padding-inline: 0.6rem;
+  background: var(--background);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .station-row {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .station-row::before {
+    top: calc((var(--dot) - var(--rail)) / 2);
+    bottom: auto;
+    left: calc(50% / var(--n));
+    right: calc(50% / var(--n));
+    width: auto;
+    height: var(--rail);
+  }
+
+  .station {
+    padding-top: calc(var(--dot) + 0.9rem);
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .station-dot {
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
 /* Aviso que se expande una vez y se apaga: quieto no se pinta. */
 .pl-ping {
   opacity: 0;
@@ -2126,6 +2197,18 @@ details.faq[open]::details-content {
   .mq-narrow {
     aspect-ratio: var(--mq-narrow);
     overflow: hidden;
+  }
+}
+
+@keyframes station-rail {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes station-rail-x {
+  from {
+    scale: 0 1;
   }
 }
 
@@ -2382,6 +2465,29 @@ details.faq[open]::details-content {
   }
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .station-row::before {
+      animation: station-rail linear both;
+      animation-timeline: --stations;
+      animation-range: cover 6% cover 34%;
+      transform-origin: top;
+    }
+
+    .station-dot {
+      animation: node-on var(--ease-spring) both;
+      animation-timeline: --stations;
+      animation-range: cover calc(8% + var(--i, 0) * 5%) cover
+        calc(18% + var(--i, 0) * 5%);
+    }
+
+    @media (min-width: 48rem) {
+      .station-row::before {
+        animation-name: station-rail-x;
+        transform-origin: left;
+      }
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .play-scroll {
       view-timeline-name: --play;
       view-timeline-axis: block;
@@ -2412,6 +2518,8 @@ details.faq[open]::details-content {
 [data-motion="paused"] .sec-stop,
 [data-motion="paused"] .process-line,
 [data-motion="paused"] .process-loop,
+[data-motion="paused"] .station-row::before,
+[data-motion="paused"] .station-dot,
 [data-motion="paused"]
   :is(.pl-drop, .pl-draw, .pl-pop, .pl-fade, .pl-ping, .pl-ride) {
   animation-play-state: running !important;

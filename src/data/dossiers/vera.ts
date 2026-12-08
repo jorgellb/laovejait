@@ -27,7 +27,7 @@ export const vera = {
   mapLabel: "NÚCLEO URBANO // VERA",
   mapHud: "REF COMERCIAL",
   mapCaption:
-    "El pin señala el casco de Vera, no una sede de La Oveja. Teselas Esri World Dark Gray, sin clave de API. OpenStreetMap abre el mismo punto.",
+    "El pin señala el casco de Vera, no una sede de La Oveja. Teselas Esri World Light Gray, sin clave de API. OpenStreetMap abre el mismo punto.",
   mapAriaLabel: "Mapa del casco de Vera",
   osmLinkLabel: "CASCO DE VERA EN OSM →",
   focusEyebrow: "OPERATIVA VERA",

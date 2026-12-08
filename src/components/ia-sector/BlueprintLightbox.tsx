@@ -71,7 +71,7 @@ export function BlueprintLightbox({
         <div className="flex h-full flex-col">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
             <p id={titleId} className="tech-label">
-              Esquema // {title}
+              Esquema · {title}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <CyberButton

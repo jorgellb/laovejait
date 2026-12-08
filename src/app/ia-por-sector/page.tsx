@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { StationRow } from "@/components/graphics/StationRow";
+import { DiagramFigure } from "@/components/graphics/system-diagrams";
 import { SectorHubGrid } from "@/components/ia-sector/SectorHubGrid";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -32,11 +34,11 @@ export const metadata: Metadata = {
 };
 
 const pipeline = [
-  { title: "DATOS", body: "Información real de la empresa." },
-  { title: "IA", body: "Analiza, recupera contexto y genera recomendaciones." },
-  { title: "DECISIÓN", body: "La persona o el sistema valida qué hacer." },
-  { title: "ACCIÓN", body: "Se ejecuta sobre las herramientas existentes." },
-  { title: "RESULTADO", body: "Se mide y se vuelve a mejorar." },
+  { name: "Datos", body: "Información real de la empresa." },
+  { name: "IA", body: "Analiza, recupera contexto y genera recomendaciones." },
+  { name: "Decisión", body: "La persona o el sistema valida qué hacer." },
+  { name: "Acción", body: "Se ejecuta sobre las herramientas existentes." },
+  { name: "Resultado", body: "Se mide y se vuelve a mejorar." },
 ];
 
 const ecosystemLabels = [
@@ -67,7 +69,9 @@ export default function IaPorSectorPage() {
                 { name: "IA por sector" },
               ]}
             />
-            <p className="tech-label mt-8">DATA CHANNEL {"//"} IA APLICADA</p>
+            <p className="eyebrow mt-8" data-layer="datos">
+              IA aplicada por sector
+            </p>
             <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
               IA aplicada al negocio real.
             </h1>
@@ -95,12 +99,12 @@ export default function IaPorSectorPage() {
               </CyberButton>
             </div>
           </div>
-          <figure className="noche border border-border">
-            <div className="relative p-4">
-              <span className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-signal/70" />
-              <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-signal/70" />
-              <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-spark/50" />
-              <span className="pointer-events-none absolute right-4 bottom-4 h-3 w-3 border-r border-b border-spark/50" />
+          <DiagramFigure
+            title="Ecosistema de datos"
+            layer="datos"
+            caption={conceptualCaption}
+          >
+            <div className="overflow-hidden rounded-2xl border border-tinta/15">
               <div className="duotone" data-layer="datos">
                 <Image
                   src={iaEcosystemImage.src}
@@ -112,42 +116,30 @@ export default function IaPorSectorPage() {
                   className="h-auto w-full object-contain"
                 />
               </div>
-              <ul
-                className="mt-4 flex flex-wrap gap-2"
-                aria-label="Capas del ecosistema"
-              >
-                {ecosystemLabels.map((label) => (
-                  <li
-                    key={label}
-                    className="border border-border px-2 py-1 font-mono text-[0.58rem] tracking-[0.14em] text-signal uppercase"
-                  >
-                    {label}
-                  </li>
-                ))}
-              </ul>
             </div>
-            <figcaption className="border-t border-border px-4 py-3 text-sm text-muted">
-              {conceptualCaption}
-            </figcaption>
-          </figure>
+            <ul
+              className="mt-3 flex flex-wrap gap-1.5"
+              aria-label="Capas del ecosistema"
+            >
+              {ecosystemLabels.map((label) => (
+                <li
+                  key={label}
+                  className="rounded-full border border-tinta/25 bg-background-panel px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.12em] uppercase"
+                >
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </DiagramFigure>
         </div>
       </article>
 
-      <section className="border-b border-border px-4 py-10 sm:px-6">
+      <section
+        className="border-b border-border px-4 py-12 sm:px-6"
+        data-layer="datos"
+      >
         <div className="mx-auto max-w-7xl">
-          <ol className="grid gap-3 md:grid-cols-5">
-            {pipeline.map((step, index) => (
-              <li
-                key={step.title}
-                className="border border-border bg-background-panel/70 px-4 py-4"
-              >
-                <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
-                  {String(index + 1).padStart(2, "0")} {"//"} {step.title}
-                </p>
-                <p className="mt-2 text-sm text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <StationRow items={pipeline} loop="Lo medido vuelve al principio" />
         </div>
       </section>
 

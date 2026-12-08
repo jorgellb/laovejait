@@ -21,7 +21,7 @@ export function clampTileY(y: number, zoom: number): number {
 }
 
 function esriCanvasUrl(
-  layer: "World_Dark_Gray_Base" | "World_Dark_Gray_Reference",
+  layer: "World_Light_Gray_Base" | "World_Light_Gray_Reference",
   z: number,
   x: number,
   y: number,
@@ -32,12 +32,12 @@ function esriCanvasUrl(
   return `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${layer}/MapServer/tile/${zoom}/${clampedY}/${wrappedX}`;
 }
 
-export function esriDarkBaseUrl(z: number, x: number, y: number): string {
-  return esriCanvasUrl("World_Dark_Gray_Base", z, x, y);
+export function esriLightBaseUrl(z: number, x: number, y: number): string {
+  return esriCanvasUrl("World_Light_Gray_Base", z, x, y);
 }
 
-export function esriDarkLabelUrl(z: number, x: number, y: number): string {
-  return esriCanvasUrl("World_Dark_Gray_Reference", z, x, y);
+export function esriLightLabelUrl(z: number, x: number, y: number): string {
+  return esriCanvasUrl("World_Light_Gray_Reference", z, x, y);
 }
 
 export function osmMapUrl(lat: number, lon: number, zoom: number): string {
@@ -81,8 +81,8 @@ export function tileWindow(
       tiles.push({
         col,
         row,
-        baseUrl: esriDarkBaseUrl(safeZoom, tileX, tileY),
-        labelUrl: esriDarkLabelUrl(safeZoom, tileX, tileY),
+        baseUrl: esriLightBaseUrl(safeZoom, tileX, tileY),
+        labelUrl: esriLightLabelUrl(safeZoom, tileX, tileY),
       });
     }
   }

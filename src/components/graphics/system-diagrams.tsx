@@ -56,6 +56,7 @@ function Connector({ d, delay = "0s" }: { d: string; delay?: string }) {
 export function DiagramFigure({
   title,
   caption,
+  action,
   children,
   className,
   layer,
@@ -64,7 +65,9 @@ export function DiagramFigure({
   span = 4,
 }: {
   title: string;
-  caption: string;
+  caption: React.ReactNode;
+  /** Botón que acompaña al pie, como «Ampliar ficha». */
+  action?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
   layer?: Layer;
@@ -95,8 +98,16 @@ export function DiagramFigure({
       >
         {children}
       </div>
-      <figcaption className="border-t border-border px-6 py-3.5 text-sm text-pretty text-muted">
-        {caption}
+      <figcaption
+        className={cn(
+          "border-t border-border px-6 py-3.5 text-sm text-pretty text-muted",
+          action
+            ? "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+            : undefined,
+        )}
+      >
+        {action ? <p className="max-w-3xl">{caption}</p> : caption}
+        {action ? <div className="shrink-0">{action}</div> : null}
       </figcaption>
     </figure>
   );

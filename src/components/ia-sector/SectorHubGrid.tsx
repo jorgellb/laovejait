@@ -42,10 +42,10 @@ export function SectorHubGrid() {
               aria-pressed={pressed}
               onClick={() => setFilter(id)}
               className={cn(
-                "border px-3 py-2 font-mono text-[0.62rem] tracking-[0.16em] uppercase transition-colors duration-200",
+                "rounded-full border px-3.5 py-2 font-mono text-[0.62rem] tracking-[0.14em] uppercase transition-colors duration-200",
                 pressed
-                  ? "border-signal bg-signal/10 text-signal"
-                  : "border-border text-muted hover:border-signal hover:text-signal",
+                  ? "border-tinta bg-salina text-tinta"
+                  : "border-border text-muted hover:border-tinta hover:text-foreground",
               )}
             >
               {sectorFilterLabels[id]}
@@ -67,14 +67,19 @@ export function SectorHubGrid() {
               <Link
                 href={iaSectorPath(sector.slug)}
                 scroll
-                className="sector-card group flex h-full flex-col border border-border bg-background-panel/80"
+                className="sector-card group flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-border bg-background-panel"
               >
-                <SectorCardMedia sector={sector} />
-                <div className="flex flex-1 flex-col px-4 py-4">
-                  <h3 className="font-mono text-[0.62rem] font-normal tracking-[0.18em] text-signal">
+                <div className="p-2 pb-0">
+                  <div className="overflow-hidden rounded-2xl border border-tinta/10">
+                    <SectorCardMedia sector={sector} />
+                  </div>
+                </div>
+                <div className="flex flex-1 flex-col px-5 py-4">
+                  <p className="font-mono text-[0.6rem] tracking-[0.16em] text-muted">
                     {String(sector.hubOrder).padStart(2, "0")}
-                    {" // "}
-                    {sector.name.toUpperCase()}
+                  </p>
+                  <h3 className="mt-1 text-lg font-semibold tracking-tight">
+                    {sector.name}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">
                     {sector.hubPhrase}
@@ -83,19 +88,22 @@ export function SectorHubGrid() {
                     {sector.tags.map((tag) => (
                       <li
                         key={tag}
-                        className="border border-border px-2 py-1 font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase"
+                        className="rounded-full border border-border px-2.5 py-1 font-mono text-[0.58rem] tracking-[0.12em] text-muted uppercase"
                       >
                         {tag}
                       </li>
                     ))}
                   </ul>
                   {collaboration ? (
-                    <p className="mt-4 inline-flex items-center gap-2 self-start border border-spark/40 bg-spark-dim px-2 py-1 font-mono text-[0.58rem] tracking-[0.14em] text-foreground uppercase">
-                      <span aria-hidden="true" className="size-1 bg-spark" />
+                    <p className="mt-4 inline-flex items-center gap-2 self-start rounded-full border border-tinta/30 bg-salina/60 px-2.5 py-1 font-mono text-[0.58rem] tracking-[0.12em] text-foreground uppercase">
+                      <span
+                        aria-hidden="true"
+                        className="size-1.5 rounded-full bg-spark"
+                      />
                       Colaboración real · {collaboration.product.name}
                     </p>
                   ) : null}
-                  <p className="mt-5 font-mono text-[0.62rem] tracking-[0.16em] text-signal uppercase">
+                  <p className="mt-auto pt-5 font-mono text-[0.62rem] tracking-[0.14em] text-signal uppercase">
                     Explorar modelo →
                   </p>
                 </div>

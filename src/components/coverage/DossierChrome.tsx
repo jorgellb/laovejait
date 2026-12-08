@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { FAQ } from "@/components/home/FAQ";
 import { CoverageMap } from "@/components/graphics/CoverageMap";
+import { plainLabel } from "@/components/coverage/MunicipalityFigure";
 import {
   BaselineRule,
   CorridorCard,
@@ -109,7 +110,7 @@ export function DossierHero({
       {heroSlot(
         layout,
         "eyebrow",
-        <p className="tech-label mt-8">{municipality.eyebrow}</p>,
+        <p className="tech-label mt-8">{plainLabel(municipality.eyebrow)}</p>,
       )}
       {heroSlot(
         layout,
@@ -516,7 +517,7 @@ export function DossierFaqs({ municipality }: { municipality: Municipality }) {
   return (
     <FAQ
       items={municipality.faqs}
-      eyebrow={municipality.faqEyebrow}
+      eyebrow={plainLabel(municipality.faqEyebrow)}
       title={municipality.faqTitle}
     />
   );
@@ -530,8 +531,8 @@ export function DossierCloser({
   const contact = dossierContact(municipality, `${municipality.slug}-cierre`);
   return (
     <section className="px-4 py-16 sm:px-6">
-      <div className="mx-auto max-w-7xl border border-border bg-background-panel/60 px-5 py-10 sm:px-8">
-        <p className="tech-label">{municipality.closingEyebrow}</p>
+      <div className="mx-auto max-w-7xl rounded-[1.4rem] border border-border bg-background-panel/60 px-5 py-10 sm:px-8">
+        <p className="tech-label">{plainLabel(municipality.closingEyebrow)}</p>
         <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
           {municipality.closingTitle}
         </h2>
