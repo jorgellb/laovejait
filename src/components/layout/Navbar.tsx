@@ -64,7 +64,7 @@ export function Navbar() {
     >
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-cyan focus:px-3 focus:py-2 focus:text-[#031014]"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-signal focus:px-3 focus:py-2 focus:text-[#031014]"
       >
         Saltar al contenido
       </a>
@@ -81,13 +81,13 @@ export function Navbar() {
           scroll
         >
           <span aria-hidden="true" className="grid size-8 grid-cols-2 gap-0.5">
-            <span className="bg-cyan" />
-            <span className="border border-cyan" />
-            <span className="border border-violet/80" />
-            <span className="bg-violet/80" />
+            <span className="bg-signal" />
+            <span className="border border-signal" />
+            <span className="border border-spark/80" />
+            <span className="bg-spark/80" />
           </span>
           <span className="leading-none">
-            <span className="block font-mono text-[0.62rem] tracking-[0.28em] text-cyan">
+            <span className="block font-mono text-[0.62rem] tracking-[0.28em] text-signal">
               CORE
             </span>
             <span className="block text-sm font-semibold tracking-[0.18em]">
@@ -113,7 +113,7 @@ export function Navbar() {
           <Link
             href={primaryNav.iaPorSector.href}
             scroll
-            className="whitespace-nowrap px-3 py-2 text-sm text-cyan transition-colors hover:text-foreground"
+            className="whitespace-nowrap px-3 py-2 text-sm text-signal transition-colors hover:text-foreground"
             onClick={close}
           >
             {primaryNav.iaPorSector.label}
@@ -211,7 +211,10 @@ export function Navbar() {
                       }
                     >
                       <span>{group.label}</span>
-                      <span className="font-mono text-cyan" aria-hidden="true">
+                      <span
+                        className="font-mono text-signal"
+                        aria-hidden="true"
+                      >
                         {expanded ? "−" : "+"}
                       </span>
                     </button>
@@ -221,7 +224,7 @@ export function Navbar() {
                           <Link
                             href={group.href}
                             scroll
-                            className="block min-h-11 px-2 py-2 text-sm text-cyan"
+                            className="block min-h-11 px-2 py-2 text-sm text-signal"
                             onClick={close}
                           >
                             Ver {group.label.toLowerCase()}
@@ -247,7 +250,7 @@ export function Navbar() {
             <Link
               href={primaryNav.iaPorSector.href}
               scroll
-              className="px-2 py-3 text-cyan"
+              className="px-2 py-3 text-signal"
               onClick={close}
             >
               {primaryNav.iaPorSector.label}
@@ -328,7 +331,10 @@ function DesktopGroup({
         onClick={closePanel}
       >
         {group.label}
-        <span aria-hidden="true" className="font-mono text-[0.6rem] text-cyan">
+        <span
+          aria-hidden="true"
+          className="font-mono text-[0.6rem] text-signal"
+        >
           ▼
         </span>
       </Link>
@@ -352,7 +358,7 @@ function DesktopGroup({
               <Link
                 href={item.href}
                 scroll
-                className="block px-3 py-2 text-sm text-muted transition-colors hover:bg-cyan/5 hover:text-cyan"
+                className="block px-3 py-2 text-sm text-muted transition-colors hover:bg-signal/5 hover:text-signal"
                 onClick={closePanel}
               >
                 {item.label}

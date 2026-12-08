@@ -77,7 +77,7 @@ export function MunicipalityMap({
         <div className="pointer-events-none absolute inset-0 hud-scan" />
         {municipality.layout === "bedar-scan" ? <BedarSweep /> : null}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030712]/75 via-transparent to-[rgba(0,240,255,0.06)]" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-between px-3 py-2 font-mono text-[0.58rem] tracking-[0.16em] text-cyan/80">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-between px-3 py-2 font-mono text-[0.58rem] tracking-[0.16em] text-signal/80">
           <span>NODE_{municipality.slug.replace(/-/g, "_").toUpperCase()}</span>
           <span>Z{zoom}</span>
         </div>
@@ -103,7 +103,7 @@ export function MunicipalityMap({
           href={osm}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan hover:underline"
+          className="font-mono text-[0.62rem] tracking-[0.16em] text-signal hover:underline"
         >
           {municipality.osmLinkLabel}
         </a>

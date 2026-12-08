@@ -24,7 +24,7 @@ export function FAQ({
             ¿Tu caso no aparece?{" "}
             <Link
               href="/contacto"
-              className="text-cyan underline-offset-4 hover:underline"
+              className="text-signal underline-offset-4 hover:underline"
             >
               Cuéntanoslo
             </Link>

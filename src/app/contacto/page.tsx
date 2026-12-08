@@ -92,7 +92,7 @@ export default async function ContactPage({
               <a
                 key={channel.label}
                 href={channel.href}
-                className="card-link group flex flex-col gap-3 p-5 text-cyan"
+                className="card-link group flex flex-col gap-3 p-5 text-signal"
               >
                 <span className="flex items-center justify-between">
                   <span className="tech-label">{channel.label}</span>
@@ -100,7 +100,7 @@ export default async function ContactPage({
                 </span>
                 <span className="flex items-baseline justify-between gap-3 text-base font-medium text-foreground">
                   {channel.value}
-                  <span aria-hidden="true" className="card-arrow text-cyan">
+                  <span aria-hidden="true" className="card-arrow text-signal">
                     {channel.arrow}
                   </span>
                 </span>

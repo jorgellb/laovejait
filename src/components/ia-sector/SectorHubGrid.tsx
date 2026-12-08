@@ -44,8 +44,8 @@ export function SectorHubGrid() {
               className={cn(
                 "border px-3 py-2 font-mono text-[0.62rem] tracking-[0.16em] uppercase transition-colors duration-200",
                 pressed
-                  ? "border-cyan bg-cyan/10 text-cyan"
-                  : "border-border text-muted hover:border-cyan hover:text-cyan",
+                  ? "border-signal bg-signal/10 text-signal"
+                  : "border-border text-muted hover:border-signal hover:text-signal",
               )}
             >
               {sectorFilterLabels[id]}
@@ -71,7 +71,7 @@ export function SectorHubGrid() {
               >
                 <SectorCardMedia sector={sector} />
                 <div className="flex flex-1 flex-col px-4 py-4">
-                  <h3 className="font-mono text-[0.62rem] font-normal tracking-[0.18em] text-cyan">
+                  <h3 className="font-mono text-[0.62rem] font-normal tracking-[0.18em] text-signal">
                     {String(sector.hubOrder).padStart(2, "0")}
                     {" // "}
                     {sector.name.toUpperCase()}
@@ -90,12 +90,12 @@ export function SectorHubGrid() {
                     ))}
                   </ul>
                   {collaboration ? (
-                    <p className="mt-4 inline-flex items-center gap-2 self-start border border-violet/40 bg-violet-dim px-2 py-1 font-mono text-[0.58rem] tracking-[0.14em] text-foreground uppercase">
-                      <span aria-hidden="true" className="size-1 bg-violet" />
+                    <p className="mt-4 inline-flex items-center gap-2 self-start border border-spark/40 bg-spark-dim px-2 py-1 font-mono text-[0.58rem] tracking-[0.14em] text-foreground uppercase">
+                      <span aria-hidden="true" className="size-1 bg-spark" />
                       Colaboración real · {collaboration.product.name}
                     </p>
                   ) : null}
-                  <p className="mt-5 font-mono text-[0.62rem] tracking-[0.16em] text-cyan uppercase">
+                  <p className="mt-5 font-mono text-[0.62rem] tracking-[0.16em] text-signal uppercase">
                     Explorar modelo →
                   </p>
                 </div>

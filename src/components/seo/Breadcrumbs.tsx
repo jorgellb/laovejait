@@ -27,7 +27,7 @@ export function Breadcrumbs({
               className="flex items-center gap-2"
             >
               {item.href && !last ? (
-                <Link href={item.href} scroll className="hover:text-cyan">
+                <Link href={item.href} scroll className="hover:text-signal">
                   {item.name}
                 </Link>
               ) : (

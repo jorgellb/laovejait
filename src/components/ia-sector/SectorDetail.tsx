@@ -57,11 +57,11 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
           {collaboration ? (
             <a
               href={`#${collaboration.id}`}
-              className="mt-6 inline-flex max-w-full items-center gap-3 border border-violet/40 bg-violet-dim px-3 py-2 font-mono text-[0.62rem] tracking-[0.16em] text-foreground uppercase transition-colors duration-200 hover:border-violet hover:text-cyan"
+              className="mt-6 inline-flex max-w-full items-center gap-3 border border-spark/40 bg-spark-dim px-3 py-2 font-mono text-[0.62rem] tracking-[0.16em] text-foreground uppercase transition-colors duration-200 hover:border-spark hover:text-signal"
             >
               <span
                 aria-hidden="true"
-                className="pulse-dot size-1.5 shrink-0 bg-violet"
+                className="pulse-dot size-1.5 shrink-0 bg-spark"
               />
               <span>
                 Colaboración real: {collaboration.product.name}
@@ -103,7 +103,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
             <ul className="mt-5 space-y-2 text-sm text-muted">
               {sector.problemItems.map((item) => (
                 <li key={item} className="flex gap-2">
-                  <span className="mt-1.5 size-1 shrink-0 bg-cyan" />
+                  <span className="mt-1.5 size-1 shrink-0 bg-signal" />
                   {item}
                 </li>
               ))}
@@ -162,7 +162,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
                 key={item}
                 className="border border-border bg-background-panel/70 px-4 py-4"
               >
-                <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
+                <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <p className="mt-2 text-sm text-muted sm:text-base">{item}</p>
@@ -184,7 +184,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
                 key={step}
                 className="flex min-w-[9rem] flex-1 items-center gap-3 border border-border bg-background-panel/70 px-4 py-3"
               >
-                <span className="font-mono text-[0.62rem] text-cyan">
+                <span className="font-mono text-[0.62rem] text-signal">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="text-sm">{step}</span>
@@ -206,7 +206,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
                 key={item.title}
                 className="border border-border bg-background-panel/80 p-5"
               >
-                <p className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan">
+                <p className="font-mono text-[0.62rem] tracking-[0.16em] text-signal">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
@@ -232,7 +232,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
             <ul className="mt-4 space-y-2 text-sm text-muted">
               {sector.automatable.map((item) => (
                 <li key={item} className="flex gap-2">
-                  <span className="mt-1.5 size-1 shrink-0 bg-cyan" />
+                  <span className="mt-1.5 size-1 shrink-0 bg-signal" />
                   {item}
                 </li>
               ))}
@@ -243,7 +243,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
             <ul className="mt-4 space-y-2 text-sm text-muted">
               {sector.needsConfirmation.map((item) => (
                 <li key={item} className="flex gap-2">
-                  <span className="mt-1.5 size-1 shrink-0 bg-violet" />
+                  <span className="mt-1.5 size-1 shrink-0 bg-spark" />
                   {item}
                 </li>
               ))}
@@ -304,7 +304,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
                   key={item}
                   className="flex gap-3 text-sm text-muted sm:text-base"
                 >
-                  <span className="font-mono text-[0.62rem] text-cyan">
+                  <span className="font-mono text-[0.62rem] text-signal">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span>{item}</span>
@@ -335,7 +335,7 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
                   scroll
                   className="sector-card flex h-full flex-col border border-border bg-background-panel/80 p-5"
                 >
-                  <p className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan">
+                  <p className="font-mono text-[0.62rem] tracking-[0.16em] text-signal">
                     {String(item.hubOrder).padStart(2, "0")}
                   </p>
                   <h3 className="mt-3 text-lg font-semibold">{item.name}</h3>

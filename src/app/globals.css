@@ -34,11 +34,8 @@
   --pair-brown-ink: #6a4429;
   --led-link: #3bd16f;
   --led-act: #f5a623;
-  /* Alias temporales de la migración: desaparecen al renombrar las clases. */
-  --cyan: var(--signal);
-  --violet: var(--spark);
-  --cyan-dim: var(--signal-dim);
-  --violet-dim: var(--spark-dim);
+  --signal-dim: var(--signal-dim);
+  --spark-dim: var(--spark-dim);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   /* Deja animar alturas hasta `auto` (acordeón de preguntas). */
   interpolate-size: allow-keywords;
@@ -66,10 +63,8 @@
   --pair-orange-ink: #f08a45;
   --pair-green-ink: #4cc27a;
   --pair-brown-ink: #c9936a;
-  --cyan: var(--signal);
-  --violet: var(--spark);
-  --cyan-dim: var(--signal-dim);
-  --violet-dim: var(--spark-dim);
+  --signal-dim: var(--signal-dim);
+  --spark-dim: var(--spark-dim);
   background-color: var(--background);
   color: var(--foreground);
 }
@@ -119,13 +114,10 @@
   --color-pair-brown: var(--pair-brown);
   --color-led-link: var(--led-link);
   --color-led-act: var(--led-act);
-  /* Alias temporales de la migración. */
-  --color-cyan: var(--cyan);
-  --color-violet: var(--violet);
-  --color-cyan-dim: var(--cyan-dim);
-  --color-violet-dim: var(--violet-dim);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-signal-dim: var(--signal-dim);
+  --color-spark-dim: var(--spark-dim);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-martian);
 }
 
 html {
@@ -189,7 +181,7 @@ body::after {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--signal);
   outline-offset: 3px;
 }
 
@@ -222,11 +214,20 @@ body::after {
 
 .tech-label {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.7rem;
+  font-variation-settings: "wdth" 87.5;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--muted);
+}
+
+/* Titulares del oficio: Archivo estrecha, como la rotulación de un equipo. */
+h1,
+h2,
+h3,
+h4 {
+  font-variation-settings: "wdth" 80;
 }
 
 .marquee-track {
@@ -289,43 +290,6 @@ body::after {
     rgba(255, 255, 255, 0.015) 3px,
     rgba(255, 255, 255, 0.015) 4px
   );
-}
-
-.section-veil-cyan {
-  background:
-    radial-gradient(
-      ellipse 70% 50% at 8% 0%,
-      rgba(0, 240, 255, 0.07),
-      transparent 58%
-    ),
-    linear-gradient(180deg, transparent, rgba(5, 9, 20, 0.35));
-}
-
-.section-veil-violet {
-  background:
-    radial-gradient(
-      ellipse 60% 46% at 92% 12%,
-      rgba(191, 0, 255, 0.08),
-      transparent 52%
-    ),
-    linear-gradient(180deg, transparent, rgba(5, 9, 20, 0.35));
-}
-
-.section-veil-neutral {
-  background:
-    radial-gradient(
-      ellipse 55% 40% at 50% 100%,
-      rgba(0, 240, 255, 0.035),
-      transparent 62%
-    ),
-    radial-gradient(
-      circle at 1px 1px,
-      rgba(148, 163, 184, 0.08) 1px,
-      transparent 0
-    );
-  background-size:
-    auto,
-    18px 18px;
 }
 
 .infra-core {
@@ -586,7 +550,7 @@ body::after {
 
   .service-card:hover,
   .service-card:focus-within {
-    border-color: var(--cyan);
+    border-color: var(--signal);
     transform: translateY(-3px);
     background:
       linear-gradient(180deg, rgba(0, 240, 255, 0.05), transparent 42%),
@@ -928,17 +892,19 @@ body::after {
 @layer components {
   .display-hero {
     font-size: clamp(2.4rem, 1.1rem + 3.3vw, 3.9rem);
-    font-weight: 600;
+    font-variation-settings: "wdth" 72;
+    font-weight: 760;
     line-height: 0.96;
-    letter-spacing: -0.048em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   .display-section {
     font-size: clamp(2rem, 1.45rem + 2.1vw, 3.25rem);
-    font-weight: 600;
+    font-variation-settings: "wdth" 72;
+    font-weight: 760;
     line-height: 1.04;
-    letter-spacing: -0.036em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -977,12 +943,7 @@ body::after {
     top: 0;
     height: 1px;
     pointer-events: none;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--seam, rgba(0, 240, 255, 0.3)) 50%,
-      transparent
-    );
+    background: var(--border);
   }
 
   /* Campos de formulario: el borde se enciende al enfocar. */
@@ -1003,7 +964,7 @@ body::after {
 
   .field:focus-visible {
     outline: none;
-    border-color: var(--cyan);
+    border-color: var(--signal);
     box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14);
   }
 

@@ -20,7 +20,7 @@ const stack = [
 
 export function Interconnect() {
   return (
-    <SectionFrame id="infraestructura" tone="cyan" className="scroll-mt-28">
+    <SectionFrame id="infraestructura" tone="panel" className="scroll-mt-28">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         <div>
           <SectionHeading

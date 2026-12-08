@@ -9,7 +9,7 @@ export function AIArchitecture() {
     <SectionFrame
       id="inteligencia-artificial"
       aliasId="ia"
-      tone="violet"
+      tone="panel"
       className="scroll-mt-28"
     >
       <div className="mx-auto max-w-7xl">

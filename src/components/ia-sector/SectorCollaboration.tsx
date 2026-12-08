@@ -63,7 +63,7 @@ function HandshakeLink({ label }: { label: string }) {
           style={{ animationDuration: "2.2s", animationDelay: "1.1s" }}
         />
       </svg>
-      <p className="border border-violet/40 bg-violet-dim px-3 py-1.5 font-mono text-[0.62rem] tracking-[0.18em] text-foreground uppercase">
+      <p className="border border-spark/40 bg-spark-dim px-3 py-1.5 font-mono text-[0.62rem] tracking-[0.18em] text-foreground uppercase">
         {label}
       </p>
     </div>
@@ -81,14 +81,14 @@ function RoleCard({
   role: string;
   body: string;
   href?: string;
-  accent: "cyan" | "violet";
+  accent: "signal" | "spark";
 }) {
   return (
     <GlowBorder className="p-5">
       <p
         className={cn(
           "font-mono text-[0.62rem] tracking-[0.2em] uppercase",
-          accent === "cyan" ? "text-cyan" : "text-violet",
+          accent === "signal" ? "text-signal" : "text-spark",
         )}
       >
         {href ? (
@@ -127,7 +127,7 @@ export function SectorCollaboration({
   const checkedOn = checkedOnFormat.format(new Date(source.checkedOn));
 
   return (
-    <SectionFrame id={collaboration.id} tone="violet">
+    <SectionFrame id={collaboration.id} tone="panel">
       <div className="mx-auto max-w-7xl">
         <span id="vd-new-tab" hidden>
           Se abre en una pestaña nueva.
@@ -138,7 +138,7 @@ export function SectorCollaboration({
             <p className="tech-label flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="pulse-dot size-1.5 bg-violet"
+                className="pulse-dot size-1.5 bg-spark"
               />
               Colaboración real {"// "}
               {collaboration.scope}
@@ -155,7 +155,7 @@ export function SectorCollaboration({
                 target="_blank"
                 rel={partnerLinkRel}
                 aria-describedby="vd-new-tab"
-                className="font-medium text-foreground underline decoration-cyan/60 decoration-1 underline-offset-4 transition-colors hover:text-cyan hover:decoration-cyan"
+                className="font-medium text-foreground underline decoration-signal/60 decoration-1 underline-offset-4 transition-colors hover:text-signal hover:decoration-signal"
               >
                 {product.anchor}
               </a>{" "}
@@ -172,7 +172,7 @@ export function SectorCollaboration({
               role={partner.role}
               body={partner.roleBody}
               href={partner.url}
-              accent="cyan"
+              accent="signal"
             />
             <HandshakeLink
               label={`${product.name} · v${product.softwareVersion}`}
@@ -181,23 +181,23 @@ export function SectorCollaboration({
               tag="La Oveja IT"
               role={collaboration.ourRole}
               body={collaboration.ourRoleBody}
-              accent="violet"
+              accent="spark"
             />
           </div>
         </div>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
           <figure className="relative border border-border bg-[#050914]">
-            <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-cyan/70" />
-            <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-cyan/70" />
-            <span className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-violet/50" />
-            <span className="pointer-events-none absolute right-0 bottom-0 h-3 w-3 border-r border-b border-violet/50" />
+            <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-signal/70" />
+            <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-signal/70" />
+            <span className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-spark/50" />
+            <span className="pointer-events-none absolute right-0 bottom-0 h-3 w-3 border-r border-b border-spark/50" />
             <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2 font-mono text-[0.58rem] tracking-[0.18em] text-muted">
               <span>ESQUEMA {"//"} CAPA DE SISTEMAS</span>
-              <span className="flex items-center gap-2 text-cyan">
+              <span className="flex items-center gap-2 text-signal">
                 <span
                   aria-hidden="true"
-                  className="pulse-dot size-1.5 bg-cyan"
+                  className="pulse-dot size-1.5 bg-signal"
                 />
                 SIMULACIÓN
               </span>
@@ -221,9 +221,9 @@ export function SectorCollaboration({
               {collaboration.layers.map((layer, index) => (
                 <li
                   key={layer.code}
-                  className="vd-rise border border-border bg-background-panel/80 p-4 transition-colors duration-200 hover:border-cyan/45"
+                  className="vd-rise border border-border bg-background-panel/80 p-4 transition-colors duration-200 hover:border-signal/45"
                 >
-                  <p className="font-mono text-[0.58rem] tracking-[0.18em] text-cyan">
+                  <p className="font-mono text-[0.58rem] tracking-[0.18em] text-signal">
                     {pad(index + 1)} {"//"} {layer.code}
                   </p>
                   <h4 className="mt-2 text-base font-semibold">
@@ -290,7 +290,7 @@ export function SectorCollaboration({
           Nuestro trabajo de sistemas para empresas, en{" "}
           <Link
             href="/infraestructura-ti"
-            className="text-foreground underline decoration-border underline-offset-4 hover:text-cyan"
+            className="text-foreground underline decoration-border underline-offset-4 hover:text-signal"
           >
             servidores, redes y copias de seguridad
           </Link>

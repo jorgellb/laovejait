@@ -10,7 +10,7 @@ export function TechBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center border border-border bg-background-panel px-2.5 py-1 font-mono text-[0.62rem] tracking-[0.18em] text-cyan uppercase",
+        "inline-flex items-center border border-border bg-background-panel px-2.5 py-1 font-mono text-[0.62rem] tracking-[0.18em] text-signal uppercase",
         className,
       )}
     >
@@ -31,8 +31,8 @@ export function StatusIndicator({
       <p className="font-mono text-[0.58rem] tracking-[0.2em] text-muted uppercase">
         {label}
       </p>
-      <p className="mt-1 flex items-center gap-2 font-mono text-xs text-cyan">
-        <span className="pulse-dot inline-block size-1.5 rounded-full bg-cyan" />
+      <p className="mt-1 flex items-center gap-2 font-mono text-xs text-signal">
+        <span className="pulse-dot inline-block size-1.5 rounded-full bg-signal" />
         {value}
       </p>
     </div>

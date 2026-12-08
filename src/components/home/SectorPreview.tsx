@@ -18,7 +18,7 @@ export function SectorPreview() {
     .sort((a, b) => a.hubOrder - b.hubOrder);
 
   return (
-    <SectionFrame tone="violet">
+    <SectionFrame tone="panel">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="IA por sector"
@@ -45,7 +45,7 @@ export function SectorPreview() {
                 />
               ) : null}
               <div className="relative">
-                <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
+                <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
                   {String(sector.hubOrder).padStart(2, "0")}
                 </p>
                 <h3 className="mt-3 text-xl font-semibold">

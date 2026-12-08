@@ -202,7 +202,7 @@ export function DossierFocus({
               key={item.code}
               index={index}
               mark={
-                <p className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan">
+                <p className="font-mono text-[0.62rem] tracking-[0.16em] text-signal">
                   {String(index + 1).padStart(2, "0")} {item.code}
                 </p>
               }
@@ -219,7 +219,7 @@ export function DossierFocus({
         <ol className="mt-8 space-y-4">
           {municipality.focusItems.map((item, index) => (
             <li key={item.code} className="flex gap-4">
-              <span className="font-mono text-2xl text-cyan/80">
+              <span className="font-mono text-2xl text-signal/80">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>
@@ -238,7 +238,7 @@ export function DossierFocus({
           {municipality.focusItems.map((item) => (
             <li key={item.code}>
               <TechPanel>
-                <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
+                <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
                   {item.code}
                 </p>
                 <h3 className="mt-2 text-lg font-semibold">{item.title}</h3>
@@ -252,7 +252,7 @@ export function DossierFocus({
         <ul className="mt-6 space-y-4">
           {municipality.focusItems.map((item) => (
             <li key={item.code} className="flex gap-3">
-              <span className="mt-2 size-1.5 shrink-0 bg-cyan" />
+              <span className="mt-2 size-1.5 shrink-0 bg-signal" />
               <div>
                 <p className="font-semibold">{item.title}</p>
                 <p className="mt-1 text-sm text-muted">{item.body}</p>
@@ -369,10 +369,10 @@ export function DossierPanels({
         {mode === "rise" ? <BaselineRule /> : null}
         <div className="grid gap-4 lg:grid-cols-2">
           <SplitPane side="left" mode={mode}>
-            <SplitCard item={left} tone="bg-cyan-dim/20" />
+            <SplitCard item={left} tone="bg-signal-dim/20" />
           </SplitPane>
           <SplitPane side="right" mode={mode}>
-            <SplitCard item={right} tone="bg-violet-dim/15" />
+            <SplitCard item={right} tone="bg-spark-dim/15" />
           </SplitPane>
         </div>
       </div>
@@ -391,7 +391,7 @@ export function DossierPanels({
             index={index}
             dotClassName="top-1.5 -left-[1.82rem] size-2.5 origin-center"
           >
-            <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
+            <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
               {item.kicker}
             </p>
             <h3 className="mt-2 text-xl font-semibold">{item.title}</h3>

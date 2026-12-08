@@ -97,10 +97,10 @@ export default function IaPorSectorPage() {
           </div>
           <figure className="border border-border bg-[#050914]">
             <div className="relative p-4">
-              <span className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-cyan/70" />
-              <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-cyan/70" />
-              <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-violet/50" />
-              <span className="pointer-events-none absolute right-4 bottom-4 h-3 w-3 border-r border-b border-violet/50" />
+              <span className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-signal/70" />
+              <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-signal/70" />
+              <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-spark/50" />
+              <span className="pointer-events-none absolute right-4 bottom-4 h-3 w-3 border-r border-b border-spark/50" />
               <Image
                 src={iaEcosystemImage.src}
                 alt={iaEcosystemImage.alt}
@@ -117,7 +117,7 @@ export default function IaPorSectorPage() {
                 {ecosystemLabels.map((label) => (
                   <li
                     key={label}
-                    className="border border-border px-2 py-1 font-mono text-[0.58rem] tracking-[0.14em] text-cyan uppercase"
+                    className="border border-border px-2 py-1 font-mono text-[0.58rem] tracking-[0.14em] text-signal uppercase"
                   >
                     {label}
                   </li>
@@ -139,7 +139,7 @@ export default function IaPorSectorPage() {
                 key={step.title}
                 className="border border-border bg-background-panel/70 px-4 py-4"
               >
-                <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
+                <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
                   {String(index + 1).padStart(2, "0")} {"//"} {step.title}
                 </p>
                 <p className="mt-2 text-sm text-muted">{step.body}</p>

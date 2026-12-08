@@ -36,7 +36,7 @@ export function Advantages() {
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {items.map((item) => (
             <TechPanel key={item.index}>
-              <p className="font-mono text-xs tracking-[0.2em] text-cyan">
+              <p className="font-mono text-xs tracking-[0.2em] text-signal">
                 {item.index}
               </p>
               <h3 className="mt-3 text-xl font-semibold">{item.title}</h3>

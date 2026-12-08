@@ -28,7 +28,7 @@ export function MunicipalityDossierGrid() {
                 />
               ) : (
                 <div className="flex h-full flex-col justify-between bg-[linear-gradient(180deg,rgba(0,240,255,0.06),transparent_42%),repeating-linear-gradient(90deg,rgba(148,163,184,0.08)_0,rgba(148,163,184,0.08)_1px,transparent_1px,transparent_28px)] p-4">
-                  <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
+                  <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
                     NODO SIN STILL
                   </p>
                   <p className="font-mono text-[0.62rem] tracking-[0.14em] text-muted">
@@ -36,13 +36,13 @@ export function MunicipalityDossierGrid() {
                   </p>
                 </div>
               )}
-              <span className="pointer-events-none absolute top-2 left-2 h-2.5 w-2.5 border-t border-l border-cyan/70" />
-              <span className="pointer-events-none absolute right-2 bottom-2 h-2.5 w-2.5 border-r border-b border-violet/50" />
+              <span className="pointer-events-none absolute top-2 left-2 h-2.5 w-2.5 border-t border-l border-signal/70" />
+              <span className="pointer-events-none absolute right-2 bottom-2 h-2.5 w-2.5 border-r border-b border-spark/50" />
             </div>
             <div className="border-t border-border p-4">
               <p className="tech-label">{item.name}</p>
               <p className="mt-2 text-sm text-muted">{item.cardBlurb}</p>
-              <p className="mt-3 font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
+              <p className="mt-3 font-mono text-[0.58rem] tracking-[0.16em] text-signal">
                 INFORMÁTICO EN {item.name.toUpperCase()} →
               </p>
             </div>

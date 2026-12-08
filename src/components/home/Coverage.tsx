@@ -9,7 +9,7 @@ import { municipalities } from "@/data/municipalities";
 
 export function Coverage() {
   return (
-    <SectionFrame id="cobertura" tone="cyan" className="scroll-mt-28">
+    <SectionFrame id="cobertura" tone="panel" className="scroll-mt-28">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="COBERTURA"
@@ -29,7 +29,7 @@ export function Coverage() {
                     Presencia local en la comarca, no un call center lejano.
                   </h3>
                 </div>
-                <span className="size-16 shrink-0 text-cyan/70">
+                <span className="size-16 shrink-0 text-signal/70">
                   <RadarPulse />
                 </span>
               </div>

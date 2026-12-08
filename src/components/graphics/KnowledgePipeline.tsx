@@ -59,7 +59,7 @@ export function KnowledgePipeline() {
   return (
     <div>
       <svg
-        className="arch-canvas hidden h-auto w-full text-cyan lg:block"
+        className="arch-canvas hidden h-auto w-full text-signal lg:block"
         viewBox="0 0 920 280"
         role="group"
         aria-labelledby="pipe-title"
@@ -152,13 +152,13 @@ export function KnowledgePipeline() {
               className={cn(
                 "flex min-h-11 w-full flex-col items-start border px-3 py-3 text-left",
                 stage.id === active
-                  ? "border-cyan bg-cyan/5"
+                  ? "border-signal bg-signal/5"
                   : "border-border bg-background-panel",
               )}
               onClick={() => setActive(stage.id)}
               aria-pressed={stage.id === active}
             >
-              <span className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan">
+              <span className="font-mono text-[0.62rem] tracking-[0.16em] text-signal">
                 {String(index + 1).padStart(2, "0")} {"//"} {stage.label}
               </span>
               <span className="mt-2 text-sm text-muted">{stage.body}</span>
@@ -168,10 +168,10 @@ export function KnowledgePipeline() {
       </ol>
 
       <p
-        className="mt-4 hidden border-l border-cyan/50 pl-4 text-sm text-muted lg:block"
+        className="mt-4 hidden border-l border-signal/50 pl-4 text-sm text-muted lg:block"
         aria-live="polite"
       >
-        <span className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan">
+        <span className="font-mono text-[0.62rem] tracking-[0.16em] text-signal">
           {current.label}
         </span>
         <span className="mt-2 block">{current.body}</span>

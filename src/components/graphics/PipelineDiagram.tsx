@@ -18,8 +18,8 @@ export function PipelineDiagram({ className }: { className?: string }) {
       {steps.map((step, index) => (
         <li key={step.code} className="relative">
           <div className="flex h-full flex-col border border-border bg-background-elevated/90 px-3 py-4">
-            <span className="pointer-events-none absolute top-2 right-2 size-1.5 bg-cyan/70" />
-            <span className="font-mono text-[0.58rem] tracking-[0.2em] text-cyan">
+            <span className="pointer-events-none absolute top-2 right-2 size-1.5 bg-signal/70" />
+            <span className="font-mono text-[0.58rem] tracking-[0.2em] text-signal">
               {step.code}
             </span>
             <span className="mt-3 font-mono text-xs tracking-wide text-foreground">
@@ -34,7 +34,7 @@ export function PipelineDiagram({ className }: { className?: string }) {
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 -right-2 hidden w-4 md:block"
             >
-              <svg viewBox="0 0 16 8" className="h-2 w-4 text-cyan">
+              <svg viewBox="0 0 16 8" className="h-2 w-4 text-signal">
                 <path
                   className="flow-line"
                   d="M0 4 H16"

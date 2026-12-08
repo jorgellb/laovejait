@@ -19,8 +19,8 @@ import {
 import { cn } from "@/lib/utils";
 
 const profileClass: Record<BusinessProfile, string> = {
-  tourism: "fill-cyan",
-  industry: "fill-violet",
+  tourism: "fill-signal",
+  industry: "fill-spark",
   mixed: "fill-foreground",
 };
 
@@ -101,7 +101,7 @@ export function CoverageMap({
         </select>
       </label>
       <svg
-        className="h-auto w-full text-cyan"
+        className="h-auto w-full text-signal"
         viewBox={`0 0 ${coverageViewBox.width} ${coverageViewBox.height}`}
         width={coverageViewBox.width}
         height={coverageViewBox.height}
@@ -295,7 +295,7 @@ export function CoverageMap({
         </g>
       </svg>
       {preview ? (
-        <div className="coverage-preview pointer-events-none absolute right-3 bottom-3 hidden w-[17.5rem] border border-cyan/40 bg-[#030712]/95 p-3 sm:block">
+        <div className="coverage-preview pointer-events-none absolute right-3 bottom-3 hidden w-[17.5rem] border border-signal/40 bg-[#030712]/95 p-3 sm:block">
           {preview.image ? (
             <div className="relative mb-3 aspect-video overflow-hidden border border-border bg-[#050914]">
               <Image
@@ -308,7 +308,7 @@ export function CoverageMap({
               />
             </div>
           ) : null}
-          <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
+          <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
             {preview.title.toUpperCase()}
           </p>
           <p className="mt-1 font-mono text-[0.58rem] tracking-[0.14em] text-muted">
@@ -320,7 +320,7 @@ export function CoverageMap({
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p className="mt-2 font-mono text-[0.58rem] tracking-[0.14em] text-cyan">
+          <p className="mt-2 font-mono text-[0.58rem] tracking-[0.14em] text-signal">
             VER SERVICIOS EN {preview.title.toUpperCase()} →
           </p>
         </div>
@@ -339,7 +339,7 @@ export function CoverageMap({
               />
             </div>
           ) : null}
-          <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
+          <p className="font-mono text-[0.58rem] tracking-[0.16em] text-signal">
             {preview.title.toUpperCase()}
           </p>
           <p className="mt-1 font-mono text-[0.58rem] tracking-[0.14em] text-muted">
@@ -354,7 +354,7 @@ export function CoverageMap({
           <Link
             href={preview.href}
             scroll
-            className="mt-4 inline-flex font-mono text-[0.62rem] tracking-[0.16em] text-cyan"
+            className="mt-4 inline-flex font-mono text-[0.62rem] tracking-[0.16em] text-signal"
           >
             VER SERVICIOS EN {preview.title.toUpperCase()} →
           </Link>
@@ -366,8 +366,8 @@ export function CoverageMap({
 
 export function CoverageLegend() {
   const items = [
-    { label: "Costa / hostelería", tone: "bg-cyan" },
-    { label: "Industria / comercio", tone: "bg-violet" },
+    { label: "Costa / hostelería", tone: "bg-signal" },
+    { label: "Industria / comercio", tone: "bg-spark" },
     { label: "Mixto / interior", tone: "bg-foreground" },
   ];
   return (

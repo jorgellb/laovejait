@@ -64,7 +64,7 @@ export function FlowNode({
   return (
     <g
       transform={`translate(${x} ${y})`}
-      className={accent ? "text-violet" : "text-cyan"}
+      className={accent ? "text-spark" : "text-signal"}
     >
       <g
         className={boot === undefined ? undefined : "boot-node"}

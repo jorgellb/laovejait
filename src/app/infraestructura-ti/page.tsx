@@ -135,7 +135,7 @@ export default function InfraestructuraPage() {
           <div className="grid gap-4 md:grid-cols-2">
             {sections.map((item) => (
               <TechPanel key={item.index}>
-                <p className="font-mono text-sm tracking-[0.2em] text-cyan">
+                <p className="font-mono text-sm tracking-[0.2em] text-signal">
                   {item.index} {"//"} {item.title.toUpperCase()}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-muted">

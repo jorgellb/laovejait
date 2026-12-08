@@ -23,7 +23,7 @@ export function TrustBar() {
             aria-hidden={index >= items.length ? true : undefined}
             className="mx-6 inline-flex items-center gap-6 font-mono text-[0.7rem] tracking-[0.26em] text-muted"
           >
-            <span className="size-1.5 bg-cyan/60" aria-hidden="true" />
+            <span className="size-1.5 bg-signal/60" aria-hidden="true" />
             {item}
           </span>
         ))}

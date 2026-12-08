@@ -23,7 +23,7 @@ export default function NotFound() {
         </CyberButton>
         <Link
           href="/contacto"
-          className="px-3 py-3 text-sm text-cyan hover:underline"
+          className="px-3 py-3 text-sm text-signal hover:underline"
         >
           Contacto
         </Link>

@@ -33,22 +33,22 @@ export function ServiceCard({
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -bottom-10 h-32 w-32 rotate-12 bg-cyan/10"
+        className="pointer-events-none absolute -right-8 -bottom-10 h-32 w-32 rotate-12 bg-signal/10"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 h-px w-16 bg-cyan/50"
+        className="pointer-events-none absolute top-0 left-0 h-px w-16 bg-signal/50"
       />
       <div className="relative flex items-start justify-between gap-4">
-        <span className="service-index font-mono text-sm tracking-[0.2em] text-cyan">
+        <span className="service-index font-mono text-sm tracking-[0.2em] text-signal">
           {index}
         </span>
         {status ? (
-          <span className="scene-status font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
+          <span className="scene-status font-mono text-[0.58rem] tracking-[0.16em] text-signal">
             {status}
           </span>
         ) : icon ? (
-          <span className="service-icon text-cyan">{icon}</span>
+          <span className="service-icon text-signal">{icon}</span>
         ) : null}
       </div>
       {scene ? (
@@ -66,7 +66,7 @@ export function ServiceCard({
         <ul className="relative mt-5 space-y-2 text-sm text-muted">
           {features.map((feature) => (
             <li key={feature} className="flex gap-2">
-              <span className="mt-1.5 size-1 shrink-0 bg-cyan" />
+              <span className="mt-1.5 size-1 shrink-0 bg-signal" />
               <span>{feature}</span>
             </li>
           ))}
@@ -75,12 +75,12 @@ export function ServiceCard({
       <div className="relative mt-auto flex items-center justify-between gap-3 pt-6">
         <span className="h-px flex-1 bg-border" />
         <span className="flex gap-1" aria-hidden="true">
-          <span className="h-3 w-8 bg-cyan/30" />
-          <span className="h-3 w-4 bg-cyan/60" />
-          <span className="pulse-dot h-3 w-2 bg-cyan" />
+          <span className="h-3 w-8 bg-signal/30" />
+          <span className="h-3 w-4 bg-signal/60" />
+          <span className="pulse-dot h-3 w-2 bg-signal" />
         </span>
         {spec ? (
-          <span className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan uppercase">
+          <span className="font-mono text-[0.58rem] tracking-[0.16em] text-signal uppercase">
             {spec}
           </span>
         ) : null}

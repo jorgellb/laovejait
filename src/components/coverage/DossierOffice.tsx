@@ -81,7 +81,7 @@ function Timeline({
   layout: MunicipalityLayout;
 }) {
   return (
-    <ol className="mt-8 space-y-5 border-l border-cyan/40 pl-5">
+    <ol className="mt-8 space-y-5 border-l border-signal/40 pl-5">
       {tasks.map((task, index) => (
         <SoftItem
           key={task.label}
@@ -90,7 +90,7 @@ function Timeline({
           layout={layout}
           className="relative"
         >
-          <span className="absolute top-1.5 -left-[1.45rem] size-2 bg-cyan" />
+          <span className="absolute top-1.5 -left-[1.45rem] size-2 bg-signal" />
           <h3 className="font-semibold">{task.label}</h3>
           <p className="mt-1 text-sm text-muted">{task.detail}</p>
         </SoftItem>
@@ -120,9 +120,9 @@ function Indexed({
         >
           <span
             aria-hidden
-            className="absolute top-2 -left-[1.82rem] size-2.5 bg-cyan"
+            className="absolute top-2 -left-[1.82rem] size-2.5 bg-signal"
           />
-          <span className="font-mono text-2xl text-cyan/80">
+          <span className="font-mono text-2xl text-signal/80">
             {String(index + 1).padStart(2, "0")}
           </span>
           <div>
@@ -213,7 +213,7 @@ function Letter({
       {tasks.map((task, index) => (
         <SoftItem key={task.label} as="article" index={index} layout={layout}>
           <h3 className="font-semibold">
-            <span className="mr-2 font-mono text-xs text-cyan">
+            <span className="mr-2 font-mono text-xs text-signal">
               {String(index + 1).padStart(2, "0")}
             </span>
             {task.label}
@@ -242,7 +242,7 @@ function Matrix({
           layout={layout}
           className="bg-background p-4"
         >
-          <h3 className="font-mono text-[0.72rem] tracking-[0.12em] text-cyan uppercase">
+          <h3 className="font-mono text-[0.72rem] tracking-[0.12em] text-signal uppercase">
             {task.label}
           </h3>
           <p className="mt-2 text-sm text-muted">{task.detail}</p>
@@ -302,7 +302,7 @@ export function DossierOffice({
               layout={layout}
               className="flex gap-3"
             >
-              <span className="mt-2 size-1.5 shrink-0 bg-cyan" />
+              <span className="mt-2 size-1.5 shrink-0 bg-signal" />
               <div>
                 <h3 className="font-semibold">{task.label}</h3>
                 <p className="mt-1 text-sm text-muted">{task.detail}</p>
@@ -345,7 +345,7 @@ export function DossierOffice({
               layout={layout}
               className="border border-border bg-[#050914] p-4"
             >
-              <p className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan">
+              <p className="font-mono text-[0.62rem] tracking-[0.16em] text-signal">
                 PUESTO {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-2 font-semibold">{task.label}</h3>

@@ -45,7 +45,7 @@ const sectors = [
 
 export function Industries() {
   return (
-    <SectionFrame tone="cyan">
+    <SectionFrame tone="panel">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="SECTORES"
@@ -60,7 +60,7 @@ export function Industries() {
             >
               <SectorScene id={sector.scene} />
               <h3 className="text-xl font-semibold">{sector.title}</h3>
-              <p className="mt-2 font-mono text-[0.62rem] tracking-[0.16em] text-cyan uppercase">
+              <p className="mt-2 font-mono text-[0.62rem] tracking-[0.16em] text-signal uppercase">
                 {sector.places}
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted">
@@ -69,7 +69,7 @@ export function Industries() {
               <ul className="mt-5 space-y-2 text-sm text-muted">
                 {sector.services.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span className="mt-1.5 size-1 shrink-0 bg-cyan" />
+                    <span className="mt-1.5 size-1 shrink-0 bg-signal" />
                     {item}
                   </li>
                 ))}

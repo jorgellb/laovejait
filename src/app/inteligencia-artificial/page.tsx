@@ -140,7 +140,7 @@ export default function InteligenciaArtificialPage() {
         className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6"
       >
         <div className="mx-auto max-w-7xl">
-          <p className="font-mono text-sm tracking-[0.2em] text-cyan">04</p>
+          <p className="font-mono text-sm tracking-[0.2em] text-signal">04</p>
           <h2 className="mt-3 text-3xl font-semibold">
             No solo responder. También ejecutar.
           </h2>
@@ -205,7 +205,7 @@ export default function InteligenciaArtificialPage() {
         className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6"
       >
         <div className="mx-auto max-w-7xl">
-          <p className="font-mono text-sm tracking-[0.2em] text-cyan">08</p>
+          <p className="font-mono text-sm tracking-[0.2em] text-signal">08</p>
           <h2 className="mt-3 text-3xl font-semibold">Human in the loop</h2>
           <p className="mt-6 max-w-3xl text-muted">
             El umbral de aprobación es parte de la arquitectura, no un texto
@@ -217,7 +217,7 @@ export default function InteligenciaArtificialPage() {
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {loopLevels.map((item) => (
               <TechPanel key={item.index}>
-                <p className="font-mono text-sm tracking-[0.2em] text-cyan">
+                <p className="font-mono text-sm tracking-[0.2em] text-signal">
                   {item.index} {"//"} {item.title}
                 </p>
                 <p className="mt-4 text-sm text-muted">{item.body}</p>
@@ -246,7 +246,7 @@ export default function InteligenciaArtificialPage() {
 
       <section className="border-b border-border px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-7xl">
-          <p className="font-mono text-sm tracking-[0.2em] text-cyan">11</p>
+          <p className="font-mono text-sm tracking-[0.2em] text-signal">11</p>
           <h2 className="mt-3 text-3xl font-semibold">IA por sector</h2>
           <p className="mt-6 max-w-3xl text-muted">
             Un agente de nave industrial no trabaja con los mismos datos ni toma

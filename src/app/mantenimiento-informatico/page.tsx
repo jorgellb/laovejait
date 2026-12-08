@@ -219,7 +219,7 @@ function Mark({ children }: { children: ReactNode }) {
     <svg
       aria-hidden="true"
       viewBox="0 0 32 32"
-      className="size-8 text-cyan"
+      className="size-8 text-signal"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.4"
@@ -237,7 +237,7 @@ function CheckList({ items }: { items: readonly string[] }) {
           key={item}
           className="flex gap-3 text-sm leading-relaxed text-muted"
         >
-          <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-cyan" />
+          <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-signal" />
           <span>{item}</span>
         </li>
       ))}
@@ -313,19 +313,19 @@ export default function MantenimientoInformaticoPage() {
             <p className="tech-label">CÓMO SE EMPIEZA</p>
             <ol className="mt-5 space-y-4 text-sm text-muted">
               <li>
-                <span className="font-mono text-cyan">01</span>
+                <span className="font-mono text-signal">01</span>
                 <span className="mt-1 block text-foreground">
                   Recuento de puestos, portátiles, servidor e impresoras.
                 </span>
               </li>
               <li>
-                <span className="font-mono text-cyan">02</span>
+                <span className="font-mono text-signal">02</span>
                 <span className="mt-1 block text-foreground">
                   Alcance escrito: revisiones, copias, red y soporte.
                 </span>
               </li>
               <li>
-                <span className="font-mono text-cyan">03</span>
+                <span className="font-mono text-signal">03</span>
                 <span className="mt-1 block text-foreground">
                   Cuota mensual o anual, factura con IVA y extras aparte.
                 </span>
@@ -349,8 +349,8 @@ export default function MantenimientoInformaticoPage() {
             {areas.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="group block h-full">
-                  <TechPanel className="h-full transition-colors group-hover:border-cyan">
-                    <p className="font-mono text-sm tracking-[0.2em] text-cyan">
+                  <TechPanel className="h-full transition-colors group-hover:border-signal">
+                    <p className="font-mono text-sm tracking-[0.2em] text-signal">
                       {item.index}
                     </p>
                     <h3 className="mt-3 text-xl font-semibold">{item.title}</h3>
@@ -536,12 +536,12 @@ export default function MantenimientoInformaticoPage() {
             <p className="tech-label">CANALES</p>
             <ul className="mt-5 space-y-3 text-sm">
               <li>
-                <a href={phoneHref()} className="hover:text-cyan">
+                <a href={phoneHref()} className="hover:text-signal">
                   {companyConfig.phone}
                 </a>
               </li>
               <li>
-                <a href={mailHref()} className="hover:text-cyan">
+                <a href={mailHref()} className="hover:text-signal">
                   {companyConfig.email}
                 </a>
               </li>
@@ -594,7 +594,7 @@ export default function MantenimientoInformaticoPage() {
 
       <section
         id="contrato"
-        className="scroll-mt-28 border-b border-cyan/40 bg-background-secondary/40 px-4 py-16 sm:px-6"
+        className="scroll-mt-28 border-b border-signal/40 bg-background-secondary/40 px-4 py-16 sm:px-6"
       >
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">CONTRATO</p>
@@ -621,7 +621,7 @@ export default function MantenimientoInformaticoPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 border border-cyan/50 bg-cyan/5 px-4 py-4 text-sm leading-relaxed">
+          <p className="mt-8 border border-signal/50 bg-signal/5 px-4 py-4 text-sm leading-relaxed">
             Las reparaciones, las piezas y los trabajos no nombrados en el
             contrato se presupuestan aparte. La cuota no los absorbe por
             defecto.
@@ -680,10 +680,10 @@ export default function MantenimientoInformaticoPage() {
                 <Link
                   href={item.href}
                   scroll
-                  className="flex min-h-16 items-center justify-between border border-border bg-background-panel px-4 py-4 text-sm hover:border-cyan hover:text-cyan"
+                  className="flex min-h-16 items-center justify-between border border-border bg-background-panel px-4 py-4 text-sm hover:border-signal hover:text-signal"
                 >
                   <span>{item.label}</span>
-                  <span aria-hidden="true" className="font-mono text-cyan">
+                  <span aria-hidden="true" className="font-mono text-signal">
                     →
                   </span>
                 </Link>

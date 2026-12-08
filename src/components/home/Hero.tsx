@@ -59,7 +59,7 @@ export function Hero() {
             </CyberButton>
             <a
               href={technicianHref()}
-              className="px-2 py-3 text-sm text-cyan underline-offset-4 hover:underline sm:ml-2"
+              className="px-2 py-3 text-sm text-signal underline-offset-4 hover:underline sm:ml-2"
             >
               Hablar con un técnico
             </a>
@@ -72,7 +72,7 @@ export function Hero() {
             {layers.map((layer, index) => (
               <li key={layer} className="flex items-center gap-4">
                 {index > 0 ? (
-                  <span aria-hidden="true" className="size-1 bg-cyan/50" />
+                  <span aria-hidden="true" className="size-1 bg-signal/50" />
                 ) : null}
                 {layer}
               </li>

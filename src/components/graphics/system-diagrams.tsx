@@ -121,11 +121,11 @@ export function DiagramFigure({
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-px -left-px h-3 w-3 border-t border-l border-cyan/80"
+        className="pointer-events-none absolute -top-px -left-px h-3 w-3 border-t border-l border-signal/80"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-px -bottom-px h-3 w-3 border-r border-b border-violet/60"
+        className="pointer-events-none absolute -right-px -bottom-px h-3 w-3 border-r border-b border-spark/60"
       />
       <p className="border-b border-border px-4 py-2.5 font-mono text-[0.6rem] tracking-[0.18em] text-muted uppercase">
         {title}
@@ -156,7 +156,7 @@ export function SystemStack({ className }: { className?: string }) {
   return (
     <svg
       className={cn(
-        "arch-canvas stack-canvas h-auto w-full text-cyan",
+        "arch-canvas stack-canvas h-auto w-full text-signal",
         className,
       )}
       viewBox="0 0 360 420"
@@ -196,7 +196,7 @@ export function SystemStack({ className }: { className?: string }) {
               r={8}
               fill="currentColor"
               opacity="0.22"
-              className={cn("stack-glow", gate && "text-violet")}
+              className={cn("stack-glow", gate && "text-spark")}
               style={style}
             />
             <circle
@@ -204,7 +204,7 @@ export function SystemStack({ className }: { className?: string }) {
               cy={y + 18}
               r={3.5}
               fill="currentColor"
-              className={cn("stack-led", gate && "text-violet")}
+              className={cn("stack-led", gate && "text-spark")}
               style={style}
             />
             <text
@@ -252,7 +252,7 @@ export function ServiceMatrix({ className }: { className?: string }) {
   return (
     <svg
       className={cn(
-        "arch-canvas hidden h-auto w-full text-cyan md:block",
+        "arch-canvas hidden h-auto w-full text-signal md:block",
         className,
       )}
       viewBox="0 0 640 280"
@@ -300,7 +300,7 @@ export function ServiceMatrixMobile({ className }: { className?: string }) {
       {axes.map((item, index) => (
         <li
           key={item}
-          className="flex items-center justify-between border border-border bg-background-panel px-3 py-3 font-mono text-[0.7rem] tracking-[0.16em] text-cyan"
+          className="flex items-center justify-between border border-border bg-background-panel px-3 py-3 font-mono text-[0.7rem] tracking-[0.16em] text-signal"
         >
           <span>{String(index + 1).padStart(2, "0")}</span>
           <span>{item}</span>
@@ -314,7 +314,7 @@ export function RagMini({ className }: { className?: string }) {
   const steps = ["QUERY", "RETRIEVAL", "CONTEXT", "ANSWER + SOURCES"];
   return (
     <svg
-      className={cn("arch-canvas h-auto w-full text-cyan", className)}
+      className={cn("arch-canvas h-auto w-full text-signal", className)}
       viewBox="0 0 640 120"
       role="img"
       aria-labelledby="rag-title rag-desc"
@@ -343,7 +343,7 @@ export function RagMini({ className }: { className?: string }) {
 export function HumanLoop({ className }: { className?: string }) {
   return (
     <svg
-      className={cn("arch-canvas h-auto w-full text-cyan", className)}
+      className={cn("arch-canvas h-auto w-full text-signal", className)}
       viewBox="0 0 640 160"
       role="img"
       aria-labelledby="hitl-title hitl-desc"
@@ -374,7 +374,7 @@ export function ProcessCycle({ className }: { className?: string }) {
   return (
     <svg
       className={cn(
-        "arch-canvas hidden h-auto w-full text-cyan md:block",
+        "arch-canvas hidden h-auto w-full text-signal md:block",
         className,
       )}
       viewBox="0 0 720 150"
@@ -407,7 +407,7 @@ export function InfraTopology({ className }: { className?: string }) {
   return (
     <svg
       className={cn(
-        "arch-canvas hidden h-auto w-full text-cyan lg:block",
+        "arch-canvas hidden h-auto w-full text-signal lg:block",
         className,
       )}
       viewBox="0 0 760 420"
@@ -459,7 +459,7 @@ export function DefenceDepth({ className }: { className?: string }) {
   ];
   return (
     <svg
-      className={cn("arch-canvas h-auto w-full text-cyan", className)}
+      className={cn("arch-canvas h-auto w-full text-signal", className)}
       viewBox="0 0 280 510"
       role="img"
       aria-labelledby="defence-title defence-desc"
@@ -506,7 +506,7 @@ export function NetworkVlans({ className }: { className?: string }) {
   return (
     <svg
       className={cn(
-        "arch-canvas hidden h-auto w-full text-cyan lg:block",
+        "arch-canvas hidden h-auto w-full text-signal lg:block",
         className,
       )}
       viewBox="0 0 720 340"
@@ -574,7 +574,7 @@ export function IncidentPipeline({ className }: { className?: string }) {
   return (
     <svg
       className={cn(
-        "arch-canvas hidden h-auto w-full text-cyan md:block",
+        "arch-canvas hidden h-auto w-full text-signal md:block",
         className,
       )}
       viewBox="0 0 720 130"
@@ -615,7 +615,7 @@ export function AgentFlowDesktop({ className }: { className?: string }) {
   return (
     <svg
       className={cn(
-        "arch-canvas hidden h-auto w-full text-cyan lg:block",
+        "arch-canvas hidden h-auto w-full text-signal lg:block",
         className,
       )}
       viewBox="0 0 760 140"
@@ -658,7 +658,7 @@ export function VerticalSteps({
           key={item}
           className="flex items-center gap-3 border border-border bg-background-panel px-3 py-3"
         >
-          <span className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan">
+          <span className="font-mono text-[0.62rem] tracking-[0.16em] text-signal">
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className="text-sm">{item}</span>

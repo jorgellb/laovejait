@@ -18,13 +18,13 @@ const MUTED = "#94a3b8";
 const FG = "#f8fafc";
 const PANEL = "#0b1120";
 
-type Tone = "cyan" | "violet";
+type Tone = "signal" | "spark";
 
-const toneColor: Record<Tone, string> = { cyan: CYAN, violet: VIOLET };
+const toneColor: Record<Tone, string> = { signal: CYAN, spark: VIOLET };
 
 function Wire({
   d,
-  tone = "cyan",
+  tone = "signal",
   opacity = 0.32,
   dashed = false,
 }: {
@@ -60,7 +60,7 @@ function Wire({
 
 function Packet({
   d,
-  tone = "cyan",
+  tone = "signal",
   delay = 0,
   duration = 2.8,
   width = 2.4,
@@ -265,7 +265,7 @@ export function ClinicServerTopology({ className }: { className?: string }) {
         ))}
         <Packet
           d={uplinkPath(402)}
-          tone="violet"
+          tone="spark"
           delay={2.2}
           duration={4.6}
           width={2}
@@ -434,18 +434,14 @@ export function ClinicServerTopology({ className }: { className?: string }) {
       </g>
 
       {/* Server ↔ encrypted copy ↔ restore rehearsal */}
-      <Wire
-        d="M304 226 C326 226 322 180 344 180"
-        tone="violet"
-        opacity={0.45}
-      />
+      <Wire d="M304 226 C326 226 322 180 344 180" tone="spark" opacity={0.45} />
       <Packet
         d="M304 226 C326 226 322 180 344 180"
-        tone="violet"
+        tone="spark"
         delay={0.8}
         duration={3.2}
       />
-      <Wire d="M400 208 V228" tone="violet" opacity={0.45} />
+      <Wire d="M400 208 V228" tone="spark" opacity={0.45} />
 
       <rect
         x="344"
@@ -498,7 +494,7 @@ export function ClinicServerTopology({ className }: { className?: string }) {
       {/* Power cut → journal */}
       <Wire
         d="M344 388 C320 388 324 272 304 272"
-        tone="violet"
+        tone="spark"
         opacity={0.5}
         dashed
       />
@@ -526,9 +522,9 @@ export function ClinicServerTopology({ className }: { className?: string }) {
 
       {/* Server ↔ X-ray devices (DICOM) */}
       <Wire d="M228 346 V392" />
-      <Wire d="M252 392 V346" tone="violet" opacity={0.4} />
+      <Wire d="M252 392 V346" tone="spark" opacity={0.4} />
       <Packet d="M228 346 V392" delay={0.4} duration={2.2} />
-      <Packet d="M252 392 V346" tone="violet" delay={1.5} duration={2.2} />
+      <Packet d="M252 392 V346" tone="spark" delay={1.5} duration={2.2} />
       <rect
         x="176"
         y="392"

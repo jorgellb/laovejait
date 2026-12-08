@@ -1,20 +1,15 @@
 import { MotionGate } from "@/components/graphics/MotionGate";
 import { cn } from "@/lib/utils";
 
-type Tone = "cyan" | "violet" | "neutral";
-
-const seamColor: Record<Tone, string> = {
-  cyan: "rgba(0, 240, 255, 0.34)",
-  violet: "rgba(191, 0, 255, 0.34)",
-  neutral: "rgba(148, 163, 184, 0.24)",
-};
+/** cabinet: chapa del armario; panel: banda de chapa clara alterna. */
+type Tone = "cabinet" | "panel";
 
 export function SectionFrame({
   children,
   id,
   aliasId,
   className,
-  tone = "neutral",
+  tone = "cabinet",
 }: {
   children: React.ReactNode;
   id?: string;
@@ -27,9 +22,7 @@ export function SectionFrame({
       id={id}
       className={cn(
         "relative overflow-clip scroll-mt-28",
-        tone === "cyan" && "section-veil-cyan",
-        tone === "violet" && "section-veil-violet",
-        tone === "neutral" && "section-veil-neutral",
+        tone === "panel" && "bg-background-secondary",
         className,
       )}
     >
@@ -41,11 +34,7 @@ export function SectionFrame({
           className="pointer-events-none absolute top-0 left-0 size-px scroll-mt-28"
         />
       ) : null}
-      <span
-        aria-hidden="true"
-        className="section-seam"
-        style={{ "--seam": seamColor[tone] } as React.CSSProperties}
-      />
+      <span aria-hidden="true" className="section-seam" />
       <div className="relative px-4 py-24 sm:px-6 lg:py-28">{children}</div>
     </section>
   );

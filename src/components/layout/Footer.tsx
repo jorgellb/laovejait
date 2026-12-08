@@ -22,10 +22,10 @@ export function Footer() {
               aria-hidden="true"
               className="grid size-7 grid-cols-2 gap-0.5"
             >
-              <span className="bg-cyan" />
-              <span className="border border-cyan" />
-              <span className="border border-violet/80" />
-              <span className="bg-violet/80" />
+              <span className="bg-signal" />
+              <span className="border border-signal" />
+              <span className="border border-spark/80" />
+              <span className="bg-spark/80" />
             </span>
             <span className="font-mono text-[0.68rem] tracking-[0.26em] text-foreground">
               {companyConfig.legalName.toUpperCase()}
@@ -35,7 +35,7 @@ export function Footer() {
             {companyConfig.tagline}
           </p>
           <p className="mt-6 flex items-center gap-2.5 font-mono text-[0.62rem] tracking-[0.18em] text-muted uppercase">
-            <span aria-hidden="true" className="port size-1.5 text-cyan" />
+            <span aria-hidden="true" className="port size-1.5 text-signal" />
             Vera · Levante Almeriense
           </p>
         </div>
@@ -47,7 +47,7 @@ export function Footer() {
               <Link
                 href="/inteligencia-artificial"
                 scroll
-                className="text-muted transition-colors hover:text-cyan"
+                className="text-muted transition-colors hover:text-signal"
               >
                 Inteligencia artificial
               </Link>
@@ -57,7 +57,7 @@ export function Footer() {
                 <Link
                   href={item.href}
                   scroll
-                  className="text-muted transition-colors hover:text-cyan"
+                  className="text-muted transition-colors hover:text-signal"
                 >
                   {item.label.replace(", Wi-Fi y TPV", "")}
                 </Link>
@@ -73,7 +73,7 @@ export function Footer() {
               <Link
                 href="/ia-por-sector"
                 scroll
-                className="text-muted transition-colors hover:text-cyan"
+                className="text-muted transition-colors hover:text-signal"
               >
                 Todos los modelos
               </Link>
@@ -83,7 +83,7 @@ export function Footer() {
                 <Link
                   href={iaSectorPath(item.slug)}
                   scroll
-                  className="text-muted transition-colors hover:text-cyan"
+                  className="text-muted transition-colors hover:text-signal"
                 >
                   {item.label}
                 </Link>
@@ -100,7 +100,7 @@ export function Footer() {
                 <Link
                   href={municipalityHref(item.slug)}
                   scroll
-                  className="text-muted transition-colors hover:text-cyan"
+                  className="text-muted transition-colors hover:text-signal"
                 >
                   Informático en {item.name}
                 </Link>
@@ -110,7 +110,7 @@ export function Footer() {
               <Link
                 href="/cobertura"
                 scroll
-                className="text-cyan hover:underline"
+                className="text-signal hover:underline"
               >
                 Mapa del Levante Almeriense
               </Link>
@@ -122,19 +122,19 @@ export function Footer() {
           <p className="tech-label">Contacto</p>
           <ul className="mt-4 space-y-2 text-sm text-muted">
             <li>
-              <a href={phoneHref()} className="hover:text-cyan">
+              <a href={phoneHref()} className="hover:text-signal">
                 {companyConfig.phone}
               </a>
             </li>
             <li>
-              <a href={mailHref()} className="hover:text-cyan">
+              <a href={mailHref()} className="hover:text-signal">
                 {companyConfig.email}
               </a>
             </li>
             <li>
               <a
                 href={whatsappHref()}
-                className="hover:text-cyan"
+                className="hover:text-signal"
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -145,29 +145,32 @@ export function Footer() {
               <Link
                 href={contactHref({ cta: "footer", origen: "/" })}
                 scroll
-                className="hover:text-cyan"
+                className="hover:text-signal"
               >
                 Diagnóstico
               </Link>
             </li>
             <li className="pt-4">{formatPostalAddress()}</li>
             <li>
-              <Link href="/aviso-legal" className="hover:text-cyan">
+              <Link href="/aviso-legal" className="hover:text-signal">
                 Aviso legal
               </Link>
             </li>
             <li>
-              <Link href="/privacidad" className="hover:text-cyan">
+              <Link href="/privacidad" className="hover:text-signal">
                 Privacidad
               </Link>
             </li>
             <li>
-              <Link href="/cookies" className="hover:text-cyan">
+              <Link href="/cookies" className="hover:text-signal">
                 Cookies
               </Link>
             </li>
             <li>
-              <Link href="/terminos-y-condiciones" className="hover:text-cyan">
+              <Link
+                href="/terminos-y-condiciones"
+                className="hover:text-signal"
+              >
                 Términos y condiciones
               </Link>
             </li>

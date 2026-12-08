@@ -81,13 +81,13 @@ export function MunicipalityMaintenance({
           </CyberButton>
         </div>
         <p className="mt-4 text-sm text-muted">
-          <a href={phoneHref()} className="hover:text-cyan">
+          <a href={phoneHref()} className="hover:text-signal">
             {companyConfig.phone}
           </a>
           <span aria-hidden="true" className="px-2">
             /
           </span>
-          <a href={mailHref()} className="hover:text-cyan">
+          <a href={mailHref()} className="hover:text-signal">
             {companyConfig.email}
           </a>
         </p>

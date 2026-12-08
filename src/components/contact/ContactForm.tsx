@@ -40,7 +40,7 @@ export function ContactForm({
         Diagnóstico inicial
       </Heading>
       {sectorLabel ? (
-        <p className="mt-2 font-mono text-[0.62rem] tracking-[0.16em] text-cyan uppercase">
+        <p className="mt-2 font-mono text-[0.62rem] tracking-[0.16em] text-signal uppercase">
           Modelo {"//"} {sectorLabel}
         </p>
       ) : null}
@@ -141,13 +141,13 @@ export function ContactForm({
             type="checkbox"
             value="on"
             required
-            className="mt-1 size-4 accent-cyan"
+            className="mt-1 size-4 accent-signal"
           />
           <span>
             He leído y acepto la{" "}
             <Link
               href="/privacidad"
-              className="text-cyan underline-offset-2 hover:underline"
+              className="text-signal underline-offset-2 hover:underline"
             >
               política de privacidad
             </Link>
@@ -160,7 +160,7 @@ export function ContactForm({
           </p>
         ) : null}
         {state.success ? (
-          <p className="text-sm text-cyan" role="status">
+          <p className="text-sm text-signal" role="status">
             {state.success}
           </p>
         ) : null}

@@ -19,10 +19,10 @@ export function SectorBlueprintFigure({
   return (
     <figure className="border border-border bg-[#050914]">
       <div className="relative p-3 sm:p-4">
-        <span className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-cyan/70" />
-        <span className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-cyan/70" />
-        <span className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-violet/50" />
-        <span className="pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r border-b border-violet/50" />
+        <span className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-signal/70" />
+        <span className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-signal/70" />
+        <span className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-spark/50" />
+        <span className="pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r border-b border-spark/50" />
         <SectorBlueprintMedia
           sector={sector}
           priority={priority}

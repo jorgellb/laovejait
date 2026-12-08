@@ -87,7 +87,7 @@ export function Capabilities() {
                 className="card-link reveal flex h-full flex-col p-6 sm:p-7"
                 style={{ "--i": index % 3 } as React.CSSProperties}
               >
-                <span className="flex items-center justify-between text-cyan">
+                <span className="flex items-center justify-between text-signal">
                   <ServiceGlyph id={area.glyph} className="size-8" />
                   <span aria-hidden="true" className="port port-idle" />
                 </span>
@@ -100,14 +100,14 @@ export function Capabilities() {
                 <ul className="mt-6 space-y-2 border-t border-border pt-5 font-mono text-[0.64rem] tracking-[0.12em] text-muted uppercase">
                   {area.items.map((item) => (
                     <li key={item} className="flex gap-2.5">
-                      <span aria-hidden="true" className="text-cyan/60">
+                      <span aria-hidden="true" className="text-signal/60">
                         —
                       </span>
                       {item}
                     </li>
                   ))}
                 </ul>
-                <span className="mt-auto flex items-center gap-2 pt-7 font-mono text-[0.68rem] tracking-[0.16em] text-cyan uppercase">
+                <span className="mt-auto flex items-center gap-2 pt-7 font-mono text-[0.68rem] tracking-[0.16em] text-signal uppercase">
                   Abrir {area.title.toLowerCase()}
                   <span aria-hidden="true" className="card-arrow">
                     →
@@ -127,7 +127,7 @@ export function Capabilities() {
                 cta: "home-capacidad-ia",
                 origen: "/",
               })}
-              className="text-cyan underline-offset-4 hover:underline"
+              className="text-signal underline-offset-4 hover:underline"
             >
               Diagnosticar un proceso
             </Link>

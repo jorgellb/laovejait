@@ -174,7 +174,7 @@ export default function ServiciosPage() {
                 className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
               >
                 <div>
-                  <p className="font-mono text-sm tracking-[0.2em] text-cyan">
+                  <p className="font-mono text-sm tracking-[0.2em] text-signal">
                     {area.index}
                   </p>
                   <h3 className="mt-2 text-2xl font-semibold">{area.title}</h3>
@@ -214,7 +214,7 @@ export default function ServiciosPage() {
             Vista compacta:{" "}
             {mainServices.map((item, index) => (
               <span key={item.href}>
-                <Link href={item.href} className="text-cyan hover:underline">
+                <Link href={item.href} className="text-signal hover:underline">
                   {item.title.replace(" para Empresas", "")}
                 </Link>
                 {index < mainServices.length - 1 ? " · " : ""}

@@ -68,7 +68,7 @@ export function Process() {
             >
               <span
                 aria-hidden="true"
-                className="port reveal-port absolute top-0 left-0 -translate-y-1/2 text-cyan"
+                className="port reveal-port absolute top-0 left-0 -translate-y-1/2 text-signal"
                 style={{ "--i": index } as React.CSSProperties}
               />
               <p className="tech-label">

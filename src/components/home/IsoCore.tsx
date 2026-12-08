@@ -53,15 +53,15 @@ export function IsoCore() {
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t border-l border-cyan/80"
+        className="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t border-l border-signal/80"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-px -bottom-px h-4 w-4 border-r border-b border-violet/60"
+        className="pointer-events-none absolute -right-px -bottom-px h-4 w-4 border-r border-b border-spark/60"
       />
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5 font-mono text-[0.6rem] tracking-[0.18em] text-muted uppercase">
         <span>Esquema de referencia</span>
-        <span className="flex items-center gap-2 text-cyan">
+        <span className="flex items-center gap-2 text-signal">
           <span
             aria-hidden="true"
             className="port boot-port size-1.5"
@@ -77,7 +77,7 @@ export function IsoCore() {
         style={{ transform: RESTING_TRANSFORM }}
       >
         <svg
-          className="hidden h-auto w-full text-cyan md:block"
+          className="hidden h-auto w-full text-signal md:block"
           viewBox="0 0 560 540"
           role="img"
           aria-label="Arquitectura: servidor, red, datos, RAG, modelo y automatización conectados a un núcleo central"
@@ -160,7 +160,7 @@ export function IsoCore() {
         </svg>
 
         <svg
-          className="h-auto w-full text-cyan md:hidden"
+          className="h-auto w-full text-signal md:hidden"
           viewBox="0 0 320 450"
           role="img"
           aria-label="Flujo simplificado de infraestructura e IA"

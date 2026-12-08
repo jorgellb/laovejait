@@ -34,7 +34,7 @@ export function AIDataPipeline() {
         ))}
       </ul>
       <svg
-        className="hidden h-auto w-full overflow-visible text-cyan lg:block"
+        className="hidden h-auto w-full overflow-visible text-signal lg:block"
         viewBox="0 0 1048 120"
         role="img"
         aria-label="Pipeline de IA: de los datos de la empresa al ERP, CRM o API"
@@ -65,7 +65,7 @@ export function AIDataPipeline() {
             key={step.label}
             className="flex items-center gap-3 border border-border/80 px-3 py-2"
           >
-            <span className="font-mono text-[0.58rem] text-cyan">
+            <span className="font-mono text-[0.58rem] text-signal">
               {String(index + 1).padStart(2, "0")}
             </span>
             <span className="font-mono text-xs tracking-wide">
@@ -84,7 +84,7 @@ export function AIDataPipeline() {
 export function RagExplain() {
   return (
     <svg
-      className="h-auto w-full text-cyan"
+      className="h-auto w-full text-signal"
       viewBox="0 0 280 280"
       role="img"
       aria-label="Cómo un RAG convierte documentos en respuestas: trozos, embeddings, búsqueda y modelo"

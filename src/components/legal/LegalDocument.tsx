@@ -16,7 +16,7 @@ export function LegalDocument({
       <p className="tech-label">{eyebrow}</p>
       <h1 className="mt-4 text-4xl font-semibold tracking-tight">{title}</h1>
       <p className="mt-3 text-sm text-muted">Última actualización: {updated}</p>
-      <div className="legal-copy mt-10 space-y-5 text-sm leading-relaxed text-muted sm:text-base [&_a]:text-cyan [&_a]:underline-offset-2 [&_a]:hover:underline [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_h2]:first:mt-0 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+      <div className="legal-copy mt-10 space-y-5 text-sm leading-relaxed text-muted sm:text-base [&_a]:text-signal [&_a]:underline-offset-2 [&_a]:hover:underline [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_h2]:first:mt-0 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
         {children}
       </div>
     </article>

@@ -16,12 +16,12 @@ type CyberButtonProps = {
 
 function variantClass(variant: Variant): string {
   if (variant === "primary") {
-    return "btn-primary border border-cyan bg-cyan text-[#031014] hover:bg-[#62f6ff] hover:shadow-[0_10px_34px_-8px_rgba(0,240,255,0.55)]";
+    return "btn-primary border border-signal bg-signal text-[#031014] hover:bg-[#62f6ff] hover:shadow-[0_10px_34px_-8px_rgba(0,240,255,0.55)]";
   }
   if (variant === "secondary") {
-    return "border border-cyan/55 bg-cyan/[0.03] text-cyan hover:border-cyan hover:bg-cyan/10";
+    return "border border-signal/55 bg-signal/[0.03] text-signal hover:border-signal hover:bg-signal/10";
   }
-  return "border border-border bg-transparent text-foreground hover:border-cyan/60 hover:text-cyan";
+  return "border border-border bg-transparent text-foreground hover:border-signal/60 hover:text-signal";
 }
 
 /** The arrow says where the link goes: another page, further down, or another site. */

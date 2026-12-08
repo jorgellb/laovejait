@@ -144,7 +144,7 @@ export function StillSweep() {
   return (
     <motion.span
       aria-hidden
-      className="dossier-motion-fx pointer-events-none absolute inset-x-3 top-0 h-14 bg-gradient-to-b from-transparent via-cyan/30 to-transparent sm:inset-x-4"
+      className="dossier-motion-fx pointer-events-none absolute inset-x-3 top-0 h-14 bg-gradient-to-b from-transparent via-signal/30 to-transparent sm:inset-x-4"
       initial={{ y: "8%", opacity: 0 }}
       animate={{ y: ["8%", "210%", "560%"], opacity: [0, 0.9, 0] }}
       transition={
@@ -216,7 +216,7 @@ export function CorridorLane() {
   return (
     <motion.span
       aria-hidden
-      className="dossier-motion pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-transparent via-cyan/75 to-transparent"
+      className="dossier-motion pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-transparent via-signal/75 to-transparent"
       initial={{ scaleX: 0 }}
       animate={{ scaleX: 1 }}
       transition={settle(reduce, 0.04, 0.9)}
@@ -236,7 +236,7 @@ export function CorridorSpan({
     <div className="relative grid items-start gap-8 overflow-x-clip lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
       <motion.span
         aria-hidden
-        className="dossier-motion pointer-events-none absolute top-0 left-0 hidden h-px w-full origin-left bg-gradient-to-r from-cyan/70 via-cyan/15 to-transparent lg:block"
+        className="dossier-motion pointer-events-none absolute top-0 left-0 hidden h-px w-full origin-left bg-gradient-to-r from-signal/70 via-signal/15 to-transparent lg:block"
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={view}
@@ -278,7 +278,7 @@ export function SeasonSpine() {
   return (
     <motion.span
       aria-hidden
-      className="dossier-motion pointer-events-none absolute top-[3px] right-[6%] left-[6%] hidden h-px origin-left bg-cyan/45 md:block"
+      className="dossier-motion pointer-events-none absolute top-[3px] right-[6%] left-[6%] hidden h-px origin-left bg-signal/45 md:block"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={view}
@@ -309,7 +309,7 @@ export function SeasonStep({
         className="absolute top-0 left-1/2 hidden -translate-x-1/2 md:block"
       >
         <motion.span
-          className="dossier-motion block size-2 bg-cyan"
+          className="dossier-motion block size-2 bg-signal"
           initial={{ scale: 0 }}
           whileInView={{ scale: 1 }}
           viewport={view}
@@ -318,7 +318,7 @@ export function SeasonStep({
       </span>
       <motion.span
         aria-hidden
-        className="dossier-motion absolute top-0 bottom-0 left-0 w-px origin-top bg-cyan/40 md:hidden"
+        className="dossier-motion absolute top-0 bottom-0 left-0 w-px origin-top bg-signal/40 md:hidden"
         initial={{ scaleY: 0 }}
         whileInView={{ scaleY: 1 }}
         viewport={view}
@@ -334,7 +334,7 @@ export function WatchHand({ count }: { count: number }) {
   return (
     <motion.span
       aria-hidden
-      className="dossier-motion pointer-events-none absolute top-0 bottom-0 left-0 z-10 w-px origin-top bg-cyan"
+      className="dossier-motion pointer-events-none absolute top-0 bottom-0 left-0 z-10 w-px origin-top bg-signal"
       initial={{ scaleY: 0 }}
       whileInView={{ scaleY: 1 }}
       viewport={view}
@@ -369,10 +369,10 @@ export function WatchRow({
       <div className="flex items-center gap-2">
         <span
           aria-hidden
-          className="relative size-4 shrink-0 rounded-full border border-cyan/40"
+          className="relative size-4 shrink-0 rounded-full border border-signal/40"
         >
           <motion.span
-            className="dossier-motion absolute bottom-1/2 left-1/2 h-1.5 w-px bg-cyan"
+            className="dossier-motion absolute bottom-1/2 left-1/2 h-1.5 w-px bg-signal"
             style={{ transformOrigin: "50% 100%" }}
             initial={{ rotate: -68 }}
             whileInView={{ rotate: 0 }}
@@ -439,7 +439,7 @@ export function StackSweep() {
         <motion.span
           key={band.top}
           aria-hidden
-          className="dossier-motion-fx pointer-events-none absolute inset-x-3 h-10 bg-gradient-to-r from-transparent via-cyan/35 to-transparent sm:inset-x-4"
+          className="dossier-motion-fx pointer-events-none absolute inset-x-3 h-10 bg-gradient-to-r from-transparent via-signal/35 to-transparent sm:inset-x-4"
           style={{ top: band.top }}
           initial={{ opacity: 0, scaleX: 0.28, x: "-8%" }}
           animate={
@@ -465,7 +465,7 @@ export function StackSweep() {
       ))}
       <motion.span
         aria-hidden
-        className="dossier-motion pointer-events-none absolute top-3 bottom-3 left-3 w-px origin-top bg-cyan/45 sm:left-4"
+        className="dossier-motion pointer-events-none absolute top-3 bottom-3 left-3 w-px origin-top bg-signal/45 sm:left-4"
         initial={{ scaleY: 0 }}
         animate={{ scaleY: 1 }}
         transition={settle(reduce, 0.12, 0.72)}
@@ -480,7 +480,7 @@ export function StackRail({ count }: { count: number }) {
   return (
     <motion.span
       aria-hidden
-      className="dossier-motion absolute top-0 bottom-0 left-0 w-px origin-top bg-cyan/50"
+      className="dossier-motion absolute top-0 bottom-0 left-0 w-px origin-top bg-signal/50"
       initial={{ scaleY: 0 }}
       whileInView={{ scaleY: 1 }}
       viewport={view}
@@ -496,7 +496,7 @@ export function StackPulse({ count }: { count: number }) {
   return (
     <motion.span
       aria-hidden
-      className="dossier-motion-fx pointer-events-none absolute top-0 left-0 z-[1] size-2 -translate-x-1/2 bg-cyan shadow-[0_0_12px_rgba(0,240,255,0.75)]"
+      className="dossier-motion-fx pointer-events-none absolute top-0 left-0 z-[1] size-2 -translate-x-1/2 bg-signal shadow-[0_0_12px_rgba(0,240,255,0.75)]"
       initial={{ opacity: 0, y: 0, scale: 0.4 }}
       whileInView={
         reduce
@@ -543,7 +543,7 @@ export function StackStep({
     >
       <motion.span
         aria-hidden
-        className={cn("dossier-motion absolute bg-cyan", dotClassName)}
+        className={cn("dossier-motion absolute bg-signal", dotClassName)}
         initial={{ scale: 0 }}
         whileInView={{ scale: 1 }}
         viewport={view}
@@ -567,7 +567,7 @@ export function StackFigureHead({
     <div className="relative flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
       <motion.span
         aria-hidden
-        className="dossier-motion pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-cyan/55"
+        className="dossier-motion pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-signal/55"
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={settle(reduce, 0.2, 0.55)}
@@ -599,22 +599,22 @@ export function StackMediaCorners() {
     {
       id: "nw",
       className:
-        "top-3 left-3 origin-top-left border-t border-l border-cyan/70 sm:top-4 sm:left-4",
+        "top-3 left-3 origin-top-left border-t border-l border-signal/70 sm:top-4 sm:left-4",
     },
     {
       id: "ne",
       className:
-        "top-3 right-3 origin-top-right border-t border-r border-cyan/70 sm:top-4 sm:right-4",
+        "top-3 right-3 origin-top-right border-t border-r border-signal/70 sm:top-4 sm:right-4",
     },
     {
       id: "sw",
       className:
-        "bottom-3 left-3 origin-bottom-left border-b border-l border-violet/50 sm:bottom-4 sm:left-4",
+        "bottom-3 left-3 origin-bottom-left border-b border-l border-spark/50 sm:bottom-4 sm:left-4",
     },
     {
       id: "se",
       className:
-        "right-3 bottom-3 origin-bottom-right border-r border-b border-violet/50 sm:right-4 sm:bottom-4",
+        "right-3 bottom-3 origin-bottom-right border-r border-b border-spark/50 sm:right-4 sm:bottom-4",
     },
   ] as const;
   return (
@@ -652,7 +652,7 @@ export function StackCaptionMeta({ children }: { children: ReactNode }) {
 }
 
 /**
- * Notched CTA frame around AMPLIAR FICHA — assemble + one-shot cyan pulse,
+ * Notched CTA frame around AMPLIAR FICHA — assemble + one-shot signal pulse,
  * hover/focus scale. GPU-friendly transform/opacity only.
  */
 export function StackCtaShell({ children }: { children: ReactNode }) {
@@ -706,7 +706,7 @@ export function StackCtaShell({ children }: { children: ReactNode }) {
           key={rail.id}
           aria-hidden
           className={cn(
-            "dossier-motion pointer-events-none absolute bg-cyan/70",
+            "dossier-motion pointer-events-none absolute bg-signal/70",
             rail.className,
           )}
           initial={{
@@ -723,7 +723,7 @@ export function StackCtaShell({ children }: { children: ReactNode }) {
           key={notch.id}
           aria-hidden
           className={cn(
-            "dossier-motion pointer-events-none absolute h-2.5 w-2.5 border-cyan/80",
+            "dossier-motion pointer-events-none absolute h-2.5 w-2.5 border-signal/80",
             notch.className,
           )}
           initial={{ opacity: 0, scale: 0.35 }}
@@ -812,7 +812,7 @@ export function BaselineRule() {
   return (
     <motion.span
       aria-hidden
-      className="dossier-motion mb-4 block h-px origin-left bg-cyan/65"
+      className="dossier-motion mb-4 block h-px origin-left bg-signal/65"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={view}
@@ -852,7 +852,7 @@ export function TwinPair({ still, map }: { still: ReactNode; map: ReactNode }) {
     <div className="relative grid items-start gap-4 overflow-x-clip lg:grid-cols-2">
       <motion.span
         aria-hidden
-        className="dossier-motion-fx pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-transparent via-cyan/30 to-transparent"
+        className="dossier-motion-fx pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-transparent via-signal/30 to-transparent"
         initial={{ x: "-40%", opacity: 0 }}
         whileInView={{ x: ["-40%", "180%", "920%"], opacity: [0, 0.95, 0] }}
         viewport={view}
@@ -892,22 +892,23 @@ export function TwinPair({ still, map }: { still: ReactNode; map: ReactNode }) {
 const mapCorners = [
   {
     id: "nw",
-    className: "top-2 left-2 origin-top-left border-t border-l border-cyan/70",
+    className:
+      "top-2 left-2 origin-top-left border-t border-l border-signal/70",
   },
   {
     id: "ne",
     className:
-      "top-2 right-2 origin-top-right border-t border-r border-cyan/70",
+      "top-2 right-2 origin-top-right border-t border-r border-signal/70",
   },
   {
     id: "sw",
     className:
-      "bottom-2 left-2 origin-bottom-left border-b border-l border-violet/50",
+      "bottom-2 left-2 origin-bottom-left border-b border-l border-spark/50",
   },
   {
     id: "se",
     className:
-      "right-2 bottom-2 origin-bottom-right border-r border-b border-violet/50",
+      "right-2 bottom-2 origin-bottom-right border-r border-b border-spark/50",
   },
 ] as const;
 
@@ -918,33 +919,33 @@ export function MapLock({ immediate = false }: { immediate?: boolean }) {
     <>
       <motion.span
         aria-hidden
-        className="dossier-motion absolute inset-0 rounded-full border border-cyan/45"
+        className="dossier-motion absolute inset-0 rounded-full border border-signal/45"
         initial={{ scale: 1.7, opacity: 0 }}
         {...played(reduce, play, { scale: 1, opacity: 0.5 }, 0.02, 0.6)}
       />
       <motion.span
         aria-hidden
-        className="dossier-motion absolute inset-1.5 rounded-full border border-cyan/30"
+        className="dossier-motion absolute inset-1.5 rounded-full border border-signal/30"
         initial={{ scale: 1.35, opacity: 0 }}
         {...played(reduce, play, { scale: 1, opacity: 0.4 }, 0.14, 0.48)}
       />
-      <span className="absolute inset-0 rounded-full border border-cyan/35 node-ring" />
+      <span className="absolute inset-0 rounded-full border border-signal/35 node-ring" />
       <motion.span
         aria-hidden
-        className="dossier-motion absolute top-1/2 left-0 h-px w-full origin-center bg-cyan/60"
+        className="dossier-motion absolute top-1/2 left-0 h-px w-full origin-center bg-signal/60"
         initial={{ scaleX: 0 }}
         {...played(reduce, play, { scaleX: 1 }, 0.08, 0.4)}
       />
       <motion.span
         aria-hidden
-        className="dossier-motion absolute top-0 left-1/2 h-full w-px origin-center bg-cyan/60"
+        className="dossier-motion absolute top-0 left-1/2 h-full w-px origin-center bg-signal/60"
         initial={{ scaleY: 0 }}
         {...played(reduce, play, { scaleY: 1 }, 0.08, 0.4)}
       />
       <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
         <motion.span
           aria-hidden
-          className="dossier-motion block size-2.5 bg-cyan shadow-[0_0_16px_rgba(0,240,255,0.85)]"
+          className="dossier-motion block size-2.5 bg-signal shadow-[0_0_16px_rgba(0,240,255,0.85)]"
           initial={{ scale: 0, opacity: 0 }}
           {...played(reduce, play, { scale: 1, opacity: 1 }, 0.18, 0.28)}
         />
@@ -986,21 +987,21 @@ export function BedarSweep() {
     <>
       <motion.span
         aria-hidden
-        className="dossier-motion pointer-events-none absolute top-1/2 left-0 z-[1] h-px w-full origin-left bg-cyan/40"
+        className="dossier-motion pointer-events-none absolute top-1/2 left-0 z-[1] h-px w-full origin-left bg-signal/40"
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={settle(reduce, 0.05, 0.75)}
       />
       <motion.span
         aria-hidden
-        className="dossier-motion pointer-events-none absolute top-0 left-1/2 z-[1] h-full w-px origin-top bg-cyan/40"
+        className="dossier-motion pointer-events-none absolute top-0 left-1/2 z-[1] h-full w-px origin-top bg-signal/40"
         initial={{ scaleY: 0 }}
         animate={{ scaleY: 1 }}
         transition={settle(reduce, 0.05, 0.75)}
       />
       <motion.span
         aria-hidden
-        className="dossier-motion-fx pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-transparent via-cyan/35 to-transparent"
+        className="dossier-motion-fx pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-transparent via-signal/35 to-transparent"
         initial={{ y: "-130%", opacity: 0 }}
         animate={{
           y: ["-130%", "40%", "280%", "480%"],

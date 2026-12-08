@@ -15,7 +15,7 @@ function Frame({
     <svg
       aria-hidden="true"
       viewBox={wide ? "0 0 220 72" : "0 0 180 64"}
-      className={cn("h-14 w-full overflow-visible text-cyan", className)}
+      className={cn("h-14 w-full overflow-visible text-signal", className)}
       fill="none"
     >
       {children}
@@ -43,7 +43,7 @@ export function ServiceScene({ id }: { id: string }) {
           cy="28"
           r="8"
           stroke="currentColor"
-          className="text-violet"
+          className="text-spark"
         />
         <circle cx="166" cy="28" r="6" fill="currentColor" />
         <text

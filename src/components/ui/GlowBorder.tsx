@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Panel surface: a faint top light, a deep shadow and two corner marks
- * (cyan where it starts, violet where it closes).
+ * (the signal colour where it starts, the spark colour where it closes).
  */
 export function GlowBorder({
   children,
@@ -21,11 +21,11 @@ export function GlowBorder({
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-px -left-px h-3 w-3 border-t border-l border-cyan/80"
+        className="pointer-events-none absolute -top-px -left-px h-3 w-3 border-t border-l border-signal/80"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-px -bottom-px h-3 w-3 border-r border-b border-violet/60"
+        className="pointer-events-none absolute -right-px -bottom-px h-3 w-3 border-r border-b border-spark/60"
       />
       {children}
     </div>
