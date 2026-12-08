@@ -81,14 +81,16 @@ describe("panel de parcheo", () => {
     assert.equal(portX(12, 12), 1150);
   });
 
-  it("opts patch-panel motion in", () => {
+  it("opts patch-panel and page-cable motion in", () => {
     const css = readFileSync(join(src, "app/globals.css"), "utf8").replace(
       /\/\*[\s\S]*?\*\//g,
       "",
     );
     const { inside, outside } = splitMotionBlocks(css);
     const motion = (selector: string) =>
-      selector.includes(".pp-") || selector.includes(".label-print");
+      [".pp-", ".label-print", ".page-cable", ".section-jack"].some((name) =>
+        selector.includes(name),
+      );
 
     for (const rule of rules(outside)) {
       assert.ok(
@@ -96,7 +98,14 @@ describe("panel de parcheo", () => {
         `«${rule.selector}» anima fuera de prefers-reduced-motion: no-preference`,
       );
     }
-    for (const needed of [".pp-plug", ".pp-led", ".pp-act", ".label-print"]) {
+    for (const needed of [
+      ".pp-plug",
+      ".pp-led",
+      ".pp-act",
+      ".label-print",
+      ".page-cable",
+      ".section-jack-led",
+    ]) {
       assert.ok(
         rules(inside).some(
           (rule) => rule.selector.includes(needed) && animates.test(rule.body),

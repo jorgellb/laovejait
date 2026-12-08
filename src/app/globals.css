@@ -1262,6 +1262,71 @@ h4 {
     background-color: color-mix(in srgb, var(--rack) 55%, #000);
   }
 
+  /* Latiguillo de la portada: un par naranja baja por el margen izquierdo y
+     pasa por una toma al principio de cada sección. Solo en pantallas
+     anchas, donde hay margen fuera del contenido. */
+  .page-cable,
+  .pp-tail,
+  .section-jack {
+    display: none;
+  }
+
+  @media (min-width: 1400px) {
+    .page-cable {
+      position: absolute;
+      inset-block: 0;
+      left: calc(50% - 640px - 2.25rem);
+      z-index: 1;
+      display: block;
+      width: 3px;
+      translate: -50% 0;
+      transform-origin: top;
+      background-color: var(--pair-orange);
+      box-shadow: 0 0 0 1px var(--rack);
+      pointer-events: none;
+    }
+
+    /* Codo del latiguillo: sale de la oreja izquierda del panel y baja hasta
+       el borde de la portada, donde sigue .page-cable. El tramo vertical
+       cae sobre el mismo eje (60 px a la izquierda del contenido). */
+    .pp-tail {
+      position: absolute;
+      /* La figura tiene 1 px de borde: se cuenta desde su caja de relleno. */
+      top: 45%;
+      right: calc(100% + 1px);
+      bottom: calc(-3.5rem - 2px);
+      display: block;
+      width: calc(3.75rem + 1.5px);
+      border-top: 3px solid var(--pair-orange);
+      border-left: 3px solid var(--pair-orange);
+      border-top-left-radius: 0.75rem;
+      pointer-events: none;
+    }
+
+    .has-page-cable .section-jack {
+      position: absolute;
+      top: 0;
+      left: calc(50% - 640px - 2.25rem);
+      z-index: 2;
+      display: block;
+      width: 0.9rem;
+      height: 0.9rem;
+      translate: -50% 0;
+      border: 1px solid var(--foreground);
+      background-color: var(--rack);
+      pointer-events: none;
+    }
+  }
+
+  .section-jack-led {
+    position: absolute;
+    top: 0.1rem;
+    right: 0.1rem;
+    width: 0.3rem;
+    height: 0.3rem;
+    background-color: var(--led-link);
+  }
+
   .marquee-mask {
     mask-image: linear-gradient(
       90deg,
@@ -1391,6 +1456,12 @@ details.faq[open]::details-content {
   }
 }
 
+@keyframes cable-grow {
+  from {
+    scale: 1 0;
+  }
+}
+
 @keyframes label-print {
   from {
     clip-path: inset(0 100% 0 0);
@@ -1444,6 +1515,27 @@ details.faq[open]::details-content {
       animation-timeline: --stack;
       animation-range: cover calc(17% + var(--i, 0) * 3.5%) cover
         calc(21% + var(--i, 0) * 3.5%);
+    }
+
+    /* El latiguillo crece con el scroll de toda la portada; cada toma se
+       enciende al entrar su sección. */
+    .has-page-cable {
+      view-timeline-name: --cable;
+      view-timeline-axis: block;
+    }
+
+    .page-cable {
+      animation: cable-grow auto linear both;
+      animation-timeline: --cable;
+      /* La punta va de media pantalla al borde inferior y el cable queda
+         completo cuando el final de la portada llega abajo. */
+      animation-range: entry 50% exit 0%;
+    }
+
+    .section-jack-led {
+      animation: port-on auto steps(1, end) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 20%;
     }
 
     .reveal-draw {
@@ -1520,6 +1612,8 @@ details.faq[open]::details-content {
 [data-motion="paused"] .reveal,
 [data-motion="paused"] .reveal-port,
 [data-motion="paused"] .label-print,
+[data-motion="paused"] .page-cable,
+[data-motion="paused"] .section-jack-led,
 [data-motion="paused"] .reveal-draw,
 [data-motion="paused"] .stack-unit,
 [data-motion="paused"] .stack-led,

@@ -43,6 +43,7 @@ function PortFace({ port }: { port: PatchPort }) {
 export function PatchPanel() {
   return (
     <figure className="rack pp relative border border-rack shadow-[0_24px_48px_-30px_rgba(18,20,22,0.7)]">
+      <span aria-hidden="true" className="pp-tail" />
       <div className="flex items-stretch">
         <Ear />
         <div className="min-w-0 flex-1 border-x border-border">

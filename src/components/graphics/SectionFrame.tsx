@@ -35,6 +35,9 @@ export function SectionFrame({
         />
       ) : null}
       <span aria-hidden="true" className="section-seam" />
+      <span aria-hidden="true" className="section-jack">
+        <span className="section-jack-led" />
+      </span>
       <div className="relative px-4 py-24 sm:px-6 lg:py-28">{children}</div>
     </section>
   );
