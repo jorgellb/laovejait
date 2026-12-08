@@ -13,9 +13,11 @@ export const mojacar = {
   metaTitle: "Informático en Mojácar: Wi-Fi y TPV | La Oveja IT",
   metaDescription:
     "Informático en Mojácar para hoteles y restaurantes: Wi-Fi de habitaciones y terraza, TPV separado de invitados y soporte en temporada.",
-  cardBlurb: "Pueblo, playa y picos de ocupación. La red es el canal de servicio.",
+  cardBlurb:
+    "Pueblo, playa y picos de ocupación. La red es el canal de servicio.",
   eyebrow: "COSTA // MOJÁCAR PUEBLO Y PLAYA",
-  heroTitle: "La temporada no perdona un Wi-Fi de invitados mezclado con el TPV.",
+  heroTitle:
+    "La temporada no perdona un Wi-Fi de invitados mezclado con el TPV.",
   heroDescription:
     "Mojácar combina residencias, hoteles y restauración con picos que no perdonan. Medimos cobertura, separamos guest, staff y caja, y solo hablamos de asistentes cuando recepción ya tiene textos que repetir cien veces al día.",
   primaryCta: "Medir cobertura",
@@ -91,20 +93,17 @@ export const mojacar = {
         "A menudo sí. Primero medimos. Reubicar APs, separar invitados y ajustar canales resuelve más casos que una obra. Si el backbone no da, lo diremos con el plano en la mano, no con un pack de «Wi-Fi profesional».",
     },
     {
-      question:
-        "¿El TPV tiene que ir por el mismo router que los huéspedes?",
+      question: "¿El TPV tiene que ir por el mismo router que los huéspedes?",
       answer:
         "No debería. Aunque el operador entregue una sola línea, se puede segmentar. El cobro y las comandas no tienen que compartir colisión con cincuenta móviles de playa.",
     },
     {
-      question:
-        "¿Un asistente de IA sustituye a recepción en temporada?",
+      question: "¿Un asistente de IA sustituye a recepción en temporada?",
       answer:
         "No. Puede responder lo que ya está escrito —horarios, servicios, normas de casa— si esa información está actualizada. Las excepciones siguen siendo humanas. Sin textos de origen, el asistente inventa.",
     },
     {
-      question:
-        "¿Atendéis Mojácar pueblo y la playa o solo uno de los dos?",
+      question: "¿Atendéis Mojácar pueblo y la playa o solo uno de los dos?",
       answer:
         "Los dos núcleos. La radio no se comporta igual en callejón de pueblo que en paseo. Por eso medimos en el sitio; no copiamos un plano de otro municipio.",
     },

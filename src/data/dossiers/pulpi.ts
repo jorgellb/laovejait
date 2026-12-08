@@ -12,9 +12,11 @@ export const pulpi = {
   metaTitle: "Informático en Pulpí: red de nave | La Oveja IT",
   metaDescription:
     "Informático en Pulpí para naves agroalimentarias y logísticas: red de almacén, copias ensayadas y albaranes que llegan al ERP.",
-  cardBlurb: "Turnos, almacén y papel digitalizado a medias. La línea no puede quedar sin red.",
+  cardBlurb:
+    "Turnos, almacén y papel digitalizado a medias. La línea no puede quedar sin red.",
   eyebrow: "NAVE // PULPÍ",
-  heroTitle: "La línea, la báscula y la oficina no pueden compartir un único router.",
+  heroTitle:
+    "La línea, la báscula y la oficina no pueden compartir un único router.",
   heroDescription:
     "Pulpí concentra empresas agroalimentarias y logísticas con turnos y mucho documento a medias. El informático no formatea el PC: evita que almacén y administración se queden sin red a mitad de jornada.",
   primaryCta: "Diagnosticar red de nave",
@@ -95,14 +97,12 @@ export const pulpi = {
         "Sí, cuando hay accesos de campaña o de transportista. Una cuenta de tres meses no recorre el NAS de calidad. Se da de alta, se limita y se da de baja.",
     },
     {
-      question:
-        "¿Monitorizáis la planta como si fuera un centro de datos?",
+      question: "¿Monitorizáis la planta como si fuera un centro de datos?",
       answer:
         "No. Lo mínimo: que el host o el NAS respondan y que alguien se entere. El teatro de un dashboard de 40 métricas no sustituye una copia que se ha restaurado.",
     },
     {
-      question:
-        "¿San Juan de los Terreros entra en esta ficha?",
+      question: "¿San Juan de los Terreros entra en esta ficha?",
       answer:
         "El término de Pulpí se cubre con el mismo equipo. Esta página describe el perfil de nave y almacén. Un negocio de costa se dimensiona como costa, no se le aplica el párrafo de la central hortofrutícola.",
     },

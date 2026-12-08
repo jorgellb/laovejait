@@ -92,14 +92,14 @@ export default function RedesPage() {
 
       <CopyBlock index="01" id="vlans" title="Por qué segmentar">
         <p>
-          Un hotel, un restaurante o una nave mezclan usos que no deberían verse.
-          El invitado no necesita el NAS. El TPV no debería compartir broadcast
-          con un sensor. El IoT no necesita llegar a contabilidad. La VLAN y el
-          cableado son la forma de hacer eso visible y mantenible.
+          Un hotel, un restaurante o una nave mezclan usos que no deberían
+          verse. El invitado no necesita el NAS. El TPV no debería compartir
+          broadcast con un sensor. El IoT no necesita llegar a contabilidad. La
+          VLAN y el cableado son la forma de hacer eso visible y mantenible.
         </p>
         <p>
-          Switching gestionable, roaming y cobertura se dimensionan midiendo,
-          no adivinando. Monitorizamos lo que luego hay que explicar: un AP
+          Switching gestionable, roaming y cobertura se dimensionan midiendo, no
+          adivinando. Monitorizamos lo que luego hay que explicar: un AP
           saturado, una caja que salta de red, un uplink al límite.
         </p>
       </CopyBlock>
@@ -107,12 +107,16 @@ export default function RedesPage() {
       <section className="border-b border-border px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">CASOS</p>
-          <h2 className="mt-3 text-3xl font-semibold">El mismo plano, usos distintos</h2>
+          <h2 className="mt-3 text-3xl font-semibold">
+            El mismo plano, usos distintos
+          </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {cases.map((item) => (
               <TechPanel key={item.title}>
                 <h3 className="text-xl font-semibold">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{item.body}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {item.body}
+                </p>
               </TechPanel>
             ))}
           </div>

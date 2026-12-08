@@ -95,7 +95,8 @@ export const lubrin = {
         "El término. El diseño se recorta al tamaño: un puesto y un NAS no son una central de Pulpí. El mapa señala el núcleo, no cada almacén.",
     },
     {
-      question: "¿Por qué esta ficha se lee como una carta y no como un catálogo?",
+      question:
+        "¿Por qué esta ficha se lee como una carta y no como un catálogo?",
       answer:
         "Porque el riesgo en Lubrín es vender de más. El texto dice qué no se empuja. Un catálogo de servicios genérico volvería a copiar Mojácar o Pulpí.",
     },

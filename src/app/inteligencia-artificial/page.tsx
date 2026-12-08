@@ -78,11 +78,7 @@ export default function InteligenciaArtificialPage() {
         }
       />
 
-      <CopyBlock
-        index="01"
-        id="problema"
-        title="Qué problema resuelve"
-      >
+      <CopyBlock index="01" id="problema" title="Qué problema resuelve">
         <p>
           El cuello de botella no suele ser «faltaba un modelo». Suele ser que
           las tarifas están en un PDF, el procedimiento en la cabeza de una
@@ -105,8 +101,8 @@ export default function InteligenciaArtificialPage() {
           <>
             <p>
               Un RAG recupera fragmentos de vuestra base —manuales, tarifas,
-              catálogos, contratos, procedimientos, fichas técnicas, facturas—
-              y los entrega al modelo como contexto. La respuesta se puede citar.
+              catálogos, contratos, procedimientos, fichas técnicas, facturas— y
+              los entrega al modelo como contexto. La respuesta se puede citar.
               Si la fuente no está, el sistema no debería inventar.
             </p>
             <p>
@@ -139,14 +135,20 @@ export default function InteligenciaArtificialPage() {
         </p>
       </CopyBlock>
 
-      <section id="agentes" className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6">
+      <section
+        id="agentes"
+        className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6"
+      >
         <div className="mx-auto max-w-7xl">
           <p className="font-mono text-sm tracking-[0.2em] text-cyan">04</p>
-          <h2 className="mt-3 text-3xl font-semibold">No solo responder. También ejecutar.</h2>
+          <h2 className="mt-3 text-3xl font-semibold">
+            No solo responder. También ejecutar.
+          </h2>
           <p className="mt-6 max-w-3xl text-muted">
             Un agente clasifica un correo, extrae datos, consulta el ERP y
             propone el siguiente paso. La escritura en el sistema espera a una
-            persona, salvo las acciones que hayáis autorizado de forma explícita.
+            persona, salvo las acciones que hayáis autorizado de forma
+            explícita.
           </p>
           <div className="mt-8">
             <AgentFlowDesktop />
@@ -167,7 +169,11 @@ export default function InteligenciaArtificialPage() {
         </div>
       </section>
 
-      <CopyBlock index="05" id="automatizacion" title="Automatización documental">
+      <CopyBlock
+        index="05"
+        id="automatizacion"
+        title="Automatización documental"
+      >
         <p>
           Facturas, albaranes, pedidos y partes se clasifican y se extraen hacia
           carpetas o campos de gestión. El valor no es «IA de documentos»: es
@@ -178,10 +184,10 @@ export default function InteligenciaArtificialPage() {
 
       <CopyBlock index="06" id="integraciones" title="Integraciones">
         <p>
-          ERP, CRM, correo, SQL y APIs internas son las herramientas del
-          agente. Si el sistema no tiene API, se documenta el límite: no
-          prometemos un conector que no existe. La IA entra en el proceso
-          actual; no pide un universo paralelo.
+          ERP, CRM, correo, SQL y APIs internas son las herramientas del agente.
+          Si el sistema no tiene API, se documenta el límite: no prometemos un
+          conector que no existe. La IA entra en el proceso actual; no pide un
+          universo paralelo.
         </p>
       </CopyBlock>
 
@@ -194,7 +200,10 @@ export default function InteligenciaArtificialPage() {
         </p>
       </CopyBlock>
 
-      <section id="hitl" className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6">
+      <section
+        id="hitl"
+        className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6"
+      >
         <div className="mx-auto max-w-7xl">
           <p className="font-mono text-sm tracking-[0.2em] text-cyan">08</p>
           <h2 className="mt-3 text-3xl font-semibold">Human in the loop</h2>
@@ -245,7 +254,9 @@ export default function InteligenciaArtificialPage() {
             empresa agrícola. Los catorce modelos están en el hub sectorial.
           </p>
           <div className="mt-8">
-            <CyberButton href="/ia-por-sector">Explorar IA por sector</CyberButton>
+            <CyberButton href="/ia-por-sector">
+              Explorar IA por sector
+            </CyberButton>
           </div>
         </div>
       </section>

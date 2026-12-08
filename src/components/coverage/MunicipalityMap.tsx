@@ -3,11 +3,7 @@ import {
   MapCorners,
   MapLock,
 } from "@/components/coverage/dossier-motion";
-import {
-  formatGeoReadout,
-  osmMapUrl,
-  tileWindow,
-} from "@/lib/web-mercator";
+import { formatGeoReadout, osmMapUrl, tileWindow } from "@/lib/web-mercator";
 import type { Municipality } from "@/data/municipalities";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +45,10 @@ export function MunicipalityMap({
           }}
         >
           {tiles.map((tile) => (
-            <div key={`${tile.col}-${tile.row}`} className="relative overflow-hidden">
+            <div
+              key={`${tile.col}-${tile.row}`}
+              className="relative overflow-hidden"
+            >
               {/* Native img: Esri public canvas tiles, no API key. */}
               {/* oxlint-disable-next-line nextjs/no-img-element */}
               <img

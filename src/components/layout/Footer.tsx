@@ -32,13 +32,21 @@ export function Footer() {
           <p className="tech-label">Servicios</p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <Link href="/inteligencia-artificial" scroll className="text-muted hover:text-cyan">
+              <Link
+                href="/inteligencia-artificial"
+                scroll
+                className="text-muted hover:text-cyan"
+              >
                 Inteligencia artificial
               </Link>
             </li>
             {serviceLinks.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} scroll className="text-muted hover:text-cyan">
+                <Link
+                  href={item.href}
+                  scroll
+                  className="text-muted hover:text-cyan"
+                >
                   {item.label.replace(", Wi-Fi y TPV", "")}
                 </Link>
               </li>
@@ -50,7 +58,11 @@ export function Footer() {
           <p className="tech-label">IA por sector</p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <Link href="/ia-por-sector" scroll className="text-muted hover:text-cyan">
+              <Link
+                href="/ia-por-sector"
+                scroll
+                className="text-muted hover:text-cyan"
+              >
                 Todos los modelos
               </Link>
             </li>
@@ -73,13 +85,21 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             {municipalities.map((item) => (
               <li key={item.slug}>
-                <Link href={municipalityHref(item.slug)} scroll className="text-muted hover:text-cyan">
+                <Link
+                  href={municipalityHref(item.slug)}
+                  scroll
+                  className="text-muted hover:text-cyan"
+                >
                   Informático en {item.name}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/cobertura" scroll className="text-cyan hover:underline">
+              <Link
+                href="/cobertura"
+                scroll
+                className="text-cyan hover:underline"
+              >
                 Mapa del Levante Almeriense
               </Link>
             </li>

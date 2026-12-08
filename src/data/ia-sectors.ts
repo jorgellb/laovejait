@@ -230,11 +230,7 @@ export const iaSectors: IaSector[] = [
     riskNotes: [
       "La IA no sustituye el criterio de ingeniería ni valida por sí sola un cambio de diseño.",
     ],
-    related: [
-      "logistica-transporte",
-      "superficies-materiales",
-      "energia",
-    ],
+    related: ["logistica-transporte", "superficies-materiales", "energia"],
     faqs: [
       {
         question: "¿Hace falta cambiar el ERP para empezar?",
@@ -489,10 +485,7 @@ export const iaSectors: IaSector[] = [
       "Resúmenes de parcela",
       "Clasificación de registros de campo",
     ],
-    needsConfirmation: [
-      "Cambios de programa de riego",
-      "Prioridad de cosecha",
-    ],
+    needsConfirmation: ["Cambios de programa de riego", "Prioridad de cosecha"],
     humanControl: [
       "Tratamientos",
       "Decisiones agronómicas",
@@ -903,11 +896,7 @@ export const iaSectors: IaSector[] = [
       "Alertas de rotura",
       "Clasificación de tickets",
     ],
-    needsConfirmation: [
-      "Cambios de precio",
-      "Campañas",
-      "Pedidos a proveedor",
-    ],
+    needsConfirmation: ["Cambios de precio", "Campañas", "Pedidos a proveedor"],
     humanControl: [
       "Relación con el cliente en tienda",
       "Excepciones comerciales",
@@ -922,7 +911,11 @@ export const iaSectors: IaSector[] = [
     ],
     startNotes: DEFAULT_START,
     riskNotes: [],
-    related: ["supermercados", "materiales-construccion", "logistica-transporte"],
+    related: [
+      "supermercados",
+      "materiales-construccion",
+      "logistica-transporte",
+    ],
     faqs: [
       {
         question: "¿Sirve para un comercio pequeño, no solo para una cadena?",
@@ -1609,7 +1602,11 @@ export const iaSectors: IaSector[] = [
       "No se asume que la comercializadora posee red o generación. El lenguaje se adapta al modelo real de empresa.",
       "Algunos esquemas ilustrativos muestran generación o red como contexto visual; no describen el perímetro de un cliente concreto.",
     ],
-    related: ["industria-ingenieria", "agricultura-ecologica", "banca-finanzas"],
+    related: [
+      "industria-ingenieria",
+      "agricultura-ecologica",
+      "banca-finanzas",
+    ],
     faqs: [
       {
         question: "¿El modelo sirve si no operamos red ni generación?",
@@ -1722,11 +1719,7 @@ export const iaSectors: IaSector[] = [
       "Etiquetado de archivo",
       "Clasificación de mensajes",
     ],
-    needsConfirmation: [
-      "Publicación",
-      "Titulares",
-      "Lo que se emite",
-    ],
+    needsConfirmation: ["Publicación", "Titulares", "Lo que se emite"],
     humanControl: [
       "Responsabilidad editorial",
       "Verificación",
@@ -1739,9 +1732,7 @@ export const iaSectors: IaSector[] = [
       "Horas de edición repetitiva",
     ],
     startNotes: DEFAULT_START,
-    riskNotes: [
-      "La responsabilidad editorial permanece humana.",
-    ],
+    riskNotes: ["La responsabilidad editorial permanece humana."],
     related: ["formacion", "retail", "inmobiliario"],
     faqs: [
       {
@@ -1877,9 +1868,7 @@ export const iaSectors: IaSector[] = [
       "Entregas",
     ],
     startNotes: DEFAULT_START,
-    riskNotes: [
-      "No se presenta ninguna marca de superficies como cliente.",
-    ],
+    riskNotes: ["No se presenta ninguna marca de superficies como cliente."],
     related: ["materiales-construccion", "retail", "industria-ingenieria"],
     faqs: [
       {

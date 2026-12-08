@@ -84,14 +84,19 @@ export function SoftItem({
   as?: "div" | "li" | "article";
 }) {
   const reduce = useQuietMotion();
-  const Comp = as === "li" ? motion.li : as === "article" ? motion.article : motion.div;
+  const Comp =
+    as === "li" ? motion.li : as === "article" ? motion.article : motion.div;
   return (
     <Comp
       className={cn("dossier-motion", className)}
       initial={{ opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={view}
-      transition={settle(reduce, index * officeStep[layout] * phaseScale[phase], 0.38)}
+      transition={settle(
+        reduce,
+        index * officeStep[layout] * phaseScale[phase],
+        0.38,
+      )}
     >
       {children}
     </Comp>
@@ -145,7 +150,12 @@ export function StillSweep() {
       transition={
         reduce
           ? { duration: 0 }
-          : { duration: 1.15, delay: 0.32, ease: "easeInOut", times: [0, 0.18, 1] }
+          : {
+              duration: 1.15,
+              delay: 0.32,
+              ease: "easeInOut",
+              times: [0, 0.18, 1],
+            }
       }
     />
   );
@@ -188,7 +198,13 @@ export function CorridorSlide({
     <motion.div
       className={cn("dossier-motion min-w-0", className)}
       initial={{ opacity: 1, x: distance }}
-      {...played(reduce, play, { opacity: 1, x: 0 }, play === "load" ? 0.05 : 0.02, 0.74)}
+      {...played(
+        reduce,
+        play,
+        { opacity: 1, x: 0 },
+        play === "load" ? 0.05 : 0.02,
+        0.74,
+      )}
     >
       {children}
     </motion.div>
@@ -351,7 +367,10 @@ export function WatchRow({
       transition={settle(reduce, delay, 0.36)}
     >
       <div className="flex items-center gap-2">
-        <span aria-hidden className="relative size-4 shrink-0 rounded-full border border-cyan/40">
+        <span
+          aria-hidden
+          className="relative size-4 shrink-0 rounded-full border border-cyan/40"
+        >
           <motion.span
             className="dossier-motion absolute bottom-1/2 left-1/2 h-1.5 w-px bg-cyan"
             style={{ transformOrigin: "50% 100%" }}
@@ -382,9 +401,7 @@ export function StackBlock({
     <motion.div
       className="dossier-motion"
       initial={
-        emphasis
-          ? { opacity: 0, y: 22, scale: 0.985 }
-          : { opacity: 0, y: 14 }
+        emphasis ? { opacity: 0, y: 22, scale: 0.985 } : { opacity: 0, y: 14 }
       }
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={settle(reduce, delay, emphasis ? 0.62 : 0.46)}
@@ -579,10 +596,26 @@ export function StackFigureHead({
 export function StackMediaCorners() {
   const reduce = useQuietMotion();
   const corners = [
-    { id: "nw", className: "top-3 left-3 origin-top-left border-t border-l border-cyan/70 sm:top-4 sm:left-4" },
-    { id: "ne", className: "top-3 right-3 origin-top-right border-t border-r border-cyan/70 sm:top-4 sm:right-4" },
-    { id: "sw", className: "bottom-3 left-3 origin-bottom-left border-b border-l border-violet/50 sm:bottom-4 sm:left-4" },
-    { id: "se", className: "right-3 bottom-3 origin-bottom-right border-r border-b border-violet/50 sm:right-4 sm:bottom-4" },
+    {
+      id: "nw",
+      className:
+        "top-3 left-3 origin-top-left border-t border-l border-cyan/70 sm:top-4 sm:left-4",
+    },
+    {
+      id: "ne",
+      className:
+        "top-3 right-3 origin-top-right border-t border-r border-cyan/70 sm:top-4 sm:right-4",
+    },
+    {
+      id: "sw",
+      className:
+        "bottom-3 left-3 origin-bottom-left border-b border-l border-violet/50 sm:bottom-4 sm:left-4",
+    },
+    {
+      id: "se",
+      className:
+        "right-3 bottom-3 origin-bottom-right border-r border-b border-violet/50 sm:right-4 sm:bottom-4",
+    },
   ] as const;
   return (
     <>
@@ -590,7 +623,10 @@ export function StackMediaCorners() {
         <motion.span
           key={corner.id}
           aria-hidden
-          className={cn("dossier-motion pointer-events-none absolute h-3 w-3", corner.className)}
+          className={cn(
+            "dossier-motion pointer-events-none absolute h-3 w-3",
+            corner.className,
+          )}
           initial={{ opacity: 0, scale: 0.4 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={settle(reduce, 0.34 + index * 0.06, 0.34)}
@@ -622,16 +658,38 @@ export function StackCaptionMeta({ children }: { children: ReactNode }) {
 export function StackCtaShell({ children }: { children: ReactNode }) {
   const reduce = useQuietMotion();
   const rails = [
-    { id: "top", className: "top-0 right-1 left-3 origin-right h-px", delay: 0.62 },
-    { id: "bottom", className: "right-3 bottom-0 left-0 origin-left h-px", delay: 0.7 },
-    { id: "left", className: "top-3 bottom-1 left-0 origin-bottom w-px", delay: 0.66 },
-    { id: "right", className: "top-0 right-0 bottom-3 origin-top w-px", delay: 0.74 },
+    {
+      id: "top",
+      className: "top-0 right-1 left-3 origin-right h-px",
+      delay: 0.62,
+    },
+    {
+      id: "bottom",
+      className: "right-3 bottom-0 left-0 origin-left h-px",
+      delay: 0.7,
+    },
+    {
+      id: "left",
+      className: "top-3 bottom-1 left-0 origin-bottom w-px",
+      delay: 0.66,
+    },
+    {
+      id: "right",
+      className: "top-0 right-0 bottom-3 origin-top w-px",
+      delay: 0.74,
+    },
   ] as const;
   const notches = [
     { id: "nw", className: "top-0 left-0 origin-top-left border-t border-l" },
     { id: "ne", className: "top-0 right-0 origin-top-right border-t border-r" },
-    { id: "sw", className: "bottom-0 left-0 origin-bottom-left border-b border-l" },
-    { id: "se", className: "right-0 bottom-0 origin-bottom-right border-r border-b" },
+    {
+      id: "sw",
+      className: "bottom-0 left-0 origin-bottom-left border-b border-l",
+    },
+    {
+      id: "se",
+      className: "right-0 bottom-0 origin-bottom-right border-r border-b",
+    },
   ] as const;
 
   return (
@@ -651,7 +709,11 @@ export function StackCtaShell({ children }: { children: ReactNode }) {
             "dossier-motion pointer-events-none absolute bg-cyan/70",
             rail.className,
           )}
-          initial={{ scaleX: rail.id === "left" || rail.id === "right" ? 1 : 0, scaleY: rail.id === "left" || rail.id === "right" ? 0 : 1, opacity: 0 }}
+          initial={{
+            scaleX: rail.id === "left" || rail.id === "right" ? 1 : 0,
+            scaleY: rail.id === "left" || rail.id === "right" ? 0 : 1,
+            opacity: 0,
+          }}
           animate={{ scaleX: 1, scaleY: 1, opacity: 1 }}
           transition={settle(reduce, rail.delay, 0.42)}
         />
@@ -676,7 +738,10 @@ export function StackCtaShell({ children }: { children: ReactNode }) {
         animate={
           reduce
             ? { opacity: 0, scale: 1 }
-            : { opacity: [0, 0.85, 0.2, 0.55, 0.1], scale: [0.92, 1.04, 1, 1.02, 1] }
+            : {
+                opacity: [0, 0.85, 0.2, 0.55, 0.1],
+                scale: [0.92, 1.04, 1, 1.02, 1],
+              }
         }
         transition={
           reduce
@@ -721,7 +786,14 @@ export function SplitPane({
       : mode === "part"
         ? { opacity: 0, x: side === "left" ? 40 : -40, y: 0 }
         : { opacity: 0, y: 22, x: 0 };
-  const delay = mode === "rise" ? (side === "left" ? 0.2 : 0.42) : side === "left" ? 0.06 : 0.14;
+  const delay =
+    mode === "rise"
+      ? side === "left"
+        ? 0.2
+        : 0.42
+      : side === "left"
+        ? 0.06
+        : 0.14;
   return (
     <motion.div
       className="dossier-motion min-w-0"
@@ -774,13 +846,7 @@ export function ProfileCard({
   );
 }
 
-export function TwinPair({
-  still,
-  map,
-}: {
-  still: ReactNode;
-  map: ReactNode;
-}) {
+export function TwinPair({ still, map }: { still: ReactNode; map: ReactNode }) {
   const reduce = useQuietMotion();
   return (
     <div className="relative grid items-start gap-4 overflow-x-clip lg:grid-cols-2">
@@ -793,7 +859,12 @@ export function TwinPair({
         transition={
           reduce
             ? { duration: 0 }
-            : { duration: 1.3, delay: 0.12, ease: "easeInOut", times: [0, 0.2, 1] }
+            : {
+                duration: 1.3,
+                delay: 0.12,
+                ease: "easeInOut",
+                times: [0, 0.2, 1],
+              }
         }
       />
       <motion.div
@@ -819,10 +890,25 @@ export function TwinPair({
 }
 
 const mapCorners = [
-  { id: "nw", className: "top-2 left-2 origin-top-left border-t border-l border-cyan/70" },
-  { id: "ne", className: "top-2 right-2 origin-top-right border-t border-r border-cyan/70" },
-  { id: "sw", className: "bottom-2 left-2 origin-bottom-left border-b border-l border-violet/50" },
-  { id: "se", className: "right-2 bottom-2 origin-bottom-right border-r border-b border-violet/50" },
+  {
+    id: "nw",
+    className: "top-2 left-2 origin-top-left border-t border-l border-cyan/70",
+  },
+  {
+    id: "ne",
+    className:
+      "top-2 right-2 origin-top-right border-t border-r border-cyan/70",
+  },
+  {
+    id: "sw",
+    className:
+      "bottom-2 left-2 origin-bottom-left border-b border-l border-violet/50",
+  },
+  {
+    id: "se",
+    className:
+      "right-2 bottom-2 origin-bottom-right border-r border-b border-violet/50",
+  },
 ] as const;
 
 export function MapLock({ immediate = false }: { immediate?: boolean }) {
@@ -876,9 +962,18 @@ export function MapCorners({ immediate = false }: { immediate?: boolean }) {
         <motion.span
           key={corner.id}
           aria-hidden
-          className={cn("dossier-motion pointer-events-none absolute h-3 w-3", corner.className)}
+          className={cn(
+            "dossier-motion pointer-events-none absolute h-3 w-3",
+            corner.className,
+          )}
           initial={{ opacity: 0, scale: 0.55 }}
-          {...played(reduce, play, { opacity: 1, scale: 1 }, 0.04 + index * 0.05, 0.32)}
+          {...played(
+            reduce,
+            play,
+            { opacity: 1, scale: 1 },
+            0.04 + index * 0.05,
+            0.32,
+          )}
         />
       ))}
     </>
@@ -907,11 +1002,19 @@ export function BedarSweep() {
         aria-hidden
         className="dossier-motion-fx pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-transparent via-cyan/35 to-transparent"
         initial={{ y: "-130%", opacity: 0 }}
-        animate={{ y: ["-130%", "40%", "280%", "480%"], opacity: [0, 0.95, 0.95, 0] }}
+        animate={{
+          y: ["-130%", "40%", "280%", "480%"],
+          opacity: [0, 0.95, 0.95, 0],
+        }}
         transition={
           reduce
             ? { duration: 0 }
-            : { duration: 1.4, delay: 0.08, ease: "easeInOut", times: [0, 0.16, 0.72, 1] }
+            : {
+                duration: 1.4,
+                delay: 0.08,
+                ease: "easeInOut",
+                times: [0, 0.16, 0.72, 1],
+              }
         }
       />
     </>

@@ -1,6 +1,14 @@
 import { cn } from "@/lib/utils";
 
-function Grid({ width, height, step = 28 }: { width: number; height: number; step?: number }) {
+function Grid({
+  width,
+  height,
+  step = 28,
+}: {
+  width: number;
+  height: number;
+  step?: number;
+}) {
   const cols = Math.floor(width / step);
   const rows = Math.floor(height / step);
   return (
@@ -18,7 +26,13 @@ function Grid({ width, height, step = 28 }: { width: number; height: number; ste
 function Connector({ d, delay = "0s" }: { d: string; delay?: string }) {
   return (
     <g aria-hidden="true">
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1" opacity="0.22" />
+      <path
+        d={d}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+        opacity="0.22"
+      />
       <path
         d={d}
         fill="none"
@@ -99,8 +113,15 @@ export function DiagramFigure({
   className?: string;
 }) {
   return (
-    <figure className={cn("border border-border bg-background-panel/80 p-3 sm:p-4", className)}>
-      <p className="mb-3 font-mono text-[0.58rem] tracking-[0.18em] text-muted">{title}</p>
+    <figure
+      className={cn(
+        "border border-border bg-background-panel/80 p-3 sm:p-4",
+        className,
+      )}
+    >
+      <p className="mb-3 font-mono text-[0.58rem] tracking-[0.18em] text-muted">
+        {title}
+      </p>
       {children}
       <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>
     </figure>
@@ -152,7 +173,10 @@ export function ServiceMatrix({ className }: { className?: string }) {
   const axes = ["USERS", "SYSTEMS", "NETWORK", "SECURITY", "DATA", "AI"];
   return (
     <svg
-      className={cn("arch-canvas hidden h-auto w-full text-cyan md:block", className)}
+      className={cn(
+        "arch-canvas hidden h-auto w-full text-cyan md:block",
+        className,
+      )}
       viewBox="0 0 640 280"
       role="img"
       aria-labelledby="matrix-title matrix-desc"
@@ -167,10 +191,24 @@ export function ServiceMatrix({ className }: { className?: string }) {
       <Connector d="M 140 48 V 232" delay="0.4s" />
       <Connector d="M 500 48 V 232" delay="0.8s" />
       {axes.map((label, index) => (
-        <Block key={label} x={24 + index * 102} y={118} w={92} h={44} label={label} />
+        <Block
+          key={label}
+          x={24 + index * 102}
+          y={118}
+          w={92}
+          h={44}
+          label={label}
+        />
       ))}
       <Block x={90} y={36} w={120} h={40} label="SOPORTE" sub="PERSONAS" />
-      <Block x={430} y={36} w={120} h={40} label="RAG / LLM" sub="CONOCIMIENTO" />
+      <Block
+        x={430}
+        y={36}
+        w={120}
+        h={40}
+        label="RAG / LLM"
+        sub="CONOCIMIENTO"
+      />
       <Block x={90} y={204} w={120} h={40} label="BACKUP" sub="RECUPERACIÓN" />
       <Block x={430} y={204} w={120} h={40} label="ERP / API" sub="ACCIÓN" />
     </svg>
@@ -211,7 +249,14 @@ export function RagMini({ className }: { className?: string }) {
       <Grid width={640} height={120} step={32} />
       <Connector d="M 30 60 H 610" />
       {steps.map((label, index) => (
-        <Block key={label} x={18 + index * 156} y={38} w={140} h={44} label={label} />
+        <Block
+          key={label}
+          x={18 + index * 156}
+          y={38}
+          w={140}
+          h={44}
+          label={label}
+        />
       ))}
     </svg>
   );
@@ -232,7 +277,15 @@ export function HumanLoop({ className }: { className?: string }) {
       <Grid width={640} height={160} />
       <Connector d="M 40 80 H 600" />
       <Block x={24} y={52} w={140} h={56} label="AI" sub="ADVISE / PREPARE" />
-      <Block x={250} y={44} w={160} h={72} label="APPROVAL GATE" sub="PERSONA" gate />
+      <Block
+        x={250}
+        y={44}
+        w={160}
+        h={72}
+        label="APPROVAL GATE"
+        sub="PERSONA"
+        gate
+      />
       <Block x={476} y={52} w={140} h={56} label="SYSTEM" sub="ERP / API" />
     </svg>
   );
@@ -242,7 +295,10 @@ export function ProcessCycle({ className }: { className?: string }) {
   const steps = ["SCAN", "ARCHITECT", "DEPLOY", "MONITOR", "IMPROVE"];
   return (
     <svg
-      className={cn("arch-canvas hidden h-auto w-full text-cyan md:block", className)}
+      className={cn(
+        "arch-canvas hidden h-auto w-full text-cyan md:block",
+        className,
+      )}
       viewBox="0 0 720 150"
       role="img"
       aria-labelledby="cycle-title cycle-desc"
@@ -256,7 +312,14 @@ export function ProcessCycle({ className }: { className?: string }) {
       <Connector d="M 40 70 H 680" />
       <Connector d="M 650 92 C 650 130 70 130 70 92" delay="0.6s" />
       {steps.map((label, index) => (
-        <Block key={label} x={20 + index * 140} y={48} w={120} h={44} label={label} />
+        <Block
+          key={label}
+          x={20 + index * 140}
+          y={48}
+          w={120}
+          h={44}
+          label={label}
+        />
       ))}
     </svg>
   );
@@ -265,7 +328,10 @@ export function ProcessCycle({ className }: { className?: string }) {
 export function InfraTopology({ className }: { className?: string }) {
   return (
     <svg
-      className={cn("arch-canvas hidden h-auto w-full text-cyan lg:block", className)}
+      className={cn(
+        "arch-canvas hidden h-auto w-full text-cyan lg:block",
+        className,
+      )}
       viewBox="0 0 760 420"
       role="img"
       aria-labelledby="topo-title topo-desc"
@@ -290,7 +356,14 @@ export function InfraTopology({ className }: { className?: string }) {
       <Block x={176} y={300} w={120} h={44} label="NAS" sub="POOLS" />
       <Block x={316} y={300} w={120} h={44} label="BACKUP" sub="OFFSITE" />
       <Block x={456} y={300} w={120} h={44} label="OFFICE" sub="WIFI" />
-      <Block x={596} y={300} w={128} h={44} label="WAREHOUSE" sub="VPN · CLOUD" />
+      <Block
+        x={596}
+        y={300}
+        w={128}
+        h={44}
+        label="WAREHOUSE"
+        sub="VPN · CLOUD"
+      />
     </svg>
   );
 }
@@ -320,8 +393,22 @@ export function DefenceDepth({ className }: { className?: string }) {
       </desc>
       <Grid width={280} height={510} />
       <Connector d="M 80 28 V 470" />
-      <circle cx="80" cy="28" r="4" fill="#00f0ff" className="packet-ok" aria-hidden="true" />
-      <circle cx="200" cy="28" r="4" fill="#f87171" className="packet-block" aria-hidden="true" />
+      <circle
+        cx="80"
+        cy="28"
+        r="4"
+        fill="#00f0ff"
+        className="packet-ok"
+        aria-hidden="true"
+      />
+      <circle
+        cx="200"
+        cy="28"
+        r="4"
+        fill="#f87171"
+        className="packet-block"
+        aria-hidden="true"
+      />
       {layers.map((label, index) => (
         <Block
           key={label}
@@ -340,7 +427,10 @@ export function DefenceDepth({ className }: { className?: string }) {
 export function NetworkVlans({ className }: { className?: string }) {
   return (
     <svg
-      className={cn("arch-canvas hidden h-auto w-full text-cyan lg:block", className)}
+      className={cn(
+        "arch-canvas hidden h-auto w-full text-cyan lg:block",
+        className,
+      )}
       viewBox="0 0 720 340"
       role="img"
       aria-labelledby="vlan-title vlan-desc"
@@ -351,10 +441,34 @@ export function NetworkVlans({ className }: { className?: string }) {
       </desc>
       <Grid width={720} height={340} />
       <Connector d="M 360 28 V 92" />
-      <path d="M 80 170 H 640" fill="none" stroke="currentColor" className="vlan-office" opacity="0.4" />
-      <path d="M 80 214 H 640" fill="none" stroke="currentColor" className="vlan-tpv" opacity="0.4" />
-      <path d="M 80 258 H 640" fill="none" stroke="currentColor" className="vlan-guest" opacity="0.45" />
-      <path d="M 80 302 H 640" fill="none" stroke="currentColor" className="vlan-iot" opacity="0.45" />
+      <path
+        d="M 80 170 H 640"
+        fill="none"
+        stroke="currentColor"
+        className="vlan-office"
+        opacity="0.4"
+      />
+      <path
+        d="M 80 214 H 640"
+        fill="none"
+        stroke="currentColor"
+        className="vlan-tpv"
+        opacity="0.4"
+      />
+      <path
+        d="M 80 258 H 640"
+        fill="none"
+        stroke="currentColor"
+        className="vlan-guest"
+        opacity="0.45"
+      />
+      <path
+        d="M 80 302 H 640"
+        fill="none"
+        stroke="currentColor"
+        className="vlan-iot"
+        opacity="0.45"
+      />
       <Block x={296} y={12} w={128} h={36} label="WAN" />
       <Block x={296} y={80} w={128} h={40} label="FIREWALL" gate />
       <Block x={280} y={140} w={160} h={36} label="CORE" />
@@ -371,10 +485,20 @@ export function NetworkVlans({ className }: { className?: string }) {
 }
 
 export function IncidentPipeline({ className }: { className?: string }) {
-  const steps = ["DETECT", "TRIAGE", "DIAGNOSE", "RESOLVE", "DOCUMENT", "PREVENT"];
+  const steps = [
+    "DETECT",
+    "TRIAGE",
+    "DIAGNOSE",
+    "RESOLVE",
+    "DOCUMENT",
+    "PREVENT",
+  ];
   return (
     <svg
-      className={cn("arch-canvas hidden h-auto w-full text-cyan md:block", className)}
+      className={cn(
+        "arch-canvas hidden h-auto w-full text-cyan md:block",
+        className,
+      )}
       viewBox="0 0 720 130"
       role="img"
       aria-labelledby="incident-title incident-desc"
@@ -386,7 +510,14 @@ export function IncidentPipeline({ className }: { className?: string }) {
       <Grid width={720} height={130} />
       <Connector d="M 20 65 H 700" />
       {steps.map((label, index) => (
-        <Block key={label} x={16 + index * 118} y={44} w={108} h={42} label={label} />
+        <Block
+          key={label}
+          x={16 + index * 118}
+          y={44}
+          w={108}
+          h={42}
+          label={label}
+        />
       ))}
     </svg>
   );
@@ -405,7 +536,10 @@ export function AgentFlowDesktop({ className }: { className?: string }) {
   ];
   return (
     <svg
-      className={cn("arch-canvas hidden h-auto w-full text-cyan lg:block", className)}
+      className={cn(
+        "arch-canvas hidden h-auto w-full text-cyan lg:block",
+        className,
+      )}
       viewBox="0 0 760 140"
       role="img"
       aria-labelledby="agent-title agent-desc"

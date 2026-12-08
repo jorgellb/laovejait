@@ -1,6 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { isGonePath, normalizePath, redirectDestination } from "./legacy-routes.ts";
+import {
+  isGonePath,
+  normalizePath,
+  redirectDestination,
+} from "./legacy-routes.ts";
 
 describe("legacy routes", () => {
   it("does not treat current municipal landings as gone", () => {

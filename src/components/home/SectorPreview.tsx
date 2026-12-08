@@ -3,7 +3,11 @@ import Link from "next/link";
 import { SectionFrame } from "@/components/graphics/SectionFrame";
 import { CyberButton } from "@/components/ui/CyberButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { conceptualCaption, getIaSector, iaSectorPath } from "@/data/ia-sectors";
+import {
+  conceptualCaption,
+  getIaSector,
+  iaSectorPath,
+} from "@/data/ia-sectors";
 import { hubPreviewSectors } from "@/data/site-nav";
 
 export function SectorPreview() {
@@ -41,7 +45,9 @@ export function SectorPreview() {
                 <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
                   {String(sector.hubOrder).padStart(2, "0")}
                 </p>
-                <h3 className="mt-3 text-xl font-semibold">{sector.shortName}</h3>
+                <h3 className="mt-3 text-xl font-semibold">
+                  {sector.shortName}
+                </h3>
                 <p className="mt-2 text-sm text-muted">{sector.hubPhrase}</p>
               </div>
             </Link>
@@ -49,7 +55,9 @@ export function SectorPreview() {
         </div>
         <p className="mt-4 text-xs text-muted">{conceptualCaption}</p>
         <div className="mt-8">
-          <CyberButton href="/ia-por-sector">Explorar los 14 modelos →</CyberButton>
+          <CyberButton href="/ia-por-sector">
+            Explorar los 14 modelos →
+          </CyberButton>
         </div>
       </div>
     </SectionFrame>

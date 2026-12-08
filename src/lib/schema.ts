@@ -4,15 +4,8 @@ import {
   type SectorCollaboration,
 } from "@/data/collaborations";
 import type { FaqItem } from "@/data/faqs";
-import {
-  getIaSectors,
-  iaSectorPath,
-  type IaSector,
-} from "@/data/ia-sectors";
-import {
-  municipalities,
-  type Municipality,
-} from "@/data/municipalities";
+import { getIaSectors, iaSectorPath, type IaSector } from "@/data/ia-sectors";
+import { municipalities, type Municipality } from "@/data/municipalities";
 import { offerCatalog } from "@/data/services";
 
 type JsonObject = Record<string, unknown>;
@@ -73,8 +66,8 @@ function areaServedNodes(): JsonObject[] {
   ];
 }
 function sameAs(): string[] {
-  return Object.values(companyConfig.social).filter(
-    (value): value is string => Boolean(value),
+  return Object.values(companyConfig.social).filter((value): value is string =>
+    Boolean(value),
   );
 }
 
@@ -244,7 +237,9 @@ function collaborationNodes(item: SectorCollaboration): JsonObject[] {
   ];
 }
 
-export function municipalityServiceNode(municipality: Municipality): JsonObject {
+export function municipalityServiceNode(
+  municipality: Municipality,
+): JsonObject {
   const path = `/servicios-informaticos/${municipality.slug}`;
   const image = municipality.image
     ? `${siteUrl}${municipality.image.src}`

@@ -38,7 +38,10 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
           <Breadcrumbs
             items={[
               { name: "Inicio", href: "/" },
-              { name: "Inteligencia Artificial", href: "/inteligencia-artificial" },
+              {
+                name: "Inteligencia Artificial",
+                href: "/inteligencia-artificial",
+              },
               { name: "IA por sector", href: "/ia-por-sector" },
               { name: sector.name },
             ]}
@@ -56,7 +59,10 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
               href={`#${collaboration.id}`}
               className="mt-6 inline-flex max-w-full items-center gap-3 border border-violet/40 bg-violet-dim px-3 py-2 font-mono text-[0.62rem] tracking-[0.16em] text-foreground uppercase transition-colors duration-200 hover:border-violet hover:text-cyan"
             >
-              <span aria-hidden="true" className="pulse-dot size-1.5 shrink-0 bg-violet" />
+              <span
+                aria-hidden="true"
+                className="pulse-dot size-1.5 shrink-0 bg-violet"
+              />
               <span>
                 Colaboración real: {collaboration.product.name}
                 <span className="text-muted"> · {collaboration.scope}</span>
@@ -106,7 +112,9 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
           <div className="grid gap-6">
             <TechPanel>
               <p className="tech-label">DATOS QUE YA EXISTEN</p>
-              <h2 className="mt-3 text-2xl font-semibold">Fuentes reales del proceso</h2>
+              <h2 className="mt-3 text-2xl font-semibold">
+                Fuentes reales del proceso
+              </h2>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {sector.dataSources.map((item) => (
                   <li
@@ -150,7 +158,10 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
           </h2>
           <ul className="mt-8 grid gap-3 md:grid-cols-2">
             {sector.aiLayer.map((item, index) => (
-              <li key={item} className="border border-border bg-background-panel/70 px-4 py-4">
+              <li
+                key={item}
+                className="border border-border bg-background-panel/70 px-4 py-4"
+              >
                 <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
                   {String(index + 1).padStart(2, "0")}
                 </p>
@@ -191,12 +202,17 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
           </h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {sector.solutions.map((item, index) => (
-              <li key={item.title} className="border border-border bg-background-panel/80 p-5">
+              <li
+                key={item.title}
+                className="border border-border bg-background-panel/80 p-5"
+              >
                 <p className="font-mono text-[0.62rem] tracking-[0.16em] text-cyan">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{item.body}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {item.body}
+                </p>
               </li>
             ))}
           </ul>
@@ -256,9 +272,8 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
         ) : null}
         <p className="mx-auto mt-6 max-w-7xl text-sm text-muted">
           La arquitectura se diseña teniendo en cuenta control de acceso,
-          permisos, registro de uso, separación de datos y aprobación humana.
-          No afirmamos certificaciones genéricas ni un nivel de seguridad
-          absoluto.
+          permisos, registro de uso, separación de datos y aprobación humana. No
+          afirmamos certificaciones genéricas ni un nivel de seguridad absoluto.
         </p>
       </section>
 
@@ -271,7 +286,10 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
             </h2>
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
               {sector.kpis.map((item) => (
-                <li key={item} className="border border-border px-4 py-3 text-sm text-muted">
+                <li
+                  key={item}
+                  className="border border-border px-4 py-3 text-sm text-muted"
+                >
                   {item}
                 </li>
               ))}
@@ -282,7 +300,10 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
             <h2 className="mt-3 text-2xl font-semibold">Un piloto acotado</h2>
             <ol className="mt-6 space-y-3">
               {sector.startNotes.map((item, index) => (
-                <li key={item} className="flex gap-3 text-sm text-muted sm:text-base">
+                <li
+                  key={item}
+                  className="flex gap-3 text-sm text-muted sm:text-base"
+                >
                   <span className="font-mono text-[0.62rem] text-cyan">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -303,7 +324,9 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
       <section className="border-b border-border px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">MODELOS RELACIONADOS</p>
-          <h2 className="mt-3 text-2xl font-semibold">Otros procesos cercanos</h2>
+          <h2 className="mt-3 text-2xl font-semibold">
+            Otros procesos cercanos
+          </h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {related.map((item) => (
               <li key={item.slug}>
@@ -333,7 +356,8 @@ export function SectorDetail({ sector }: { sector: IaSector }) {
           <p className="mt-5 max-w-3xl text-muted">
             Cuéntanos qué tarea consume tiempo, dónde se producen errores o qué
             información cuesta encontrar. Revisaremos el proceso, los datos
-            disponibles y los sistemas implicados antes de proponer una arquitectura.
+            disponibles y los sistemas implicados antes de proponer una
+            arquitectura.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <CyberButton href={finalContact}>Analizar este proceso</CyberButton>

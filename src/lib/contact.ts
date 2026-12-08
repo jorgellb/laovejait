@@ -95,7 +95,9 @@ export function validateContactPayload(
   };
 }
 
-export async function deliverContact(payload: ContactPayload): Promise<ContactResult> {
+export async function deliverContact(
+  payload: ContactPayload,
+): Promise<ContactResult> {
   const validated = validateContactPayload(payload);
   if (!validated.ok) return validated;
   if ("delivery" in validated) return { ok: true, delivery: "logged" };

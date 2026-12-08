@@ -28,12 +28,10 @@ export default function PrivacyPage() {
         <li>NIF: {companyConfig.taxId}</li>
         <li>Domicilio: {formatPostalAddress()}</li>
         <li>
-          Correo:{" "}
-          <a href={mailHref()}>{companyConfig.email}</a>
+          Correo: <a href={mailHref()}>{companyConfig.email}</a>
         </li>
         <li>
-          Teléfono:{" "}
-          <a href={phoneHref()}>{companyConfig.phone}</a>
+          Teléfono: <a href={phoneHref()}>{companyConfig.phone}</a>
         </li>
       </ul>
 
@@ -79,25 +77,23 @@ export default function PrivacyPage() {
       <p>
         El tratamiento se basa en la aplicación de medidas precontractuales a
         petición del interesado y, cuando el usuario marca la casilla del
-        formulario, en el consentimiento. El teléfono y el correo son
-        necesarios para responder: si no se facilitan, no se puede tramitar la
-        solicitud.
+        formulario, en el consentimiento. El teléfono y el correo son necesarios
+        para responder: si no se facilitan, no se puede tramitar la solicitud.
       </p>
 
       <h2>6. Conservación</h2>
       <p>
         Los datos de una solicitud no convertida en encargo se conservan el
         tiempo estrictamente necesario para gestionarla y atender posibles
-        aclaraciones, y el que impongan las obligaciones legales aplicables.
-        Si nace una relación de prestación de servicios, el plazo se regirá
-        por el contrato y por las obligaciones contables y fiscales
-        correspondientes.
+        aclaraciones, y el que impongan las obligaciones legales aplicables. Si
+        nace una relación de prestación de servicios, el plazo se regirá por el
+        contrato y por las obligaciones contables y fiscales correspondientes.
       </p>
 
       <h2>7. Destinatarios y proveedores técnicos</h2>
       <p>
-        Los datos no se ceden a terceros para su uso comercial. Pueden acceder
-        a ellos proveedores que actúan como encargados del tratamiento en la
+        Los datos no se ceden a terceros para su uso comercial. Pueden acceder a
+        ellos proveedores que actúan como encargados del tratamiento en la
         medida estrictamente necesaria para operar el sitio y el correo:
       </p>
       <ul>
@@ -111,26 +107,25 @@ export default function PrivacyPage() {
       </ul>
       <p>
         Este sitio no incorpora Google Analytics, Google Maps, píxeles
-        publicitarios, chatbots de terceros, reCAPTCHA, Turnstile ni herramientas
-        de grabación de sesión.
+        publicitarios, chatbots de terceros, reCAPTCHA, Turnstile ni
+        herramientas de grabación de sesión.
       </p>
 
       <h2>8. Transferencias internacionales</h2>
       <p>
         Vercel y Resend pueden tratar datos en servidores situados fuera del
         Espacio Económico Europeo. En ese caso, el tratamiento se sujeta a las
-        garantías previstas en la normativa de protección de datos (por
-        ejemplo, cláusulas contractuales tipo u otras medidas reconocidas).
+        garantías previstas en la normativa de protección de datos (por ejemplo,
+        cláusulas contractuales tipo u otras medidas reconocidas).
       </p>
 
       <h2>9. Servicios de inteligencia artificial</h2>
       <p>
         La arquitectura, la ubicación del procesamiento y los proveedores
-        utilizados en un proyecto de inteligencia artificial se determinarán
-        en función del proyecto y de los requisitos técnicos y de privacidad
-        acordados con el cliente. Esta web no afirma que todos los datos de
-        un proyecto permanezcan siempre en local ni que nunca se envíen a
-        terceros.
+        utilizados en un proyecto de inteligencia artificial se determinarán en
+        función del proyecto y de los requisitos técnicos y de privacidad
+        acordados con el cliente. Esta web no afirma que todos los datos de un
+        proyecto permanezcan siempre en local ni que nunca se envíen a terceros.
       </p>
 
       <h2>10. Derechos</h2>
@@ -142,7 +137,9 @@ export default function PrivacyPage() {
         <li>oposición;</li>
         <li>limitación del tratamiento;</li>
         <li>portabilidad, cuando proceda;</li>
-        <li>retirada del consentimiento, cuando el tratamiento se base en él.</li>
+        <li>
+          retirada del consentimiento, cuando el tratamiento se base en él.
+        </li>
       </ul>
       <p>
         Para ejercerlos, puede escribir a{" "}
@@ -152,10 +149,10 @@ export default function PrivacyPage() {
 
       <h2>11. Seguridad</h2>
       <p>
-        Se aplican medidas técnicas y organizativas razonables para proteger
-        los datos (conexión cifrada al sitio, acceso restringido al correo de
-        contacto y validación del formulario). Ningún sistema es
-        completamente invulnerable.
+        Se aplican medidas técnicas y organizativas razonables para proteger los
+        datos (conexión cifrada al sitio, acceso restringido al correo de
+        contacto y validación del formulario). Ningún sistema es completamente
+        invulnerable.
       </p>
 
       <h2>12. Menores</h2>
@@ -173,8 +170,8 @@ export default function PrivacyPage() {
 
       <h2>14. Cambios</h2>
       <p>
-        Esta política puede actualizarse si cambia el sitio, los proveedores
-        o la normativa. La versión vigente es la publicada en esta página.
+        Esta política puede actualizarse si cambia el sitio, los proveedores o
+        la normativa. La versión vigente es la publicada en esta página.
       </p>
     </LegalDocument>
   );

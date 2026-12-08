@@ -12,7 +12,8 @@ export const turre = {
   metaTitle: "Informático en Turre: alquiler y oficios | La Oveja IT",
   metaDescription:
     "Informático en Turre para apartamentos, talleres y despachos: red de huésped separada, facturación con copia y sin el pack de un hotel de costa.",
-  cardBlurb: "Campo, residencial y desbordamiento turístico. Tres oficios, no un pack.",
+  cardBlurb:
+    "Campo, residencial y desbordamiento turístico. Tres oficios, no un pack.",
   eyebrow: "TRES PERFILES // TURRE",
   heroTitle: "Apartamento, taller y despacho no se cablean con el mismo pack.",
   heroDescription:
@@ -23,8 +24,7 @@ export const turre = {
   figureLabel: "STILL // INTERIOR CERCANO",
   figureCaption:
     "Ilustración de un municipio interior con alquiler y oficios en Turre. No es un apartamento turístico concreto.",
-  figureAlt:
-    "Ilustración de red de huéspedes y puesto de gestión en Turre.",
+  figureAlt: "Ilustración de red de huéspedes y puesto de gestión en Turre.",
   mapLabel: "NÚCLEO DE TURRE",
   mapHud: "CAMPO + RESIDENCIAL",
   mapCaption:
@@ -90,20 +90,17 @@ export const turre = {
         "Red de invitados separada de la de gestión, copias de reservas y facturas, y puestos que se puedan restaurar. Cámaras, domótica y asistentes solo si ya hay un canal claro. Empezar por Wi-Fi y backup evita el susto de temporada.",
     },
     {
-      question:
-        "¿Montáis la misma red que en un hotel de Mojácar?",
+      question: "¿Montáis la misma red que en un hotel de Mojácar?",
       answer:
         "No. Un hotel arrastra habitaciones, recepción y pico de occupancy. Un conjunto de apartamentos en Turre suele ser más pequeño y más casero en el cableado. Se dimensiona; no se clona el plano.",
     },
     {
-      question:
-        "¿Un autónomo de Turre necesita VLAN de libro?",
+      question: "¿Un autónomo de Turre necesita VLAN de libro?",
       answer:
         "Casi nunca. Necesita no mezclar al huésped con el PC de facturas y una copia que exista. La VLAN llega si hay tres tráficos de verdad, no como adorno.",
     },
     {
-      question:
-        "¿Hacéis la web o el channel manager del alquiler?",
+      question: "¿Hacéis la web o el channel manager del alquiler?",
       answer:
         "No es el núcleo de este servicio. Ordenamos la red y las copias sobre las que esas herramientas corren. Si el problema es el anuncio, no es esta ficha.",
     },

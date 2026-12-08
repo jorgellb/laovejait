@@ -1,10 +1,7 @@
 import { notFound } from "next/navigation";
 import { MunicipalityTemplate } from "@/components/coverage/MunicipalityTemplate";
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  getMunicipality,
-  municipalities,
-} from "@/data/municipalities";
+import { getMunicipality, municipalities } from "@/data/municipalities";
 import { municipalityMetadata } from "@/lib/metadata";
 import { municipalityGraph } from "@/lib/schema";
 
@@ -18,9 +15,7 @@ export function generateStaticParams() {
   return municipalities.map((item) => ({ municipio: item.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: MunicipalityPageProps) {
+export async function generateMetadata({ params }: MunicipalityPageProps) {
   const { municipio } = await params;
   const data = getMunicipality(municipio);
   if (!data) return {};

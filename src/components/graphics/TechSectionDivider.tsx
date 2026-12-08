@@ -14,12 +14,19 @@ export function TechSectionDivider({
   return (
     <div
       aria-hidden="true"
-      className={cn("relative flex h-6 w-full items-center text-cyan/70", className)}
+      className={cn(
+        "relative flex h-6 w-full items-center text-cyan/70",
+        className,
+      )}
     >
       {variant === "GRID_FADE" ? (
         <span className="block h-px w-full bg-gradient-to-r from-transparent via-cyan/25 to-transparent" />
       ) : (
-        <svg className="h-6 w-full" viewBox="0 0 1200 24" preserveAspectRatio="none">
+        <svg
+          className="h-6 w-full"
+          viewBox="0 0 1200 24"
+          preserveAspectRatio="none"
+        >
           {variant === "NETWORK" ? (
             <>
               <path
@@ -30,7 +37,14 @@ export function TechSectionDivider({
                 opacity="0.35"
               />
               {[80, 260, 520, 780, 1040].map((x) => (
-                <circle key={x} cx={x} cy="12" r="2.2" fill="currentColor" opacity="0.7" />
+                <circle
+                  key={x}
+                  cx={x}
+                  cy="12"
+                  r="2.2"
+                  fill="currentColor"
+                  opacity="0.7"
+                />
               ))}
             </>
           ) : variant === "SIGNAL" ? (

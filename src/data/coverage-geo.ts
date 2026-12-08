@@ -3,7 +3,13 @@ export const coverageViewBox = { width: 520, height: 500 } as const;
 export const coverageNodes = [
   { slug: "pulpi", x: 424, y: 78, anchor: "end" as const, dy: -12 },
   { slug: "huercal-overa", x: 228, y: 88, anchor: "start" as const, dy: -12 },
-  { slug: "cuevas-del-almanzora", x: 292, y: 168, anchor: "start" as const, dy: -12 },
+  {
+    slug: "cuevas-del-almanzora",
+    x: 292,
+    y: 168,
+    anchor: "start" as const,
+    dy: -12,
+  },
   { slug: "vera", x: 318, y: 222, anchor: "start" as const, dy: -8 },
   { slug: "antas", x: 236, y: 224, anchor: "end" as const, dy: -8 },
   { slug: "garrucha", x: 360, y: 278, anchor: "start" as const, dy: -8 },

@@ -42,7 +42,8 @@ export function IsoCore() {
       }}
       onMouseLeave={() => {
         cancelFrame();
-        if (tiltRef.current) tiltRef.current.style.transform = RESTING_TRANSFORM;
+        if (tiltRef.current)
+          tiltRef.current.style.transform = RESTING_TRANSFORM;
       }}
     >
       <span className="pointer-events-none absolute top-0 left-0 h-4 w-4 border-t border-l border-cyan/70" />
@@ -72,7 +73,13 @@ export function IsoCore() {
               <line key={`gv-${i}`} x1={70 * i} y1="12" x2={70 * i} y2="528" />
             ))}
             {Array.from({ length: 7 }, (_, i) => (
-              <line key={`gh-${i}`} x1="16" y1={70 * i + 16} x2="544" y2={70 * i + 16} />
+              <line
+                key={`gh-${i}`}
+                x1="16"
+                y1={70 * i + 16}
+                x2="544"
+                y2={70 * i + 16}
+              />
             ))}
           </g>
           <circle cx="280" cy="258" r="92" fill="rgba(0,240,255,0.05)" />

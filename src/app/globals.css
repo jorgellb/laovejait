@@ -52,7 +52,11 @@ body::before {
   inset: 0;
   z-index: -1;
   background-image:
-    radial-gradient(circle at 12% -10%, rgba(0, 240, 255, 0.08), transparent 42%),
+    radial-gradient(
+      circle at 12% -10%,
+      rgba(0, 240, 255, 0.08),
+      transparent 42%
+    ),
     radial-gradient(circle at 88% 8%, rgba(191, 0, 255, 0.07), transparent 36%),
     linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
@@ -183,25 +187,45 @@ body::before {
 
 .section-veil-cyan {
   background:
-    radial-gradient(ellipse 70% 50% at 8% 0%, rgba(0, 240, 255, 0.07), transparent 58%),
+    radial-gradient(
+      ellipse 70% 50% at 8% 0%,
+      rgba(0, 240, 255, 0.07),
+      transparent 58%
+    ),
     linear-gradient(180deg, transparent, rgba(5, 9, 20, 0.35));
 }
 
 .section-veil-violet {
   background:
-    radial-gradient(ellipse 60% 46% at 92% 12%, rgba(191, 0, 255, 0.08), transparent 52%),
+    radial-gradient(
+      ellipse 60% 46% at 92% 12%,
+      rgba(191, 0, 255, 0.08),
+      transparent 52%
+    ),
     linear-gradient(180deg, transparent, rgba(5, 9, 20, 0.35));
 }
 
 .section-veil-neutral {
   background:
-    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(0, 240, 255, 0.035), transparent 62%),
-    radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.08) 1px, transparent 0);
-  background-size: auto, 18px 18px;
+    radial-gradient(
+      ellipse 55% 40% at 50% 100%,
+      rgba(0, 240, 255, 0.035),
+      transparent 62%
+    ),
+    radial-gradient(
+      circle at 1px 1px,
+      rgba(148, 163, 184, 0.08) 1px,
+      transparent 0
+    );
+  background-size:
+    auto,
+    18px 18px;
 }
 
 .infra-core {
-  transition: box-shadow 0.45s ease, border-color 0.45s ease;
+  transition:
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
 }
 
 @media (hover: hover) {
@@ -220,7 +244,9 @@ body::before {
 
 .service-scene {
   opacity: 0.78;
-  transition: opacity 0.3s ease, filter 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    filter 0.3s ease;
 }
 
 /* El barrido vive en un pseudo-elemento que se desplaza con transform
@@ -312,10 +338,18 @@ body::before {
   }
 }
 
-.vlan-office { stroke: #00f0ff; }
-.vlan-tpv { stroke: #bf00ff; }
-.vlan-guest { stroke: #94a3b8; }
-.vlan-iot { stroke: #67e8f9; }
+.vlan-office {
+  stroke: #00f0ff;
+}
+.vlan-tpv {
+  stroke: #bf00ff;
+}
+.vlan-guest {
+  stroke: #94a3b8;
+}
+.vlan-iot {
+  stroke: #67e8f9;
+}
 
 /* Los círculos parten de su cx/cy (inicio del conector); en SVG los px
    de transform son unidades de usuario: 442 = 470 - 28, 122 = 150 - 28. */
@@ -328,15 +362,31 @@ body::before {
 }
 
 @keyframes packet-run {
-  from { transform: translateY(0); }
-  to { transform: translateY(442px); }
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(442px);
+  }
 }
 
 @keyframes packet-block {
-  0% { transform: translateY(0); opacity: 1; }
-  70% { transform: translateY(122px); opacity: 1; }
-  85% { transform: translateY(122px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(122px);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(122px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
 }
 
 @keyframes data-flow-slow {
@@ -435,7 +485,9 @@ body::before {
     background:
       linear-gradient(180deg, rgba(0, 240, 255, 0.05), transparent 42%),
       var(--background-panel);
-    box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.18), 0 18px 40px rgba(0, 0, 0, 0.35);
+    box-shadow:
+      0 0 0 1px rgba(0, 240, 255, 0.18),
+      0 18px 40px rgba(0, 0, 0, 0.35);
   }
 
   .scene-status {
@@ -558,62 +610,143 @@ body::before {
 }
 
 @keyframes vd-packet {
-  from { stroke-dashoffset: 10; }
-  to { stroke-dashoffset: -106; }
+  from {
+    stroke-dashoffset: 10;
+  }
+  to {
+    stroke-dashoffset: -106;
+  }
 }
 
 @keyframes vd-uplink {
-  0%, 52% { opacity: 1; }
-  58%, 92% { opacity: 0.12; }
-  98%, 100% { opacity: 1; }
+  0%,
+  52% {
+    opacity: 1;
+  }
+  58%,
+  92% {
+    opacity: 0.12;
+  }
+  98%,
+  100% {
+    opacity: 1;
+  }
 }
 
 @keyframes vd-online {
-  0%, 52% { opacity: 1; }
-  56%, 94% { opacity: 0; }
-  98%, 100% { opacity: 1; }
+  0%,
+  52% {
+    opacity: 1;
+  }
+  56%,
+  94% {
+    opacity: 0;
+  }
+  98%,
+  100% {
+    opacity: 1;
+  }
 }
 
 @keyframes vd-offline {
-  0%, 54% { opacity: 0; }
-  58%, 92% { opacity: 1; }
-  96%, 100% { opacity: 0; }
+  0%,
+  54% {
+    opacity: 0;
+  }
+  58%,
+  92% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes vd-journal {
-  0% { transform: scaleX(0); opacity: 0.85; }
-  16%, 78% { transform: scaleX(1); opacity: 0.85; }
-  90%, 100% { transform: scaleX(1); opacity: 0; }
+  0% {
+    transform: scaleX(0);
+    opacity: 0.85;
+  }
+  16%,
+  78% {
+    transform: scaleX(1);
+    opacity: 0.85;
+  }
+  90%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
 }
 
 @keyframes vd-saved {
-  0%, 36% { opacity: 0; }
-  42%, 76% { opacity: 1; }
-  86%, 100% { opacity: 0; }
+  0%,
+  36% {
+    opacity: 0;
+  }
+  42%,
+  76% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes vd-check {
-  0% { opacity: 0.18; }
-  10%, 80% { opacity: 1; }
-  92%, 100% { opacity: 0.18; }
+  0% {
+    opacity: 0.18;
+  }
+  10%,
+  80% {
+    opacity: 1;
+  }
+  92%,
+  100% {
+    opacity: 0.18;
+  }
 }
 
 @keyframes vd-flash {
-  0%, 86%, 100% { opacity: 0.55; }
-  88% { opacity: 1; }
-  89% { opacity: 0.2; }
-  90% { opacity: 1; }
-  92% { opacity: 0.55; }
+  0%,
+  86%,
+  100% {
+    opacity: 0.55;
+  }
+  88% {
+    opacity: 1;
+  }
+  89% {
+    opacity: 0.2;
+  }
+  90% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.55;
+  }
 }
 
 @keyframes vd-draw {
-  from { stroke-dashoffset: 100; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes vd-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* MotionGate pausa las animaciones de una sección fuera de pantalla. Las

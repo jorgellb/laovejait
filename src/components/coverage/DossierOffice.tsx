@@ -4,7 +4,11 @@ import {
   StackRail,
 } from "@/components/coverage/dossier-motion";
 import { TechPanel } from "@/components/ui/GlowBorder";
-import type { Municipality, MunicipalityLayout, OfficeTask } from "@/data/dossiers/types";
+import type {
+  Municipality,
+  MunicipalityLayout,
+  OfficeTask,
+} from "@/data/dossiers/types";
 
 function Heading({ municipality }: { municipality: Municipality }) {
   return (
@@ -52,7 +56,13 @@ function Tiles({
   return (
     <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {tasks.map((task, index) => (
-        <SoftItem key={task.label} as="li" index={index} layout={layout} className="h-full">
+        <SoftItem
+          key={task.label}
+          as="li"
+          index={index}
+          layout={layout}
+          className="h-full"
+        >
           <TechPanel className="h-full">
             <h3 className="text-base font-semibold">{task.label}</h3>
             <p className="mt-2 text-sm text-muted">{task.detail}</p>
@@ -73,7 +83,13 @@ function Timeline({
   return (
     <ol className="mt-8 space-y-5 border-l border-cyan/40 pl-5">
       {tasks.map((task, index) => (
-        <SoftItem key={task.label} as="li" index={index} layout={layout} className="relative">
+        <SoftItem
+          key={task.label}
+          as="li"
+          index={index}
+          layout={layout}
+          className="relative"
+        >
           <span className="absolute top-1.5 -left-[1.45rem] size-2 bg-cyan" />
           <h3 className="font-semibold">{task.label}</h3>
           <p className="mt-1 text-sm text-muted">{task.detail}</p>
@@ -236,7 +252,11 @@ function Matrix({
   );
 }
 
-export function DossierOffice({ municipality }: { municipality: Municipality }) {
+export function DossierOffice({
+  municipality,
+}: {
+  municipality: Municipality;
+}) {
   const { tasks } = municipality.office;
   const layout = municipality.layout;
 
@@ -244,9 +264,15 @@ export function DossierOffice({ municipality }: { municipality: Municipality }) 
     <div>
       <Heading municipality={municipality} />
       {layout === "vera-hub" ? <Ledger tasks={tasks} layout={layout} /> : null}
-      {layout === "mojacar-season" ? <Tiles tasks={tasks} layout={layout} /> : null}
-      {layout === "garrucha-watch" ? <Timeline tasks={tasks} layout={layout} /> : null}
-      {layout === "huercal-stack" ? <Indexed tasks={tasks} layout={layout} /> : null}
+      {layout === "mojacar-season" ? (
+        <Tiles tasks={tasks} layout={layout} />
+      ) : null}
+      {layout === "garrucha-watch" ? (
+        <Timeline tasks={tasks} layout={layout} />
+      ) : null}
+      {layout === "huercal-stack" ? (
+        <Indexed tasks={tasks} layout={layout} />
+      ) : null}
       {layout === "cuevas-span" ? (
         <SplitGroups
           tasks={tasks}
@@ -255,7 +281,9 @@ export function DossierOffice({ municipality }: { municipality: Municipality }) 
           rightTitle="PAPEL, CORREO Y COPIA"
         />
       ) : null}
-      {layout === "pulpi-twin" ? <Matrix tasks={tasks} layout={layout} /> : null}
+      {layout === "pulpi-twin" ? (
+        <Matrix tasks={tasks} layout={layout} />
+      ) : null}
       {layout === "carboneras-dual" ? (
         <SplitGroups
           tasks={tasks}
@@ -283,8 +311,12 @@ export function DossierOffice({ municipality }: { municipality: Municipality }) 
           ))}
         </ul>
       ) : null}
-      {layout === "turre-profiles" ? <Clusters tasks={tasks} layout={layout} /> : null}
-      {layout === "bedar-scan" ? <Letter tasks={tasks} layout={layout} /> : null}
+      {layout === "turre-profiles" ? (
+        <Clusters tasks={tasks} layout={layout} />
+      ) : null}
+      {layout === "bedar-scan" ? (
+        <Letter tasks={tasks} layout={layout} />
+      ) : null}
       {layout === "lubrin-letter" ? (
         <div className="mt-8 max-w-3xl border border-border px-5 py-2">
           {tasks.map((task, index) => (
@@ -296,7 +328,9 @@ export function DossierOffice({ municipality }: { municipality: Municipality }) 
               className="border-b border-border py-4 last:border-b-0"
             >
               <h3 className="font-semibold">{task.label}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{task.detail}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {task.detail}
+              </p>
             </SoftItem>
           ))}
         </div>

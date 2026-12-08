@@ -31,12 +31,12 @@ npm run build
 
 Copia `.env.example` a `.env.local`. En Vercel, define las mismas claves en Project Settings → Environment Variables.
 
-| Clave | Uso |
-| --- | --- |
+| Clave                  | Uso                                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL` | URL canónica. En producción: `https://laoveja.es`. Si falta o está vacía, se usa esa misma URL. |
-| `RESEND_API_KEY` | Opcional. Envío del formulario de contacto |
-| `CONTACT_TO_EMAIL` | Opcional. Buzón de destino |
-| `CONTACT_FROM_EMAIL` | Opcional. Remitente (dominio verificado en Resend) |
+| `RESEND_API_KEY`       | Opcional. Envío del formulario de contacto                                                      |
+| `CONTACT_TO_EMAIL`     | Opcional. Buzón de destino                                                                      |
+| `CONTACT_FROM_EMAIL`   | Opcional. Remitente (dominio verificado en Resend)                                              |
 
 Sin `RESEND_API_KEY` y `CONTACT_TO_EMAIL`, el formulario valida los datos pero no entrega el mensaje a un buzón.
 

@@ -40,58 +40,55 @@ export default async function ContactPage({
       ? serviceQueryMap[servicio as keyof typeof serviceQueryMap]
       : undefined;
   const defaultService =
-    mapped ??
-    (motivo === "ia" || selectedSector ? "Proyecto de IA" : "");
+    mapped ?? (motivo === "ia" || selectedSector ? "Proyecto de IA" : "");
   return (
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-16 text-cyan/20">
         <CircuitLines />
       </div>
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_minmax(0,28rem)]">
-      <div>
-        <Breadcrumbs
-          items={[
-            { name: "Inicio", href: "/" },
-            { name: "Contacto" },
-          ]}
-        />
-        <p className="tech-label mt-8">CONTACTO</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-          Solicitar diagnóstico
-        </h1>
-        <p className="mt-5 max-w-xl text-muted">
-          Cuéntanos qué necesitas mejorar: servidores, red, seguridad, soporte
-          técnico o automatización mediante inteligencia artificial. Analizaremos
-          el problema y plantearemos una solución adecuada a tu entorno.
-        </p>
-        <ul className="mt-6 space-y-2 text-sm text-muted">
-          <li>
-            Teléfono:{" "}
-            <a href={phoneHref()} className="text-cyan hover:underline">
-              {companyConfig.phone}
-            </a>
-          </li>
-          <li>
-            Correo:{" "}
-            <a href={mailHref()} className="text-cyan hover:underline">
-              {companyConfig.email}
-            </a>
-          </li>
-          <li>{formatPostalAddress()}</li>
-        </ul>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <CyberButton href={technicianHref()} variant="secondary">
-            Hablar con un técnico
-          </CyberButton>
+        <div>
+          <Breadcrumbs
+            items={[{ name: "Inicio", href: "/" }, { name: "Contacto" }]}
+          />
+          <p className="tech-label mt-8">CONTACTO</p>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+            Solicitar diagnóstico
+          </h1>
+          <p className="mt-5 max-w-xl text-muted">
+            Cuéntanos qué necesitas mejorar: servidores, red, seguridad, soporte
+            técnico o automatización mediante inteligencia artificial.
+            Analizaremos el problema y plantearemos una solución adecuada a tu
+            entorno.
+          </p>
+          <ul className="mt-6 space-y-2 text-sm text-muted">
+            <li>
+              Teléfono:{" "}
+              <a href={phoneHref()} className="text-cyan hover:underline">
+                {companyConfig.phone}
+              </a>
+            </li>
+            <li>
+              Correo:{" "}
+              <a href={mailHref()} className="text-cyan hover:underline">
+                {companyConfig.email}
+              </a>
+            </li>
+            <li>{formatPostalAddress()}</li>
+          </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <CyberButton href={technicianHref()} variant="secondary">
+              Hablar con un técnico
+            </CyberButton>
+          </div>
         </div>
-      </div>
-      <ContactForm
-        defaultService={defaultService}
-        sector={selectedSector?.slug ?? ""}
-        sectorLabel={selectedSector?.name ?? ""}
-        cta={cta ?? ""}
-        origen={origen ?? "/contacto"}
-      />
+        <ContactForm
+          defaultService={defaultService}
+          sector={selectedSector?.slug ?? ""}
+          sectorLabel={selectedSector?.name ?? ""}
+          cta={cta ?? ""}
+          origen={origen ?? "/contacto"}
+        />
       </div>
     </section>
   );

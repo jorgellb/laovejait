@@ -83,20 +83,25 @@ export function RouteScroll() {
   useLayoutEffect(() => {
     function onClick(event: MouseEvent) {
       if (event.defaultPrevented) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
       if (event.button !== 0) return;
       const anchor = (event.target as HTMLElement | null)?.closest("a");
       if (!anchor || !(anchor instanceof HTMLAnchorElement)) return;
       if (anchor.target && anchor.target !== "_self") return;
       const href = anchor.getAttribute("href");
-      if (!href || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+      if (!href || href.startsWith("mailto:") || href.startsWith("tel:"))
+        return;
 
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin) return;
 
       window.setTimeout(() => {
         if (url.hash) {
-          scrollToHash(url.hash, url.pathname === window.location.pathname ? "smooth" : "auto");
+          scrollToHash(
+            url.hash,
+            url.pathname === window.location.pathname ? "smooth" : "auto",
+          );
           return;
         }
         if (url.pathname === window.location.pathname) {

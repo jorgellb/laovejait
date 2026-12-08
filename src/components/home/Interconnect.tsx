@@ -34,11 +34,13 @@ export function Interconnect() {
             description="Si los datos están desordenados, las copias no funcionan, la red falla o nadie sabe quién puede acceder a qué, añadir un modelo de lenguaje no arregla el problema."
           />
           <p className="mt-6 max-w-xl text-muted">
-            Construimos desde la base. Cada capa de la pila tiene página
-            propia; aquí se ve por qué van juntas.
+            Construimos desde la base. Cada capa de la pila tiene página propia;
+            aquí se ve por qué van juntas.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <CyberButton href="/infraestructura-ti">Infraestructura TI</CyberButton>
+            <CyberButton href="/infraestructura-ti">
+              Infraestructura TI
+            </CyberButton>
             <CyberButton href="/inteligencia-artificial" variant="secondary">
               Capa de IA
             </CyberButton>

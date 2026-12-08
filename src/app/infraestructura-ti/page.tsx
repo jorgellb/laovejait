@@ -138,7 +138,9 @@ export default function InfraestructuraPage() {
                 <p className="font-mono text-sm tracking-[0.2em] text-cyan">
                   {item.index} {"//"} {item.title.toUpperCase()}
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-muted">{item.body}</p>
+                <p className="mt-4 text-sm leading-relaxed text-muted">
+                  {item.body}
+                </p>
               </TechPanel>
             ))}
           </div>

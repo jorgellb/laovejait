@@ -15,7 +15,8 @@ export const huercalOvera = {
     "Informático de empresas en Huércal-Overa: servidor, red de nave y avenida, copias fuera del recinto y facturas con destino en el ERP.",
   cardBlurb: "Nudo del Almanzora: polígono, avenida y empresas de servicios.",
   eyebrow: "ALMANZORA // HUÉRCAL-OVERA",
-  heroTitle: "Varios puestos, un ERP y archivos que crecen sin política de copias.",
+  heroTitle:
+    "Varios puestos, un ERP y archivos que crecen sin política de copias.",
   heroDescription:
     "Huércal-Overa es nudo comercial e interior. El patrón es almacén, administración y comercial compartiendo un host que nadie ha inventariado. Antes de un agente de facturas, ese host tiene dueño, copia y red.",
   primaryCta: "Ordenar servidor y copias",
@@ -91,14 +92,12 @@ export const huercalOvera = {
         "Sí. Mantenimiento continuo, un proyecto concreto —migración, backup, red, IA— o coordinación con quien ya lleva el software de gestión. No hace falta sustituir toda la cadena para ordenar copias o el directorio.",
     },
     {
-      question:
-        "¿Virtualizáis siempre o a veces basta un host bien mantenido?",
+      question: "¿Virtualizáis siempre o a veces basta un host bien mantenido?",
       answer:
         "Si hay una sola carga clara, un host documentado puede bastar. Virtualizar tiene sentido cuando varios servicios no deben compartir un único fallo, o hay que probar y recuperar sin apagar la oficina.",
     },
     {
-      question:
-        "¿El agente de facturas escribe solo en el ERP?",
+      question: "¿El agente de facturas escribe solo en el ERP?",
       answer:
         "Lo habitual es extraer y proponer; una persona aprueba. La escritura autónoma se acota caso a caso y con permisos. No es un bot suelto sobre la contabilidad.",
     },

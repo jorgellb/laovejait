@@ -15,7 +15,8 @@ export const losGallardos = {
     "Informático en Los Gallardos para naves y talleres del corredor A-7: oficina y taller en redes distintas, NAS fuera del polvo y accesos de proveedor limitados.",
   cardBlurb: "Corredor de la A-7: naves, talleres y servicios de paso.",
   eyebrow: "CORREDOR A-7 // LOS GALLARDOS",
-  heroTitle: "Oficina, taller y Wi-Fi de cortesía no pueden vivir en el router de la operadora.",
+  heroTitle:
+    "Oficina, taller y Wi-Fi de cortesía no pueden vivir en el router de la operadora.",
   heroDescription:
     "Los Gallardos está sobre el corredor de la A-7, con naves, talleres y servicios de paso. Mezclarlo todo en un único aparato de operadora es el fallo habitual. Se segmenta, se copia la gestión y el acceso de un proveedor no abre la nave entera.",
   primaryCta: "Revisar nave y oficina",
@@ -24,8 +25,7 @@ export const losGallardos = {
   figureLabel: "STILL // NAVE DE PASO",
   figureCaption:
     "Ilustración de nave y taller en el corredor de Los Gallardos. No es un polígono ni un taller concretos.",
-  figureAlt:
-    "Ilustración de oficina, taller y red de nave en Los Gallardos.",
+  figureAlt: "Ilustración de oficina, taller y red de nave en Los Gallardos.",
   mapLabel: "NÚCLEO SOBRE LA A-7",
   mapHud: "CORREDOR",
   mapCaption:
@@ -98,8 +98,7 @@ export const losGallardos = {
         "Casi nunca. Hace falta cuentas, un NAS o un tenant, copias y un switch que no sea el router de la operadora. El dominio llega si hay identidad que gestionar de verdad.",
     },
     {
-      question:
-        "¿El pin del mapa es el polígono?",
+      question: "¿El pin del mapa es el polígono?",
       answer:
         "Es el núcleo urbano. El corredor se nombra porque explica el tipo de negocio; no colocamos el marcador sobre una nave ajena ni lo vendemos como sede.",
     },

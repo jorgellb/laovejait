@@ -60,7 +60,9 @@ export function PageHero({
             ) : null}
           </div>
         </div>
-        {diagram ? <div className={reverse ? "lg:order-1" : undefined}>{diagram}</div> : null}
+        {diagram ? (
+          <div className={reverse ? "lg:order-1" : undefined}>{diagram}</div>
+        ) : null}
       </div>
     </article>
   );
@@ -116,11 +118,7 @@ export function PageFaqs({
     <>
       <JsonLd data={jsonLd} />
       <FAQ items={items} />
-      <FinalCTA
-        defaultService={defaultService}
-        origen={origen}
-        cta={cta}
-      />
+      <FinalCTA defaultService={defaultService} origen={origen} cta={cta} />
     </>
   );
 }
@@ -142,9 +140,7 @@ export function CopyBlock({
       className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6"
     >
       <div className="mx-auto max-w-7xl">
-        <p className="font-mono text-sm tracking-[0.2em] text-cyan">
-          {index}
-        </p>
+        <p className="font-mono text-sm tracking-[0.2em] text-cyan">{index}</p>
         <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight">
           {title}
         </h2>
@@ -180,8 +176,12 @@ export function SplitSection({
         )}
       >
         <div className={reverse ? "lg:order-2" : undefined}>
-          <p className="font-mono text-sm tracking-[0.2em] text-cyan">{index}</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight">{title}</h2>
+          <p className="font-mono text-sm tracking-[0.2em] text-cyan">
+            {index}
+          </p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+            {title}
+          </h2>
           <div className="mt-6 space-y-4 text-muted">{body}</div>
         </div>
         <div className={reverse ? "lg:order-1" : undefined}>{visual}</div>

@@ -8,12 +8,12 @@ export const garrucha = {
   image: coverageStill("garrucha"),
   map: { lat: 37.1814, lon: -1.8225, zoom: 14 },
   layout: "garrucha-watch",
-  indexHeading:
-    "Mantenimiento informático en Garrucha para sala, TPV y puerto",
+  indexHeading: "Mantenimiento informático en Garrucha para sala, TPV y puerto",
   metaTitle: "Informático en Garrucha: TPV y puerto | La Oveja IT",
   metaDescription:
     "Informático en Garrucha para restauración y comercio del puerto: caja fuera del Wi-Fi de clientes, copias de TPV y visita en hora de servicio.",
-  cardBlurb: "Puerto, paseo y hora de comida. La caja no comparte canal con el cliente.",
+  cardBlurb:
+    "Puerto, paseo y hora de comida. La caja no comparte canal con el cliente.",
   eyebrow: "PUERTO // GARRUCHA",
   heroTitle: "A mediodía la sala no puede depender del Wi-Fi de los clientes.",
   heroDescription:
@@ -86,8 +86,7 @@ export const garrucha = {
         "Depende de si el TPV y la fiscalidad necesitan nube. Diseñamos para que un corte de WAN no arrastre el Wi-Fi interno y, cuando el software lo permite, el cobro local siga. Lo concreto se ve con vuestro TPV y operador, no con una promesa genérica.",
     },
     {
-      question:
-        "¿Hace falta un proyecto de IA para un local del paseo?",
+      question: "¿Hace falta un proyecto de IA para un local del paseo?",
       answer:
         "Casi nunca como primer paso. Menú, horarios y reservas se pueden apoyar después, si esos datos están escritos. El primer fallo suele ser la red de sala, no la falta de un modelo.",
     },
@@ -98,8 +97,7 @@ export const garrucha = {
         "No. El hotel arrastra habitaciones y recepción; el chiringuito, terraza y caja. El inventario decide. No hay un pack «Garrucha hostelería».",
     },
     {
-      question:
-        "¿Podéis intervenir un sábado de verano o solo entre semana?",
+      question: "¿Podéis intervenir un sábado de verano o solo entre semana?",
       answer:
         "Se programa. No hay un turno 24/7 publicado. Si el corte es de instalación, se adelanta la visita; el diagnóstico remoto intenta dejar caja y comandas vivas mientras tanto.",
     },

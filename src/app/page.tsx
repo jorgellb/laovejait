@@ -16,7 +16,7 @@ import { homeFaqs } from "@/data/faqs";
 import { homeGraph } from "@/lib/schema";
 
 export const metadata: Metadata = {
-    alternates: { canonical: "/", languages: { "es-ES": "/" } },
+  alternates: { canonical: "/", languages: { "es-ES": "/" } },
   openGraph: { url: siteUrl },
 };
 

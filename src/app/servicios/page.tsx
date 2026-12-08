@@ -39,7 +39,8 @@ const areas = [
     dont: "Montar hardware sin monitorización ni responsables. Un rack sin documentación es otra improvisación.",
     arch: "Host, VMs, almacenamiento, identidad y backup como capas visibles, no como «el PC de contabilidad».",
     tech: "Windows Server, Linux, NAS, hipervisor, Active Directory, monitorización.",
-    signals: "Uptime del host, espacio, jobs de copia, actualizaciones pendientes, accesos privilegiados.",
+    signals:
+      "Uptime del host, espacio, jobs de copia, actualizaciones pendientes, accesos privilegiados.",
   },
   {
     index: "02",
@@ -51,7 +52,8 @@ const areas = [
     dont: "Vender miedo ni un producto único que «ya cubre todo». La seguridad es un sistema de capas.",
     arch: "Internet → firewall → identidad → red → puesto → datos → copia externa.",
     tech: "Firewall, MFA, hardening, endpoint, VLAN, copias automatizadas.",
-    signals: "Cuentas privilegiadas, parches, restauraciones de prueba, eventos de acceso anómalo.",
+    signals:
+      "Cuentas privilegiadas, parches, restauraciones de prueba, eventos de acceso anómalo.",
   },
   {
     index: "03",
@@ -63,7 +65,8 @@ const areas = [
     dont: "Resolver un hotel con un único punto de acceso de consumo y esperar que aguante agosto.",
     arch: "WAN, firewall, core, VLAN 10/20/30/40, APs y switches gestionables.",
     tech: "Switching, Wi-Fi profesional, VLAN, guest, TPV, IoT, cableado.",
-    signals: "Cobertura, reasociación, saturación, separación de tráfico, disponibilidad de caja.",
+    signals:
+      "Cobertura, reasociación, saturación, separación de tráfico, disponibilidad de caja.",
   },
   {
     index: "04",
@@ -75,7 +78,8 @@ const areas = [
     dont: "Cerrar tickets sin dejar rastro. Si no está escrito, la empresa vuelve a depender de memoria oral.",
     arch: "Detectar → clasificar → diagnosticar → resolver → documentar → prevenir.",
     tech: "Remoto, presencial en comarca, PCs, servidores, red, software de gestión.",
-    signals: "Tiempo hasta diagnóstico, recurrencia, cambios documentados, backlog de mantenimiento.",
+    signals:
+      "Tiempo hasta diagnóstico, recurrencia, cambios documentados, backlog de mantenimiento.",
   },
   {
     index: "05",
@@ -87,7 +91,8 @@ const areas = [
     dont: "Prometer un agente autónomo el primer día. Primero fuentes, permisos y un proceso que se pueda medir.",
     arch: "Fuentes → ingestión → índice → recuperación → modelo → aprobación → acción.",
     tech: "RAG, LLMs local/híbrido/cloud, agentes, APIs, ERP/CRM, human in the loop.",
-    signals: "Fuentes indexadas, citas, errores, acciones aprobadas, tiempo ahorrado en un proceso concreto.",
+    signals:
+      "Fuentes indexadas, citas, errores, acciones aprobadas, tiempo ahorrado en un proceso concreto.",
   },
 ];
 
@@ -99,10 +104,7 @@ export default function ServiciosPage() {
   return (
     <>
       <PageHero
-        crumbs={[
-          { name: "Inicio", href: "/" },
-          { name: "Servicios" },
-        ]}
+        crumbs={[{ name: "Inicio", href: "/" }, { name: "Servicios" }]}
         eyebrow="CATÁLOGO DEL SISTEMA"
         title="Servicios tecnológicos para empresas"
         lead="Infraestructura, seguridad, conectividad, soporte e inteligencia artificial gestionados como partes de un mismo sistema."
@@ -145,8 +147,8 @@ export default function ServiciosPage() {
                 Mantenimiento informático antes de la avería
               </h2>
               <p className="mt-3 text-sm text-muted">
-                Revisiones de equipos, actualizaciones, servidores, red y copias,
-                con la cuota y el alcance escritos en el presupuesto.
+                Revisiones de equipos, actualizaciones, servidores, red y
+                copias, con la cuota y el alcance escritos en el presupuesto.
               </p>
             </div>
             <CyberButton href="/mantenimiento-informatico" variant="secondary">
@@ -156,13 +158,21 @@ export default function ServiciosPage() {
         </div>
       </section>
 
-      <section id="matriz" className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6">
+      <section
+        id="matriz"
+        className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6"
+      >
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">ÁREAS</p>
-          <h2 className="mt-3 text-3xl font-semibold">Cinco capas, un sistema</h2>
+          <h2 className="mt-3 text-3xl font-semibold">
+            Cinco capas, un sistema
+          </h2>
           <div className="mt-10 grid gap-6">
             {areas.map((area) => (
-              <TechPanel key={area.href} className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+              <TechPanel
+                key={area.href}
+                className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+              >
                 <div>
                   <p className="font-mono text-sm tracking-[0.2em] text-cyan">
                     {area.index}

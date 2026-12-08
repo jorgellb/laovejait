@@ -33,7 +33,10 @@ describe("collaborations", () => {
       assert.match(item.product.url, /^https:\/\//);
       assert.match(item.partner.url, /^https:\/\//);
       assert.ok(item.layers.length >= 4 && item.layers.length <= 8);
-      assert.equal(new Set(item.layers.map((layer) => layer.code)).size, item.layers.length);
+      assert.equal(
+        new Set(item.layers.map((layer) => layer.code)).size,
+        item.layers.length,
+      );
       assert.ok(item.figures.length > 0);
       assert.match(item.source.checkedOn, /^\d{4}-\d{2}-\d{2}$/);
     }

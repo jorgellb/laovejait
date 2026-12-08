@@ -10,13 +10,21 @@ const staticRoutes: Array<{
 }> = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/servicios", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/inteligencia-artificial", changeFrequency: "monthly", priority: 0.9 },
+  {
+    path: "/inteligencia-artificial",
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
   { path: "/ia-por-sector", changeFrequency: "weekly", priority: 0.9 },
   { path: "/infraestructura-ti", changeFrequency: "monthly", priority: 0.8 },
   { path: "/ciberseguridad", changeFrequency: "monthly", priority: 0.8 },
   { path: "/redes-wifi-tpv", changeFrequency: "monthly", priority: 0.8 },
   { path: "/soporte-tecnico", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/mantenimiento-informatico", changeFrequency: "monthly", priority: 0.9 },
+  {
+    path: "/mantenimiento-informatico",
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
   { path: "/cobertura", changeFrequency: "monthly", priority: 0.85 },
   { path: "/contacto", changeFrequency: "monthly", priority: 0.7 },
   { path: "/aviso-legal", changeFrequency: "yearly", priority: 0.2 },

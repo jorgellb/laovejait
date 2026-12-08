@@ -39,15 +39,12 @@ describe("iaSectors", () => {
 
   it("does not publish branded illustrations", () => {
     const held = brandHoldSectors();
-    assert.deepEqual(
-      held.map((item) => item.slug).sort(),
-      [
-        "agroalimentacion",
-        "banca-finanzas",
-        "industria-ingenieria",
-        "inmobiliario",
-      ],
-    );
+    assert.deepEqual(held.map((item) => item.slug).sort(), [
+      "agroalimentacion",
+      "banca-finanzas",
+      "industria-ingenieria",
+      "inmobiliario",
+    ]);
     for (const sector of held) {
       assert.equal(sector.image.src, null);
       assert.equal(sector.image.brandHold?.flag, "NEEDS_BRAND_NEUTRAL_VERSION");

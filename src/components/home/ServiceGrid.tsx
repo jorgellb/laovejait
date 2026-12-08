@@ -37,7 +37,11 @@ export function ServiceGrid() {
           {mainServices.map((service) => (
             <div
               key={service.id}
-              id={service.id === "inteligencia-artificial" ? undefined : service.id}
+              id={
+                service.id === "inteligencia-artificial"
+                  ? undefined
+                  : service.id
+              }
               className={`scroll-mt-28 ${spans[service.id]}`}
             >
               <ServiceCard
@@ -54,9 +58,9 @@ export function ServiceGrid() {
           ))}
         </div>
         <p className="mt-8 max-w-3xl text-sm text-muted">
-          No todos los proyectos de IA requieren ejecutar un modelo completamente
-          en local. La arquitectura se elige según privacidad, coste, rendimiento
-          y las necesidades reales del negocio.
+          No todos los proyectos de IA requieren ejecutar un modelo
+          completamente en local. La arquitectura se elige según privacidad,
+          coste, rendimiento y las necesidades reales del negocio.
         </p>
       </div>
     </SectionFrame>

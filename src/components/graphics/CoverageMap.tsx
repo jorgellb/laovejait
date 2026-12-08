@@ -3,7 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { coverageNodes, coverageViewBox, landPath, coastPath } from "@/data/coverage-geo";
+import {
+  coverageNodes,
+  coverageViewBox,
+  landPath,
+  coastPath,
+} from "@/data/coverage-geo";
 import {
   businessProfileCode,
   getMunicipality,
@@ -56,7 +61,9 @@ export function CoverageMap({
         if (!municipality) return [];
         return municipality.nearby
           .map((slug) => nodeBySlug(slug))
-          .filter((target): target is (typeof coverageNodes)[number] => Boolean(target))
+          .filter((target): target is (typeof coverageNodes)[number] =>
+            Boolean(target),
+          )
           .filter((target) => target.slug > node.slug)
           .map((target) => ({ from: node, to: target }));
       }),
@@ -101,18 +108,63 @@ export function CoverageMap({
         role="group"
         aria-label="Red territorial de cobertura en el Levante Almeriense"
       >
-        <rect width={coverageViewBox.width} height={coverageViewBox.height} fill="transparent" pointerEvents="none" aria-hidden="true" />
-        <g className="coverage-grid" opacity="0.12" stroke="currentColor" strokeWidth="0.4" pointerEvents="none" aria-hidden="true">
+        <rect
+          width={coverageViewBox.width}
+          height={coverageViewBox.height}
+          fill="transparent"
+          pointerEvents="none"
+          aria-hidden="true"
+        />
+        <g
+          className="coverage-grid"
+          opacity="0.12"
+          stroke="currentColor"
+          strokeWidth="0.4"
+          pointerEvents="none"
+          aria-hidden="true"
+        >
           {Array.from({ length: 16 }, (_, i) => (
-            <line key={`gv-${i}`} x1={32 * i} y1="0" x2={32 * i} y2={coverageViewBox.height} />
+            <line
+              key={`gv-${i}`}
+              x1={32 * i}
+              y1="0"
+              x2={32 * i}
+              y2={coverageViewBox.height}
+            />
           ))}
           {Array.from({ length: 16 }, (_, i) => (
-            <line key={`gh-${i}`} x1="0" y1={32 * i} x2={coverageViewBox.width} y2={32 * i} />
+            <line
+              key={`gh-${i}`}
+              x1="0"
+              y1={32 * i}
+              x2={coverageViewBox.width}
+              y2={32 * i}
+            />
           ))}
         </g>
-        <path d={landPath} fill="rgba(0,240,255,0.05)" pointerEvents="none" aria-hidden="true" />
-        <path d={landPath} fill="none" stroke="rgba(148,163,184,0.35)" strokeWidth="1.2" pointerEvents="none" aria-hidden="true" />
-        <path d={coastPath} fill="none" stroke="currentColor" strokeWidth="2" opacity="0.7" pointerEvents="none" aria-hidden="true" />
+        <path
+          d={landPath}
+          fill="rgba(0,240,255,0.05)"
+          pointerEvents="none"
+          aria-hidden="true"
+        />
+        <path
+          d={landPath}
+          fill="none"
+          stroke="rgba(148,163,184,0.35)"
+          strokeWidth="1.2"
+          pointerEvents="none"
+          aria-hidden="true"
+        />
+        <path
+          d={coastPath}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          opacity="0.7"
+          pointerEvents="none"
+          aria-hidden="true"
+        />
         {vera ? (
           <circle
             className="coverage-radar node-ring"
@@ -126,7 +178,17 @@ export function CoverageMap({
             aria-hidden="true"
           />
         ) : null}
-        <text x="400" y="390" fill="currentColor" opacity="0.35" fontSize="9" fontFamily="ui-monospace, monospace" letterSpacing="0.18em" pointerEvents="none" aria-hidden="true">
+        <text
+          x="400"
+          y="390"
+          fill="currentColor"
+          opacity="0.35"
+          fontSize="9"
+          fontFamily="ui-monospace, monospace"
+          letterSpacing="0.18em"
+          pointerEvents="none"
+          aria-hidden="true"
+        >
           MEDITERRÁNEO
         </text>
         {links.map(({ from, to }) => {
@@ -177,7 +239,12 @@ export function CoverageMap({
                 setSelected(node.slug);
               }}
             >
-              <circle cx={node.x} cy={node.y} r={hub ? 18 : 13} fill="transparent" />
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={hub ? 18 : 13}
+                fill="transparent"
+              />
               <circle
                 className="node-shell"
                 cx={node.x}
@@ -208,7 +275,14 @@ export function CoverageMap({
             </a>
           );
         })}
-        <g fill="currentColor" opacity="0.55" fontSize="8" fontFamily="ui-monospace, monospace" pointerEvents="none" aria-hidden="true">
+        <g
+          fill="currentColor"
+          opacity="0.55"
+          fontSize="8"
+          fontFamily="ui-monospace, monospace"
+          pointerEvents="none"
+          aria-hidden="true"
+        >
           <text x="24" y="22" letterSpacing="0.2em">
             LEVANTE_ALMERIENSE_NETWORK
           </text>
@@ -240,7 +314,7 @@ export function CoverageMap({
           <p className="mt-1 font-mono text-[0.58rem] tracking-[0.14em] text-muted">
             {preview.code}
           </p>
-              <p className="mt-1 text-[0.7rem] text-muted">{preview.profile}</p>
+          <p className="mt-1 text-[0.7rem] text-muted">{preview.profile}</p>
           <ul className="mt-2 space-y-1 text-[0.7rem] text-foreground/80">
             {preview.items.map((item) => (
               <li key={item}>{item}</li>

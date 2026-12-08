@@ -18,8 +18,8 @@ export function Hero() {
             SERVICIOS IT {"//"} IA GENERATIVA {"//"} LEVANTE ALMERIENSE
           </p>
           <h1 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.04em] text-foreground sm:text-5xl lg:text-[4.2rem] lg:leading-[0.95]">
-            Mantenimiento informático e inteligencia artificial para empresas del
-            Levante Almeriense.
+            Mantenimiento informático e inteligencia artificial para empresas
+            del Levante Almeriense.
           </h1>
           <p className="mt-6 max-w-xl text-base text-muted sm:text-lg">
             Diseñamos, mantenemos y conectamos servidores, redes, seguridad,

@@ -112,7 +112,8 @@ export const collaborations: SectorCollaboration[] = [
       "Colaboramos en cómo corre el programa dentro de la clínica: el servidor, la red local, las copias y la continuidad del servicio cuando algo falla.",
     ourRoleLead:
       "En La Oveja IT colaboramos en la parte de sistemas y servidores: la capa que no sale en las capturas y que decide si la clínica abre el lunes con todo en su sitio. Dónde vive el dato, cómo se reparte entre los puestos, qué pasa si cae internet o se va la luz, y cómo se demuestra que una copia se puede restaurar.",
-    headline: "Colaboramos en VeodarDental, el software gratis para clínicas dentales",
+    headline:
+      "Colaboramos en VeodarDental, el software gratis para clínicas dentales",
     layerHeading: "Lo que resuelve la capa de sistemas",
     layers: [
       {
@@ -147,7 +148,10 @@ export const collaborations: SectorCollaboration[] = [
       },
     ],
     figures: [
-      { value: "0 €", label: "de licencia, sin pago por puesto ni por paciente" },
+      {
+        value: "0 €",
+        label: "de licencia, sin pago por puesto ni por paciente",
+      },
       { value: "15", label: "puestos por clínica con un servidor local" },
       { value: "3", label: "sistemas operativos: Windows, macOS y Linux" },
       {

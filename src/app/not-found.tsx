@@ -21,7 +21,10 @@ export default function NotFound() {
         <CyberButton href="/servicios" variant="secondary">
           Servicios
         </CyberButton>
-        <Link href="/contacto" className="px-3 py-3 text-sm text-cyan hover:underline">
+        <Link
+          href="/contacto"
+          className="px-3 py-3 text-sm text-cyan hover:underline"
+        >
           Contacto
         </Link>
       </div>

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { MunicipalityDossierGrid } from "@/components/coverage/MunicipalityDossier";
 import { CoverageLegend, CoverageMap } from "@/components/graphics/CoverageMap";
-import { PageFaqs, PageHero, RelatedSystems } from "@/components/pages/PageChrome";
+import {
+  PageFaqs,
+  PageHero,
+  RelatedSystems,
+} from "@/components/pages/PageChrome";
 import { MunicipalityLink } from "@/components/ui/MunicipalityLink";
 import { TechPanel } from "@/components/ui/GlowBorder";
 import { coverageFaqs } from "@/data/faqs";
@@ -46,10 +50,7 @@ export default function CoberturaPage() {
   return (
     <>
       <PageHero
-        crumbs={[
-          { name: "Inicio", href: "/" },
-          { name: "Cobertura" },
-        ]}
+        crumbs={[{ name: "Inicio", href: "/" }, { name: "Cobertura" }]}
         eyebrow="RED TERRITORIAL"
         title="Servicio tecnológico en el Levante Almeriense."
         lead="Atendemos la comarca con remoto diario y visita cuando hay que tocar rack, cableado o un equipo en sede. El mapa no es un listado: cada nodo tiene un perfil de uso."
@@ -58,7 +59,10 @@ export default function CoberturaPage() {
         secondaryLabel="Abrir mapa"
       />
 
-      <section id="mapa" className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6">
+      <section
+        id="mapa"
+        className="scroll-mt-28 border-b border-border px-4 py-16 sm:px-6"
+      >
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)]">
           <TechPanel className="overflow-visible p-3 sm:p-4">
             <CoverageMap />
@@ -86,7 +90,9 @@ export default function CoberturaPage() {
       <section className="border-b border-border px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">FICHAS LOCALES</p>
-          <h2 className="mt-3 text-3xl font-semibold">Doce nodos, doce plantillas</h2>
+          <h2 className="mt-3 text-3xl font-semibold">
+            Doce nodos, doce plantillas
+          </h2>
           <p className="mt-4 max-w-2xl text-muted">
             Cada landing tiene maquetación y textos propios. Once municipios
             tienen ilustración; Bédar abre con el mapa del núcleo, sin inventar
@@ -101,12 +107,16 @@ export default function CoberturaPage() {
       <section className="border-b border-border px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">PERFILES</p>
-          <h2 className="mt-3 text-3xl font-semibold">Costa, nave, comercio, interior</h2>
+          <h2 className="mt-3 text-3xl font-semibold">
+            Costa, nave, comercio, interior
+          </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {profiles.map((item) => (
               <TechPanel key={item.title}>
                 <h3 className="text-xl font-semibold">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{item.body}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {item.body}
+                </p>
               </TechPanel>
             ))}
           </div>

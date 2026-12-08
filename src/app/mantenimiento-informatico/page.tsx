@@ -233,7 +233,10 @@ function CheckList({ items }: { items: readonly string[] }) {
   return (
     <ul className="space-y-3 border border-border bg-background-panel/70 p-5">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted">
+        <li
+          key={item}
+          className="flex gap-3 text-sm leading-relaxed text-muted"
+        >
           <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-cyan" />
           <span>{item}</span>
         </li>
@@ -275,7 +278,9 @@ export default function MantenimientoInformaticoPage() {
             <ul className="mt-5 space-y-4 text-sm text-muted">
               <li>Un PC lento o sin espacio en el disco.</li>
               <li>Un programa o una impresora que dejan el puesto parado.</li>
-              <li>Una conexión que corta el acceso a carpetas o al servidor.</li>
+              <li>
+                Una conexión que corta el acceso a carpetas o al servidor.
+              </li>
               <li>Una copia que nadie ha comprobado desde que se configuró.</li>
             </ul>
           </TechPanel>
@@ -291,10 +296,16 @@ export default function MantenimientoInformaticoPage() {
             </h2>
             <div className="mt-6 max-w-3xl space-y-4 text-muted">
               <p>
-                Cuando un puesto no arranca, el programa de gestión se queda colgado o nadie imprime, se para el mostrador, la administración o el almacén. El coste aparece en retrasos y en gente esperando, además de la incidencia técnica.
+                Cuando un puesto no arranca, el programa de gestión se queda
+                colgado o nadie imprime, se para el mostrador, la administración
+                o el almacén. El coste aparece en retrasos y en gente esperando,
+                además de la incidencia técnica.
               </p>
               <p>
-                Contratar mantenimiento pasa de la llamada improvisada a un calendario de revisiones y a un canal de asistencia. Qué equipos entran, cuántas intervenciones cubre la cuota y qué queda fuera se acuerda en el presupuesto. Esta página no publica tarifas.
+                Contratar mantenimiento pasa de la llamada improvisada a un
+                calendario de revisiones y a un canal de asistencia. Qué equipos
+                entran, cuántas intervenciones cubre la cuota y qué queda fuera
+                se acuerda en el presupuesto. Esta página no publica tarifas.
               </p>
             </div>
           </div>
@@ -331,7 +342,8 @@ export default function MantenimientoInformaticoPage() {
             Qué se revisa cuando el mantenimiento está contratado
           </h2>
           <p className="mt-4 max-w-3xl text-muted">
-            Seis bloques habituales. Entra el que el contrato nombre. El detalle de cada uno está más abajo.
+            Seis bloques habituales. Entra el que el contrato nombre. El detalle
+            de cada uno está más abajo.
           </p>
           <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {areas.map((item) => (
@@ -360,10 +372,17 @@ export default function MantenimientoInformaticoPage() {
         body={
           <>
             <p>
-              La revisión periódica mira los equipos de sobremesa y los portátiles de la empresa para ver el fallo antes de que pare el trabajo. Se comprueba el rendimiento, el estado del disco y del almacenamiento, el espacio libre, los archivos temporales y los programas instalados.
+              La revisión periódica mira los equipos de sobremesa y los
+              portátiles de la empresa para ver el fallo antes de que pare el
+              trabajo. Se comprueba el rendimiento, el estado del disco y del
+              almacenamiento, el espacio libre, los archivos temporales y los
+              programas instalados.
             </p>
             <p>
-              Cuando el puesto lo necesita y el contrato lo incluye, se hace la limpieza física. Si una máquina pide reparación o ampliación, se señala en esa revisión: no se espera a que deje de arrancar para decirlo.
+              Cuando el puesto lo necesita y el contrato lo incluye, se hace la
+              limpieza física. Si una máquina pide reparación o ampliación, se
+              señala en esa revisión: no se espera a que deje de arrancar para
+              decirlo.
             </p>
           </>
         }
@@ -388,10 +407,17 @@ export default function MantenimientoInformaticoPage() {
         body={
           <>
             <p>
-              Un sistema sin parches acumula errores e incompatibilidades, y deja huecos que ya tienen corrección publicada. Supervisamos las actualizaciones del sistema operativo, los parches de seguridad y el estado de las herramientas de protección, procurando no interrumpir el trabajo.
+              Un sistema sin parches acumula errores e incompatibilidades, y
+              deja huecos que ya tienen corrección publicada. Supervisamos las
+              actualizaciones del sistema operativo, los parches de seguridad y
+              el estado de las herramientas de protección, procurando no
+              interrumpir el trabajo.
             </p>
             <p>
-              También se señala el software que ya no se mantiene y se recomiendan ajustes de cuentas y de dispositivos cuando el puesto lo pide. Actualizar y revisar la protección reduce el riesgo conocido. Ninguna revisión deja un sistema invulnerable.
+              También se señala el software que ya no se mantiene y se
+              recomiendan ajustes de cuentas y de dispositivos cuando el puesto
+              lo pide. Actualizar y revisar la protección reduce el riesgo
+              conocido. Ninguna revisión deja un sistema invulnerable.
             </p>
           </>
         }
@@ -415,10 +441,18 @@ export default function MantenimientoInformaticoPage() {
         body={
           <>
             <p>
-              Si el contrato incluye el servidor, se comprueba que el equipo y sus servicios siguen en condiciones de uso. En la red se diagnostica la conectividad, se miran los cortes y las configuraciones que impiden llegar a una carpeta, a una impresora o al programa compartido.
+              Si el contrato incluye el servidor, se comprueba que el equipo y
+              sus servicios siguen en condiciones de uso. En la red se
+              diagnostica la conectividad, se miran los cortes y las
+              configuraciones que impiden llegar a una carpeta, a una impresora
+              o al programa compartido.
             </p>
             <p>
-              Recursos compartidos, impresoras de red, configuraciones y permisos entran cuando están en el alcance. De esa revisión salen recomendaciones. El plazo de una vigilancia continua, si se quiere, tiene que estar escrito en el contrato: esta página no lo fija.
+              Recursos compartidos, impresoras de red, configuraciones y
+              permisos entran cuando están en el alcance. De esa revisión salen
+              recomendaciones. El plazo de una vigilancia continua, si se
+              quiere, tiene que estar escrito en el contrato: esta página no lo
+              fija.
             </p>
           </>
         }
@@ -443,10 +477,16 @@ export default function MantenimientoInformaticoPage() {
         body={
           <>
             <p>
-              Las copias protegen documentos, bases de datos, archivos de clientes y el trabajo del día. En el mantenimiento se comprueba que las tareas configuradas se ejecutan, que los errores no pasan desapercibidos, que queda espacio en el destino y que la frecuencia configurada sigue siendo la acordada.
+              Las copias protegen documentos, bases de datos, archivos de
+              clientes y el trabajo del día. En el mantenimiento se comprueba
+              que las tareas configuradas se ejecutan, que los errores no pasan
+              desapercibidos, que queda espacio en el destino y que la
+              frecuencia configurada sigue siendo la acordada.
             </p>
             <p>
-              Una tarea terminada dice que el trabajo corrió. Que los archivos se puedan recuperar es otra comprobación: la prueba de restauración se hace únicamente cuando está contratada.
+              Una tarea terminada dice que el trabajo corrió. Que los archivos
+              se puedan recuperar es otra comprobación: la prueba de
+              restauración se hace únicamente cuando está contratada.
             </p>
           </>
         }
@@ -455,13 +495,16 @@ export default function MantenimientoInformaticoPage() {
             <TechPanel>
               <p className="tech-label">LA TAREA CORRIÓ</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                El programa de copia terminó, hay fecha y no muestra error. Eso indica que el trabajo se ejecutó, que había espacio y que la frecuencia configurada sigue en su sitio.
+                El programa de copia terminó, hay fecha y no muestra error. Eso
+                indica que el trabajo se ejecutó, que había espacio y que la
+                frecuencia configurada sigue en su sitio.
               </p>
             </TechPanel>
             <TechPanel>
               <p className="tech-label">EL ARCHIVO VUELVE</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                Hace falta abrir una copia y recuperar un documento real. Esa prueba de restauración se hace solo si el contrato la incluye.
+                Hace falta abrir una copia y recuperar un documento real. Esa
+                prueba de restauración se hace solo si el contrato la incluye.
               </p>
             </TechPanel>
           </div>
@@ -475,10 +518,16 @@ export default function MantenimientoInformaticoPage() {
         body={
           <>
             <p>
-              El canal es directo: teléfono, correo y WhatsApp. La asistencia cubre incidencias de programas, ordenadores, impresoras y conexiones, dentro de lo contratado. Muchas se resuelven en remoto. El hardware, la impresora o la red pueden pedir visita en el Levante Almeriense.
+              El canal es directo: teléfono, correo y WhatsApp. La asistencia
+              cubre incidencias de programas, ordenadores, impresoras y
+              conexiones, dentro de lo contratado. Muchas se resuelven en
+              remoto. El hardware, la impresora o la red pueden pedir visita en
+              el Levante Almeriense.
             </p>
             <p>
-              Remoto o presencial se decide según la incidencia y según lo que el contrato haya firmado. La visita forma parte de esa asistencia acordada.
+              Remoto o presencial se decide según la incidencia y según lo que
+              el contrato haya firmado. La visita forma parte de esa asistencia
+              acordada.
             </p>
           </>
         }
@@ -517,10 +566,16 @@ export default function MantenimientoInformaticoPage() {
         body={
           <>
             <p>
-              Un ordenador lento no siempre hay que sustituirlo. A veces basta más memoria RAM, un disco nuevo o retirar software que ya no se usa. La revisión distingue el puesto que se puede ampliar del que ya es obsolescencia real.
+              Un ordenador lento no siempre hay que sustituirlo. A veces basta
+              más memoria RAM, un disco nuevo o retirar software que ya no se
+              usa. La revisión distingue el puesto que se puede ampliar del que
+              ya es obsolescencia real.
             </p>
             <p>
-              Esa recomendación ordena la inversión: se compra lo que el parque pide y se evita cambiar varios equipos a la vez por no haberlo visto antes. La pieza o el equipo nuevo se presupuesta aparte de la cuota.
+              Esa recomendación ordena la inversión: se compra lo que el parque
+              pide y se evita cambiar varios equipos a la vez por no haberlo
+              visto antes. La pieza o el equipo nuevo se presupuesta aparte de
+              la cuota.
             </p>
           </>
         }
@@ -544,14 +599,21 @@ export default function MantenimientoInformaticoPage() {
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">CONTRATO</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight">
-            La cuota, las intervenciones y los plazos se escriben antes de firmar
+            La cuota, las intervenciones y los plazos se escriben antes de
+            firmar
           </h2>
           <p className="mt-4 max-w-3xl text-muted">
-            Cada empresa contrata el número de equipos, la infraestructura y la asistencia que necesita. El presupuesto detalla periodicidad, intervenciones, canales, exclusiones y, si se compromete uno, el tiempo de respuesta.
+            Cada empresa contrata el número de equipos, la infraestructura y la
+            asistencia que necesita. El presupuesto detalla periodicidad,
+            intervenciones, canales, exclusiones y, si se compromete uno, el
+            tiempo de respuesta.
           </p>
           <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {contractPoints.map((item) => (
-              <li key={item.title} className="border border-border bg-background p-4">
+              <li
+                key={item.title}
+                className="border border-border bg-background p-4"
+              >
                 <h3 className="font-semibold">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {item.body}
@@ -560,7 +622,9 @@ export default function MantenimientoInformaticoPage() {
             ))}
           </ul>
           <p className="mt-8 border border-cyan/50 bg-cyan/5 px-4 py-4 text-sm leading-relaxed">
-            Las reparaciones, las piezas y los trabajos no nombrados en el contrato se presupuestan aparte. La cuota no los absorbe por defecto.
+            Las reparaciones, las piezas y los trabajos no nombrados en el
+            contrato se presupuestan aparte. La cuota no los absorbe por
+            defecto.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <CyberButton href={budget}>
@@ -605,7 +669,10 @@ export default function MantenimientoInformaticoPage() {
             El mismo contrato, contado en cada municipio
           </h2>
           <p className="mt-4 max-w-3xl text-muted">
-            El servicio no cambia de pueblo: puestos, actualizaciones, copias, red de oficina y soporte según lo firmado. La ficha local explica cómo encaja en almacenes, recepciones o negocios pequeños, y vuelve a esta página.
+            El servicio no cambia de pueblo: puestos, actualizaciones, copias,
+            red de oficina y soporte según lo firmado. La ficha local explica
+            cómo encaja en almacenes, recepciones o negocios pequeños, y vuelve
+            a esta página.
           </p>
           <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {places.map((item) => (

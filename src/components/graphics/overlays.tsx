@@ -14,10 +14,22 @@ export function GridOverlay({ className }: GraphicProps) {
     >
       <g stroke="currentColor" strokeWidth="0.15" opacity="0.35">
         {Array.from({ length: 12 }, (_, i) => (
-          <line key={`v-${i}`} x1={(i + 1) * 8} y1="0" x2={(i + 1) * 8} y2="100" />
+          <line
+            key={`v-${i}`}
+            x1={(i + 1) * 8}
+            y1="0"
+            x2={(i + 1) * 8}
+            y2="100"
+          />
         ))}
         {Array.from({ length: 12 }, (_, i) => (
-          <line key={`h-${i}`} x1="0" y1={(i + 1) * 8} x2="100" y2={(i + 1) * 8} />
+          <line
+            key={`h-${i}`}
+            x1="0"
+            y1={(i + 1) * 8}
+            x2="100"
+            y2={(i + 1) * 8}
+          />
         ))}
       </g>
     </svg>
@@ -48,7 +60,13 @@ export function CircuitLines({ className }: GraphicProps) {
         opacity="0.28"
       />
       {[180, 420, 700, 980].map((x) => (
-        <circle key={x} cx={x} cy={x === 700 ? 140 : 80} r="3" fill="currentColor" />
+        <circle
+          key={x}
+          cx={x}
+          cy={x === 700 ? 140 : 80}
+          r="3"
+          fill="currentColor"
+        />
       ))}
     </svg>
   );
@@ -92,8 +110,22 @@ export function RadarPulse({ className }: GraphicProps) {
       className={cn("h-full w-full", className)}
       viewBox="0 0 160 160"
     >
-      <circle cx="80" cy="80" r="70" fill="none" stroke="currentColor" opacity="0.15" />
-      <circle cx="80" cy="80" r="46" fill="none" stroke="currentColor" opacity="0.25" />
+      <circle
+        cx="80"
+        cy="80"
+        r="70"
+        fill="none"
+        stroke="currentColor"
+        opacity="0.15"
+      />
+      <circle
+        cx="80"
+        cy="80"
+        r="46"
+        fill="none"
+        stroke="currentColor"
+        opacity="0.25"
+      />
       <path
         d="M80 80 L80 12"
         stroke="currentColor"
@@ -179,7 +211,13 @@ export function NeuralMesh({ className }: GraphicProps) {
         />
       ))}
       {nodes.map(([x, y], i) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={i === 4 ? 3.4 : 2.1} fill="currentColor" />
+        <circle
+          key={`${x}-${y}`}
+          cx={x}
+          cy={y}
+          r={i === 4 ? 3.4 : 2.1}
+          fill="currentColor"
+        />
       ))}
     </svg>
   );
@@ -199,7 +237,10 @@ export function VectorFieldDecor({ className }: GraphicProps) {
         return (
           <g key={x} stroke="currentColor" opacity="0.35">
             <line x1={x} y1={y} x2={x + 14} y2={y - 8} strokeWidth="0.8" />
-            <polygon points={`${x + 14},${y - 8} ${x + 10},${y - 4} ${x + 12},${y - 10}`} fill="currentColor" />
+            <polygon
+              points={`${x + 14},${y - 8} ${x + 10},${y - 4} ${x + 12},${y - 10}`}
+              fill="currentColor"
+            />
           </g>
         );
       })}

@@ -9,7 +9,12 @@ import { municipalities } from "@/data/municipalities";
 
 export function Coverage() {
   return (
-    <SectionFrame id="cobertura" tone="cyan" className="scroll-mt-28" channel="07">
+    <SectionFrame
+      id="cobertura"
+      tone="cyan"
+      className="scroll-mt-28"
+      channel="07"
+    >
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="COBERTURA"
@@ -42,9 +47,7 @@ export function Coverage() {
                 <CoverageLegend />
               </div>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <CyberButton href="/contacto">
-                  Diagnosticar mi sede
-                </CyberButton>
+                <CyberButton href="/contacto">Diagnosticar mi sede</CyberButton>
                 <CyberButton href="/cobertura" variant="secondary">
                   Hub de cobertura
                 </CyberButton>
@@ -53,7 +56,10 @@ export function Coverage() {
             <p className="hidden font-mono text-[0.62rem] tracking-[0.16em] text-muted sm:block">
               Landings municipales
             </p>
-            <div className="flex flex-wrap gap-2" aria-label="Municipios de cobertura">
+            <div
+              className="flex flex-wrap gap-2"
+              aria-label="Municipios de cobertura"
+            >
               {municipalities.map((item) => (
                 <MunicipalityLink
                   key={item.slug}

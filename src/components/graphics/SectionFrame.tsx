@@ -45,7 +45,13 @@ export function SectionFrame({
       {divider ? (
         <div className="pointer-events-none absolute inset-x-0 top-0 z-0 text-cyan/70">
           <TechSectionDivider
-            variant={tone === "violet" ? "SIGNAL" : tone === "cyan" ? "NETWORK" : "DATA_LINE"}
+            variant={
+              tone === "violet"
+                ? "SIGNAL"
+                : tone === "cyan"
+                  ? "NETWORK"
+                  : "DATA_LINE"
+            }
             channel={channel}
           />
         </div>

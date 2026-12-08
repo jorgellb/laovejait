@@ -31,12 +31,28 @@ export function ServiceScene({ id }: { id: string }) {
         <FlowPath d="M78 28 H114" delay="0.45s" />
         <FlowPath d="M130 28 H158" delay="0.9s" />
         <rect x="10" y="16" width="16" height="22" stroke="currentColor" />
-        <path d="M14 22 H22 M14 26 H20 M14 30 H22" stroke="currentColor" opacity="0.7" />
+        <path
+          d="M14 22 H22 M14 26 H20 M14 30 H22"
+          stroke="currentColor"
+          opacity="0.7"
+        />
         <circle cx="70" cy="28" r="8" stroke="currentColor" />
         <circle cx="70" cy="28" r="2" fill="currentColor" />
-        <circle cx="122" cy="28" r="8" stroke="currentColor" className="text-violet" />
+        <circle
+          cx="122"
+          cy="28"
+          r="8"
+          stroke="currentColor"
+          className="text-violet"
+        />
         <circle cx="166" cy="28" r="6" fill="currentColor" />
-        <text x="10" y="56" fill="currentColor" fontSize="7" fontFamily="ui-monospace, monospace">
+        <text
+          x="10"
+          y="56"
+          fill="currentColor"
+          fontSize="7"
+          fontFamily="ui-monospace, monospace"
+        >
           DOCUMENT → VECTOR → AI
         </text>
       </Frame>
@@ -53,7 +69,10 @@ export function ServiceScene({ id }: { id: string }) {
         <circle cx="20" cy="30" r="1.6" fill="currentColor" />
         <FlowPath d="M58 33 H96" />
         <rect x="96" y="16" width="70" height="32" stroke="currentColor" />
-        <path d="M104 26 H154 M104 34 H146 M104 42 H150" stroke="currentColor" />
+        <path
+          d="M104 26 H154 M104 34 H146 M104 42 H150"
+          stroke="currentColor"
+        />
       </Frame>
     );
   }
@@ -61,32 +80,80 @@ export function ServiceScene({ id }: { id: string }) {
   if (id === "ciberseguridad") {
     return (
       <Frame>
-        <text x="8" y="12" fill="currentColor" fontSize="6.5" fontFamily="ui-monospace, monospace">
+        <text
+          x="8"
+          y="12"
+          fill="currentColor"
+          fontSize="6.5"
+          fontFamily="ui-monospace, monospace"
+        >
           INTERNET
         </text>
         <FlowPath d="M28 16 V26" />
         <rect x="8" y="26" width="40" height="14" stroke="currentColor" />
-        <text x="14" y="36" fill="currentColor" fontSize="7" fontFamily="ui-monospace, monospace">
+        <text
+          x="14"
+          y="36"
+          fill="currentColor"
+          fontSize="7"
+          fontFamily="ui-monospace, monospace"
+        >
           FW
         </text>
         <FlowPath d="M28 40 V50" delay="0.4s" />
-        <text x="56" y="22" fill="#94a3b8" fontSize="6.5" fontFamily="ui-monospace, monospace">
+        <text
+          x="56"
+          y="22"
+          fill="#94a3b8"
+          fontSize="6.5"
+          fontFamily="ui-monospace, monospace"
+        >
           STAFF
         </text>
-        <text x="56" y="36" fill="#94a3b8" fontSize="6.5" fontFamily="ui-monospace, monospace">
+        <text
+          x="56"
+          y="36"
+          fill="#94a3b8"
+          fontSize="6.5"
+          fontFamily="ui-monospace, monospace"
+        >
           TPV
         </text>
-        <text x="56" y="50" fill="#94a3b8" fontSize="6.5" fontFamily="ui-monospace, monospace">
+        <text
+          x="56"
+          y="50"
+          fill="#94a3b8"
+          fontSize="6.5"
+          fontFamily="ui-monospace, monospace"
+        >
           GUEST
         </text>
         <FlowPath d="M108 16 V50" delay="0.8s" />
-        <text x="118" y="20" fill="currentColor" fontSize="6.5" fontFamily="ui-monospace, monospace">
+        <text
+          x="118"
+          y="20"
+          fill="currentColor"
+          fontSize="6.5"
+          fontFamily="ui-monospace, monospace"
+        >
           3-2-1
         </text>
-        <text x="118" y="36" fill="#94a3b8" fontSize="6.5" fontFamily="ui-monospace, monospace">
+        <text
+          x="118"
+          y="36"
+          fill="#94a3b8"
+          fontSize="6.5"
+          fontFamily="ui-monospace, monospace"
+        >
           LOCAL
         </text>
-        <text x="118" y="52" fill="#94a3b8" fontSize="6.5" fontFamily="ui-monospace, monospace">
+        <text
+          x="118"
+          y="52"
+          fill="#94a3b8"
+          fontSize="6.5"
+          fontFamily="ui-monospace, monospace"
+        >
           OFFSITE
         </text>
       </Frame>
@@ -97,7 +164,13 @@ export function ServiceScene({ id }: { id: string }) {
     return (
       <Frame>
         <rect x="70" y="8" width="40" height="16" stroke="currentColor" />
-        <text x="76" y="19" fill="currentColor" fontSize="7" fontFamily="ui-monospace, monospace">
+        <text
+          x="76"
+          y="19"
+          fill="currentColor"
+          fontSize="7"
+          fontFamily="ui-monospace, monospace"
+        >
           SWITCH
         </text>
         <FlowPath d="M90 24 V40" />
@@ -105,10 +178,22 @@ export function ServiceScene({ id }: { id: string }) {
         <circle cx="28" cy="52" r="5" stroke="currentColor" />
         <circle cx="90" cy="52" r="5" stroke="currentColor" />
         <circle cx="152" cy="52" r="5" stroke="currentColor" />
-        <text x="20" y="40" fill="#94a3b8" fontSize="6" fontFamily="ui-monospace, monospace">
+        <text
+          x="20"
+          y="40"
+          fill="#94a3b8"
+          fontSize="6"
+          fontFamily="ui-monospace, monospace"
+        >
           AP
         </text>
-        <text x="142" y="40" fill="#94a3b8" fontSize="6" fontFamily="ui-monospace, monospace">
+        <text
+          x="142"
+          y="40"
+          fill="#94a3b8"
+          fontSize="6"
+          fontFamily="ui-monospace, monospace"
+        >
           TPV
         </text>
       </Frame>
@@ -118,11 +203,27 @@ export function ServiceScene({ id }: { id: string }) {
   return (
     <Frame>
       <rect x="16" y="12" width="54" height="36" stroke="currentColor" />
-      <path d="M24 22 H58 M24 30 H50 M24 38 H54" stroke="currentColor" opacity="0.7" />
+      <path
+        d="M24 22 H58 M24 30 H50 M24 38 H54"
+        stroke="currentColor"
+        opacity="0.7"
+      />
       <FlowPath d="M70 30 H108" />
-      <circle cx="126" cy="30" r="16" stroke="currentColor" className="node-ring" />
+      <circle
+        cx="126"
+        cy="30"
+        r="16"
+        stroke="currentColor"
+        className="node-ring"
+      />
       <circle cx="126" cy="30" r="4" fill="currentColor" />
-      <text x="108" y="58" fill="currentColor" fontSize="7" fontFamily="ui-monospace, monospace">
+      <text
+        x="108"
+        y="58"
+        fill="currentColor"
+        fontSize="7"
+        fontFamily="ui-monospace, monospace"
+      >
         SCAN
       </text>
     </Frame>
@@ -138,7 +239,13 @@ export function SectorScene({ id }: { id: "tourism" | "industry" | "mixed" }) {
         <circle cx="18" cy="18" r="4" stroke="currentColor" />
         <circle cx="78" cy="18" r="4" stroke="currentColor" />
         <circle cx="146" cy="18" r="4" fill="currentColor" />
-        <text x="160" y="21" fill="currentColor" fontSize="6.5" fontFamily="ui-monospace, monospace">
+        <text
+          x="160"
+          y="21"
+          fill="currentColor"
+          fontSize="6.5"
+          fontFamily="ui-monospace, monospace"
+        >
           AI
         </text>
         <FlowPath d="M18 48 H70" delay="0.2s" />
@@ -146,10 +253,22 @@ export function SectorScene({ id }: { id: "tourism" | "industry" | "mixed" }) {
         <circle cx="18" cy="48" r="4" stroke="currentColor" />
         <rect x="70" y="41" width="16" height="14" stroke="currentColor" />
         <circle cx="146" cy="48" r="4" stroke="currentColor" />
-        <text x="8" y="34" fill="#94a3b8" fontSize="6" fontFamily="ui-monospace, monospace">
+        <text
+          x="8"
+          y="34"
+          fill="#94a3b8"
+          fontSize="6"
+          fontFamily="ui-monospace, monospace"
+        >
           BOOKING → PMS → GUEST
         </text>
-        <text x="8" y="66" fill="#94a3b8" fontSize="6" fontFamily="ui-monospace, monospace">
+        <text
+          x="8"
+          y="66"
+          fill="#94a3b8"
+          fontSize="6"
+          fontFamily="ui-monospace, monospace"
+        >
           INTERNET → FW → STAFF / TPV
         </text>
       </Frame>
@@ -165,10 +284,22 @@ export function SectorScene({ id }: { id: "tourism" | "industry" | "mixed" }) {
         <circle cx="112" cy="36" r="4" stroke="currentColor" />
         <circle cx="160" cy="36" r="4" stroke="currentColor" />
         <circle cx="204" cy="36" r="4" fill="currentColor" />
-        <text x="8" y="18" fill="currentColor" fontSize="6.5" fontFamily="ui-monospace, monospace">
+        <text
+          x="8"
+          y="18"
+          fill="currentColor"
+          fontSize="6.5"
+          fontFamily="ui-monospace, monospace"
+        >
           PDF / EMAIL / ALBARÁN
         </text>
-        <text x="52" y="58" fill="#94a3b8" fontSize="6.5" fontFamily="ui-monospace, monospace">
+        <text
+          x="52"
+          y="58"
+          fill="#94a3b8"
+          fontSize="6.5"
+          fontFamily="ui-monospace, monospace"
+        >
           OCR → EXTRACTION → ERP → RAG
         </text>
       </Frame>
@@ -182,7 +313,13 @@ export function SectorScene({ id }: { id: "tourism" | "industry" | "mixed" }) {
       <circle cx="120" cy="32" r="5" stroke="currentColor" />
       <circle cx="168" cy="32" r="5" stroke="currentColor" />
       <circle cx="204" cy="32" r="5" fill="currentColor" />
-      <text x="12" y="54" fill="#94a3b8" fontSize="6.5" fontFamily="ui-monospace, monospace">
+      <text
+        x="12"
+        y="54"
+        fill="#94a3b8"
+        fontSize="6.5"
+        fontFamily="ui-monospace, monospace"
+      >
         EMAIL · DOCS · CRM · BACKUP · AI
       </text>
     </Frame>

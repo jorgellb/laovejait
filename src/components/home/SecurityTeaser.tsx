@@ -17,7 +17,9 @@ export function SecurityTeaser() {
             description="Identidad, perímetro, puesto, datos y copias que se pueden restaurar. El tráfico esperado pasa; lo que no debe, se detiene. El detalle está en la página de ciberseguridad."
           />
           <div className="mt-8">
-            <CyberButton href="/ciberseguridad">Abrir ciberseguridad</CyberButton>
+            <CyberButton href="/ciberseguridad">
+              Abrir ciberseguridad
+            </CyberButton>
           </div>
         </div>
       </div>

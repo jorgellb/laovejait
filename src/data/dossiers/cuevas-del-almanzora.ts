@@ -13,9 +13,11 @@ export const cuevasDelAlmanzora = {
   metaTitle: "Informático en Cuevas del Almanzora | La Oveja IT",
   metaDescription:
     "Informático en Cuevas del Almanzora para conectar administración y centros de trabajo, con copias fuera del despacho y archivos que no viajan en un USB.",
-  cardBlurb: "Administración en el núcleo, producción a kilómetros. El archivo tiene que viajar.",
+  cardBlurb:
+    "Administración en el núcleo, producción a kilómetros. El archivo tiene que viajar.",
   eyebrow: "DISPERSIÓN // CUEVAS DEL ALMANZORA",
-  heroTitle: "La administración está en el núcleo. La producción, a kilómetros.",
+  heroTitle:
+    "La administración está en el núcleo. La producción, a kilómetros.",
   heroDescription:
     "Cuevas del Almanzora mezcla agricultura, industria y servicios dispersos. El problema no es «tener internet»: es que archivos, permisos y copias no viajen de forma fiable entre sede y centro de trabajo.",
   primaryCta: "Ver enlace entre sedes",
@@ -86,8 +88,7 @@ export const cuevasDelAlmanzora = {
         "Sí, con planificación. El diagnóstico inicial suele ser remoto. Rack, cableado o un NAS se ven in situ. Si hay varios centros, documentamos la red para no depender de memoria oral.",
     },
     {
-      question:
-        "¿Una VPN es siempre la respuesta entre sede y finca?",
+      question: "¿Una VPN es siempre la respuesta entre sede y finca?",
       answer:
         "No siempre. A veces basta un acceso a archivos con cuentas nominales y MFA. La VPN tiene sentido cuando hay que tratar la finca como extensión de la LAN. Se elige por el software, no por el folleto.",
     },
@@ -98,8 +99,7 @@ export const cuevasDelAlmanzora = {
         "Si están en un repositorio con permisos, sí. Un RAG no inventa un certificado que vive en un cajón. El trabajo previo es localizar, digitalizar con calidad razonable y decidir quién pregunta.",
     },
     {
-      question:
-        "¿El marcador del mapa es vuestra oficina en Cuevas?",
+      question: "¿El marcador del mapa es vuestra oficina en Cuevas?",
       answer:
         "No. Es el núcleo urbano del municipio. La Oveja no reclama una sede en cada término. El pin es geografía para orientar la visita, no un dato de registro.",
     },

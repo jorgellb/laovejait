@@ -4,11 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { CyberButton } from "@/components/ui/CyberButton";
-import {
-  navGroups,
-  primaryNav,
-  type NavGroup,
-} from "@/data/site-nav";
+import { navGroups, primaryNav, type NavGroup } from "@/data/site-nav";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -74,7 +70,12 @@ export function Navbar() {
           compact ? "py-2" : "py-3",
         )}
       >
-        <Link href="/" className="flex items-center gap-3" onClick={close} scroll>
+        <Link
+          href="/"
+          className="flex items-center gap-3"
+          onClick={close}
+          scroll
+        >
           <span aria-hidden="true" className="grid size-8 grid-cols-2 gap-0.5">
             <span className="bg-cyan" />
             <span className="border border-cyan" />
@@ -159,7 +160,10 @@ export function Navbar() {
               )}
             />
             <span
-              className={cn("block h-px w-5 bg-foreground", open && "opacity-0")}
+              className={cn(
+                "block h-px w-5 bg-foreground",
+                open && "opacity-0",
+              )}
             />
             <span
               className={cn(
@@ -177,7 +181,12 @@ export function Navbar() {
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background-secondary xl:hidden"
         >
           <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Móvil">
-            <Link href="/" scroll className="px-2 py-3 text-foreground" onClick={close}>
+            <Link
+              href="/"
+              scroll
+              className="px-2 py-3 text-foreground"
+              onClick={close}
+            >
               Inicio
             </Link>
             {navGroups
@@ -283,7 +292,8 @@ function DesktopGroup({
   const panelId = useId();
   const wrapRef = useRef<HTMLDivElement>(null);
   const [openFor, setOpenFor] = useState<string | null>(null);
-  const columns = group.id === "cobertura" ? "sm:grid-cols-2 min-w-[22rem]" : "min-w-[16rem]";
+  const columns =
+    group.id === "cobertura" ? "sm:grid-cols-2 min-w-[22rem]" : "min-w-[16rem]";
   const open = openFor === pathname;
 
   function closePanel() {
@@ -322,7 +332,9 @@ function DesktopGroup({
         id={panelId}
         className={cn(
           "absolute top-full left-0 z-50 pt-2 transition duration-150",
-          open ? "visible opacity-100" : "invisible opacity-0 pointer-events-none",
+          open
+            ? "visible opacity-100"
+            : "invisible opacity-0 pointer-events-none",
         )}
       >
         <ul

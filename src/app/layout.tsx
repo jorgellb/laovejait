@@ -37,7 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
         <noscript>
           <style>
-            {".dossier-motion{opacity:1!important;transform:none!important;clip-path:none!important}.dossier-motion-fx{visibility:hidden!important}"}
+            {
+              ".dossier-motion{opacity:1!important;transform:none!important;clip-path:none!important}.dossier-motion-fx{visibility:hidden!important}"
+            }
           </style>
         </noscript>
         <Suspense fallback={null}>

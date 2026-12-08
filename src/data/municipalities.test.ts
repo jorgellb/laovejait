@@ -147,7 +147,8 @@ describe("municipality dossiers are unique", () => {
         `${item.slug} title ${item.metaTitle.length}: ${item.metaTitle}`,
       );
       assert.ok(
-        item.metaDescription.length >= 110 && item.metaDescription.length <= 170,
+        item.metaDescription.length >= 110 &&
+          item.metaDescription.length <= 170,
         `${item.slug} description ${item.metaDescription.length}: ${item.metaDescription}`,
       );
       assert.match(item.indexHeading, /informático/i);

@@ -82,8 +82,8 @@ export default function SoportePage() {
       <CopyBlock index="02" title="Remoto y presencial">
         <p>
           El diagnóstico inicial suele ser remoto. La visita se programa en el
-          Levante Almeriense cuando hay que intervenir in situ. No prometemos
-          un reloj de 24/7 que no operamos: prometemos un canal técnico y un
+          Levante Almeriense cuando hay que intervenir in situ. No prometemos un
+          reloj de 24/7 que no operamos: prometemos un canal técnico y un
           desplazamiento cuando el problema lo exige.
         </p>
       </CopyBlock>

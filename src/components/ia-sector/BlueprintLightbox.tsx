@@ -77,14 +77,22 @@ export function BlueprintLightbox({
               <CyberButton
                 type="button"
                 variant="ghost"
-                onClick={() => setZoom((value) => Math.max(1, Number((value - 0.25).toFixed(2))))}
+                onClick={() =>
+                  setZoom((value) =>
+                    Math.max(1, Number((value - 0.25).toFixed(2))),
+                  )
+                }
               >
                 Reducir
               </CyberButton>
               <CyberButton
                 type="button"
                 variant="ghost"
-                onClick={() => setZoom((value) => Math.min(3, Number((value + 0.25).toFixed(2))))}
+                onClick={() =>
+                  setZoom((value) =>
+                    Math.min(3, Number((value + 0.25).toFixed(2))),
+                  )
+                }
               >
                 Ampliar
               </CyberButton>

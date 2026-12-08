@@ -60,7 +60,10 @@ export default function IaPorSectorPage() {
             <Breadcrumbs
               items={[
                 { name: "Inicio", href: "/" },
-                { name: "Inteligencia Artificial", href: "/inteligencia-artificial" },
+                {
+                  name: "Inteligencia Artificial",
+                  href: "/inteligencia-artificial",
+                },
                 { name: "IA por sector" },
               ]}
             />
@@ -71,12 +74,12 @@ export default function IaPorSectorPage() {
             <p className="mt-6 max-w-2xl text-lg text-muted">
               Cada empresa genera datos, documentos, decisiones y trabajo
               repetitivo de forma diferente. Estos modelos muestran cómo diseñar
-              una capa de inteligencia conectada con los sistemas existentes para
-              asistir, automatizar y medir procesos reales.
+              una capa de inteligencia conectada con los sistemas existentes
+              para asistir, automatizar y medir procesos reales.
             </p>
             <p className="mt-4 max-w-2xl text-muted">
-              No todas las empresas necesitan el mismo agente, el mismo modelo ni
-              la misma automatización. El objetivo es reducir trabajo manual,
+              No todas las empresas necesitan el mismo agente, el mismo modelo
+              ni la misma automatización. El objetivo es reducir trabajo manual,
               mejorar decisiones y construir procesos mantenibles.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -107,7 +110,10 @@ export default function IaPorSectorPage() {
                 sizes="(min-width: 1024px) 520px, 100vw"
                 className="h-auto w-full object-contain"
               />
-              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Capas del ecosistema">
+              <ul
+                className="mt-4 flex flex-wrap gap-2"
+                aria-label="Capas del ecosistema"
+              >
                 {ecosystemLabels.map((label) => (
                   <li
                     key={label}
@@ -129,7 +135,10 @@ export default function IaPorSectorPage() {
         <div className="mx-auto max-w-7xl">
           <ol className="grid gap-3 md:grid-cols-5">
             {pipeline.map((step, index) => (
-              <li key={step.title} className="border border-border bg-background-panel/70 px-4 py-4">
+              <li
+                key={step.title}
+                className="border border-border bg-background-panel/70 px-4 py-4"
+              >
                 <p className="font-mono text-[0.58rem] tracking-[0.16em] text-cyan">
                   {String(index + 1).padStart(2, "0")} {"//"} {step.title}
                 </p>
@@ -140,10 +149,7 @@ export default function IaPorSectorPage() {
         </div>
       </section>
 
-      <section
-        id="sectores"
-        className="scroll-mt-28 px-4 py-16 sm:px-6"
-      >
+      <section id="sectores" className="scroll-mt-28 px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <p className="tech-label">SELECTOR</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -151,8 +157,8 @@ export default function IaPorSectorPage() {
           </h2>
           <p className="mt-4 max-w-3xl text-muted">
             Cada ficha es un modelo conceptual. No son casos de cliente ni
-            resultados medidos. Sirven para ver dónde podría entrar la IA y dónde
-            debe seguir decidiendo una persona.
+            resultados medidos. Sirven para ver dónde podría entrar la IA y
+            dónde debe seguir decidiendo una persona.
           </p>
           <div className="mt-10">
             <SectorHubGrid />

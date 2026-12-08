@@ -10,21 +10,33 @@ const areas = [
     title: "INTELIGENCIA ARTIFICIAL",
     href: "/inteligencia-artificial",
     body: "Consultar conocimiento propio, asistir a personas y ejecutar tareas con límites. El modelo entra cuando hay fuentes, permisos y un proceso medible.",
-    items: ["RAG sobre documentación interna", "Agentes con aprobación humana", "Integración con ERP, correo y APIs"],
+    items: [
+      "RAG sobre documentación interna",
+      "Agentes con aprobación humana",
+      "Integración con ERP, correo y APIs",
+    ],
   },
   {
     index: "02",
     title: "INFRAESTRUCTURA",
     href: "/infraestructura-ti",
     body: "Servidores, almacenamiento e identidad para que la oficina no dependa de un equipo sin copias ni inventario.",
-    items: ["Windows Server y Linux", "Virtualización y NAS", "Monitorización y migraciones"],
+    items: [
+      "Windows Server y Linux",
+      "Virtualización y NAS",
+      "Monitorización y migraciones",
+    ],
   },
   {
     index: "03",
     title: "CIBERSEGURIDAD",
     href: "/ciberseguridad",
     body: "Menos superficie de ataque y mejor recuperación. Capas visibles: identidad, perímetro, puesto, datos y backup probado.",
-    items: ["MFA y control de acceso", "Firewall y endpoint", "Copias recuperables"],
+    items: [
+      "MFA y control de acceso",
+      "Firewall y endpoint",
+      "Copias recuperables",
+    ],
   },
   {
     index: "04",
@@ -38,20 +50,33 @@ const areas = [
     title: "SOPORTE",
     href: "/soporte-tecnico",
     body: "Diagnóstico de causa raíz en puesto, servidor, red y software. Remoto cuando basta; visita en la comarca cuando hay que tocar la instalación.",
-    items: ["Incidencia y documentación", "PCs, servidor y red", "De la avería al mantenimiento"],
+    items: [
+      "Incidencia y documentación",
+      "PCs, servidor y red",
+      "De la avería al mantenimiento",
+    ],
   },
   {
     index: "06",
     title: "MANTENIMIENTO",
     href: "/mantenimiento-informatico",
     body: "Contrato para revisar ordenadores, servidores, red y copias antes de que paren la oficina. La cuota y el alcance se escriben en el presupuesto.",
-    items: ["Revisión periódica", "Actualizaciones y copias", "Soporte dentro del contrato"],
+    items: [
+      "Revisión periódica",
+      "Actualizaciones y copias",
+      "Soporte dentro del contrato",
+    ],
   },
 ];
 
 export function Capabilities() {
   return (
-    <SectionFrame id="capacidades" aliasId="servicios" className="scroll-mt-28" channel="02">
+    <SectionFrame
+      id="capacidades"
+      aliasId="servicios"
+      className="scroll-mt-28"
+      channel="02"
+    >
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="CAPACIDADES"
@@ -68,7 +93,9 @@ export function Capabilities() {
                 {area.index}
               </p>
               <div>
-                <h3 className="text-xl font-semibold tracking-tight">{area.title}</h3>
+                <h3 className="text-xl font-semibold tracking-tight">
+                  {area.title}
+                </h3>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
                   {area.body}
                 </p>

@@ -8,7 +8,10 @@ const src = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 describe("site navigation files", () => {
   it("keeps IA por sector as a first-level header destination", () => {
-    const navbar = readFileSync(join(src, "components/layout/Navbar.tsx"), "utf8");
+    const navbar = readFileSync(
+      join(src, "components/layout/Navbar.tsx"),
+      "utf8",
+    );
     const siteNav = readFileSync(join(src, "data/site-nav.ts"), "utf8");
     assert.match(siteNav, /iaPorSector: \{ href: "\/ia-por-sector"/);
     assert.match(navbar, /primaryNav\.iaPorSector/);

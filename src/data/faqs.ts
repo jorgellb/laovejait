@@ -15,7 +15,8 @@ export const homeFaqs: FaqItem[] = [
       "Ambos. Resolvemos por remoto cuando es suficiente y nos desplazamos por el Levante Almeriense cuando hace falta intervenir in situ: servidores, cableado, Wi-Fi o equipos que no se pueden diagnosticar a distancia.",
   },
   {
-    question: "¿Podéis implantar inteligencia artificial sin enviar documentos sensibles a internet?",
+    question:
+      "¿Podéis implantar inteligencia artificial sin enviar documentos sensibles a internet?",
     answer:
       "Sí se puede diseñar así, pero no todos los proyectos lo requieren. Estudiamos qué datos pueden salir de la organización, qué conviene procesar en local o en un entorno controlado, y qué arquitectura encaja por privacidad, coste y rendimiento. No hay una receta única.",
   },
@@ -25,11 +26,12 @@ export const homeFaqs: FaqItem[] = [
       "Un RAG permite consultar la documentación interna de la empresa —manuales, procedimientos, facturas, catálogos o PDFs— mediante un modelo de lenguaje. En lugar de buscar archivo por archivo, el sistema recupera fragmentos relevantes y formula una respuesta a partir de esa base.",
   },
   {
-    question: "¿Mantenéis servidores y redes existentes o solo instaláis desde cero?",
+    question:
+      "¿Mantenéis servidores y redes existentes o solo instaláis desde cero?",
     answer:
       "Mantenemos lo que ya funciona y lo corregimos si está mal dimensionado. También desplegamos servidores, copias, firewalls o redes nuevas cuando el entorno actual no cubre la operativa o introduce demasiados riesgos.",
   },
-    {
+  {
     question: "¿Cómo se empieza un proyecto?",
     answer:
       "Con un diagnóstico: inventario de infraestructura, procesos, riesgos y objetivos. A partir de ahí proponemos una arquitectura concreta —soporte, servidores, seguridad o IA— y solo desplegamos lo que el negocio necesita.",

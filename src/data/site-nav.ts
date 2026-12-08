@@ -39,14 +39,24 @@ export const coverageLinks: NavLink[] = [
 ];
 
 export const navGroups: NavGroup[] = [
-  { id: "servicios", href: "/servicios", label: "Servicios", items: serviceLinks },
+  {
+    id: "servicios",
+    href: "/servicios",
+    label: "Servicios",
+    items: serviceLinks,
+  },
   {
     id: "ia",
     href: "/inteligencia-artificial",
     label: "Inteligencia Artificial",
     items: iaLinks,
   },
-  { id: "cobertura", href: "/cobertura", label: "Cobertura", items: coverageLinks },
+  {
+    id: "cobertura",
+    href: "/cobertura",
+    label: "Cobertura",
+    items: coverageLinks,
+  },
 ];
 
 export const primaryNav = {

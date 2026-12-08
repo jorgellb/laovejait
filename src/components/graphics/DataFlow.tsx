@@ -9,7 +9,13 @@ type FlowPathProps = {
 export function FlowPath({ d, className, delay = "0s" }: FlowPathProps) {
   return (
     <g className={className} aria-hidden="true">
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1" opacity="0.22" />
+      <path
+        d={d}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+        opacity="0.22"
+      />
       <path
         d={d}
         fill="none"
@@ -40,9 +46,18 @@ export function FlowNode({
 }) {
   const r = hub ? 22 : 11;
   return (
-    <g transform={`translate(${x} ${y})`} className={accent ? "text-violet" : "text-cyan"}>
+    <g
+      transform={`translate(${x} ${y})`}
+      className={accent ? "text-violet" : "text-cyan"}
+    >
       {hub ? (
-        <circle r="34" fill="none" stroke="currentColor" className="node-ring" opacity="0.35" />
+        <circle
+          r="34"
+          fill="none"
+          stroke="currentColor"
+          className="node-ring"
+          opacity="0.35"
+        />
       ) : null}
       <circle
         r={r}
@@ -83,7 +98,11 @@ export function FlowNode({
 
 export function DataFlow({ className, d }: { className?: string; d: string }) {
   return (
-    <svg aria-hidden="true" className={cn("overflow-visible", className)} viewBox="0 0 100 12">
+    <svg
+      aria-hidden="true"
+      className={cn("overflow-visible", className)}
+      viewBox="0 0 100 12"
+    >
       <FlowPath d={d} />
     </svg>
   );

@@ -35,9 +35,9 @@ export function SectorBlueprintFigure({
           {sector.image.brandHold ? (
             <>
               {" "}
-              El esquema visual de esta página es una versión neutra: la ilustración
-              original contiene marcas de terceros y no se publica como caso de
-              cliente.
+              El esquema visual de esta página es una versión neutra: la
+              ilustración original contiene marcas de terceros y no se publica
+              como caso de cliente.
             </>
           ) : null}
         </p>

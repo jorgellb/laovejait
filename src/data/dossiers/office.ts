@@ -137,7 +137,8 @@ export const officeBySlug: Record<string, OfficeDesk> = {
   },
   garrucha: {
     eyebrow: "PC DE CAJA",
-    title: "En la sala el ordenador se formatea, imprime y se protege entre servicios",
+    title:
+      "En la sala el ordenador se formatea, imprime y se protege entre servicios",
     lead: "En Garrucha el puesto de oficina es el de caja y el de gerencia: dejar el sistema a cero, que la impresora de cuenta responda y que un virus no abra ventanas a mediodía.",
     tasks: [
       {
@@ -271,7 +272,8 @@ export const officeBySlug: Record<string, OfficeDesk> = {
   },
   "cuevas-del-almanzora": {
     eyebrow: "DESPACHO DE SEDE",
-    title: "En la sede el ordenador se vuelve a montar, imprime y se puede abrir desde el campo",
+    title:
+      "En la sede el ordenador se vuelve a montar, imprime y se puede abrir desde el campo",
     lead: "En Cuevas del Almanzora el puesto de oficina está en el núcleo y a veces lo consulta quien está fuera: sistema rehecho, escáner, malware y carpetas que llegan al centro de trabajo.",
     tasks: [
       {
@@ -338,7 +340,8 @@ export const officeBySlug: Record<string, OfficeDesk> = {
   },
   pulpi: {
     eyebrow: "OFICINA DE NAVE",
-    title: "El PC de administración de la nave se rehace, se etiqueta y se aligera",
+    title:
+      "El PC de administración de la nave se rehace, se etiqueta y se aligera",
     lead: "En Pulpí el informático de oficina está al lado de la línea: reinstalar el puesto, dejar la etiquetadora, quitar malware y que el arranque no se coma el turno.",
     tasks: [
       {
@@ -405,7 +408,8 @@ export const officeBySlug: Record<string, OfficeDesk> = {
   },
   carboneras: {
     eyebrow: "LOCAL Y OFICINA",
-    title: "El ordenador de terraza y el de la oficina técnica no se tratan igual",
+    title:
+      "El ordenador de terraza y el de la oficina técnica no se tratan igual",
     lead: "En Carboneras hay dos puestos: el del local de costa y el de quien lleva proyectos. Los dos se reinstalan, imprimen, se protegen y se aligeran, con otra prioridad.",
     tasks: [
       {
@@ -472,7 +476,8 @@ export const officeBySlug: Record<string, OfficeDesk> = {
   },
   antas: {
     eyebrow: "EL PC DE LA MESA",
-    title: "En Antas casi todo pasa por un ordenador: se formatea, se imprime y se le quita el lastre",
+    title:
+      "En Antas casi todo pasa por un ordenador: se formatea, se imprime y se le quita el lastre",
     lead: "El informático de oficina en Antas empieza por ese puesto único: formateo cuando toca, impresora compartida, virus fuera y un arranque que no se coma la mañana de almacén.",
     tasks: [
       {
@@ -539,7 +544,8 @@ export const officeBySlug: Record<string, OfficeDesk> = {
   },
   turre: {
     eyebrow: "PORTÁTIL DE GESTIÓN",
-    title: "Apartamento, taller o despacho: el ordenador de cada uno se trata aparte",
+    title:
+      "Apartamento, taller o despacho: el ordenador de cada uno se trata aparte",
     lead: "En Turre el puesto de oficina cambia con el oficio. Se reconstruye el sistema, se deja la impresora que toca, se quita el malware y se aligera el portátil que acumula temporadas.",
     tasks: [
       {
@@ -606,7 +612,8 @@ export const officeBySlug: Record<string, OfficeDesk> = {
   },
   bedar: {
     eyebrow: "EQUIPO DE LA CASA",
-    title: "En sierra el ordenador se deja usable: sistema, impresora, virus y poco más",
+    title:
+      "En sierra el ordenador se deja usable: sistema, impresora, virus y poco más",
     lead: "En Bédar el informático de oficina trabaja a escala de un alojamiento o un autónomo: empezar de cero si hace falta, una impresora pequeña, quitar una infección y que el remoto baste.",
     tasks: [
       {
@@ -645,7 +652,8 @@ export const officeBySlug: Record<string, OfficeDesk> = {
           "Al equipo nuevo pasan reservas, correo e impresora. El resto se queda si no es del negocio.",
       },
       {
-        label: "Actualizaciones en remoto, con cita si el equipo se queda colgado",
+        label:
+          "Actualizaciones en remoto, con cita si el equipo se queda colgado",
         detail:
           "Los parches se intentan a distancia. Si el equipo no vuelve, se programa la visita.",
       },
@@ -673,7 +681,8 @@ export const officeBySlug: Record<string, OfficeDesk> = {
   },
   lubrin: {
     eyebrow: "ESCALA DEL PUESTO",
-    title: "Se reinstala, se imprime y se protege lo que cabe en un negocio pequeño",
+    title:
+      "Se reinstala, se imprime y se protege lo que cabe en un negocio pequeño",
     lead: "En Lubrín el informático de oficina no trae un catálogo de hotel. Trae el puesto: sistema limpio, impresora de sobremesa, protección que se actualiza y un PC que vuelve a ir.",
     tasks: [
       {
@@ -740,7 +749,8 @@ export const officeBySlug: Record<string, OfficeDesk> = {
   },
   "los-gallardos": {
     eyebrow: "PUESTO DE NAVE",
-    title: "En el corredor el PC de oficina se clona, imprime albaranes y no se mezcla con el taller",
+    title:
+      "En el corredor el PC de oficina se clona, imprime albaranes y no se mezcla con el taller",
     lead: "En Los Gallardos el informático de oficina separa el puesto de administración del de la máquina: reinstalar, impresora de albarán, amenazas fuera y un arranque que no pare el parte.",
     tasks: [
       {

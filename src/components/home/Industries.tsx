@@ -54,7 +54,10 @@ export function Industries() {
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {sectors.map((sector) => (
-            <TechPanel key={sector.title} className="flex h-full flex-col overflow-visible">
+            <TechPanel
+              key={sector.title}
+              className="flex h-full flex-col overflow-visible"
+            >
               <SectorScene id={sector.scene} />
               <h3 className="text-xl font-semibold">{sector.title}</h3>
               <p className="mt-2 font-mono text-[0.62rem] tracking-[0.16em] text-cyan uppercase">

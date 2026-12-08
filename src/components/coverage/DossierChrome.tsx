@@ -48,7 +48,13 @@ function heroSlot(
   node: ReactNode,
 ) {
   if (layout === "vera-hub") {
-    const delay = { eyebrow: 0.04, title: 0.12, lead: 0.22, body: 0.32, actions: 0.44 }[slot];
+    const delay = {
+      eyebrow: 0.04,
+      title: 0.12,
+      lead: 0.22,
+      body: 0.32,
+      actions: 0.44,
+    }[slot];
     return (
       <HubBlock delay={delay} fade={slot !== "title"}>
         {node}
@@ -56,7 +62,13 @@ function heroSlot(
     );
   }
   if (layout === "huercal-stack") {
-    const delay = { eyebrow: 0.02, title: 0.1, lead: 0.2, body: 0.32, actions: 0.44 }[slot];
+    const delay = {
+      eyebrow: 0.02,
+      title: 0.1,
+      lead: 0.2,
+      body: 0.32,
+      actions: 0.44,
+    }[slot];
     return (
       <StackBlock delay={delay} emphasis={slot === "title"}>
         {node}
@@ -116,7 +128,9 @@ export function DossierHero({
       {heroSlot(
         layout,
         "body",
-        <p className="mt-5 max-w-3xl text-lg text-muted">{municipality.heroDescription}</p>,
+        <p className="mt-5 max-w-3xl text-lg text-muted">
+          {municipality.heroDescription}
+        </p>,
       )}
       {heroSlot(
         layout,
@@ -131,15 +145,15 @@ export function DossierHero({
     </div>
   );
   const stack = layout === "huercal-stack";
-  const framedMedia = !media
-    ? null
-    : layout === "vera-hub"
-      ? <HubStill>{media}</HubStill>
-      : stack
-        ? <StackStill>{media}</StackStill>
-        : corridor
-          ? <CorridorSlide distance={-64}>{media}</CorridorSlide>
-          : <div className="min-w-0">{media}</div>;
+  const framedMedia = !media ? null : layout === "vera-hub" ? (
+    <HubStill>{media}</HubStill>
+  ) : stack ? (
+    <StackStill>{media}</StackStill>
+  ) : corridor ? (
+    <CorridorSlide distance={-64}>{media}</CorridorSlide>
+  ) : (
+    <div className="min-w-0">{media}</div>
+  );
 
   return (
     <article
@@ -288,7 +302,11 @@ export function DossierStory({
 
   if (municipality.layout === "gallardos-corridor") {
     return (
-      <CorridorSlide distance={-36} play="view" className={cn(prose && "max-w-3xl")}>
+      <CorridorSlide
+        distance={-36}
+        play="view"
+        className={cn(prose && "max-w-3xl")}
+      >
         {body}
       </CorridorSlide>
     );
@@ -309,13 +327,7 @@ export function DossierStory({
   return <div className={cn(prose && "max-w-3xl")}>{body}</div>;
 }
 
-function SplitCard({
-  item,
-  tone,
-}: {
-  item: DossierPanel;
-  tone: string;
-}) {
+function SplitCard({ item, tone }: { item: DossierPanel; tone: string }) {
   return (
     <TechPanel className={tone}>
       <p className="tech-label">{item.kicker}</p>
@@ -438,7 +450,11 @@ export function DossierPanels({
     >
       {municipality.panels.map((item, index) =>
         layout === "turre-profiles" ? (
-          <ProfileCard key={item.title} index={index} count={municipality.panels.length}>
+          <ProfileCard
+            key={item.title}
+            index={index}
+            count={municipality.panels.length}
+          >
             <PanelCard item={item} />
           </ProfileCard>
         ) : layout === "gallardos-corridor" ? (
@@ -466,7 +482,9 @@ export function DossierNearby({
   const copy = (
     <div>
       <p className="tech-label">{municipality.nearbyEyebrow}</p>
-      <h2 className="mt-3 text-2xl font-semibold">{municipality.nearbyTitle}</h2>
+      <h2 className="mt-3 text-2xl font-semibold">
+        {municipality.nearbyTitle}
+      </h2>
       <p className="mt-3 max-w-2xl text-muted">{municipality.nearbyBody}</p>
       <div className="mt-6 flex flex-wrap gap-2">
         {nearby.map((item) => (
@@ -505,7 +523,11 @@ export function DossierFaqs({ municipality }: { municipality: Municipality }) {
   );
 }
 
-export function DossierCloser({ municipality }: { municipality: Municipality }) {
+export function DossierCloser({
+  municipality,
+}: {
+  municipality: Municipality;
+}) {
   const contact = dossierContact(municipality, `${municipality.slug}-cierre`);
   return (
     <section className="px-4 py-16 sm:px-6">

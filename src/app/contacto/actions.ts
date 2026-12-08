@@ -34,6 +34,7 @@ export async function submitContact(
   return {
     ok: true,
     error: "",
-    success: "Solicitud enviada. Te contactaremos con los datos que has facilitado.",
+    success:
+      "Solicitud enviada. Te contactaremos con los datos que has facilitado.",
   };
 }

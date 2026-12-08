@@ -57,7 +57,12 @@ export function MunicipalityMaintenance({
         <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight sm:text-3xl">
           {block.title}
         </h2>
-        <SoftItem index={0} layout={municipality.layout} phase="maintenance" className="mt-4 max-w-3xl space-y-4 text-muted">
+        <SoftItem
+          index={0}
+          layout={municipality.layout}
+          phase="maintenance"
+          className="mt-4 max-w-3xl space-y-4 text-muted"
+        >
           <p>{block.lead}</p>
           <p>{block.development}</p>
         </SoftItem>

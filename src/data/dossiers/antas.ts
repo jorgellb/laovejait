@@ -12,9 +12,11 @@ export const antas = {
   metaTitle: "Informático en Antas: copias y puestos | La Oveja IT",
   metaDescription:
     "Mantenimiento informático en Antas para empresas agrícolas y de servicios: sacar las copias del PC del administrador y unir almacén y oficina.",
-  cardBlurb: "Empresas agrícolas y servicios de tamaño medio entre Vera y el Almanzora.",
+  cardBlurb:
+    "Empresas agrícolas y servicios de tamaño medio entre Vera y el Almanzora.",
   eyebrow: "BASELINE // ANTAS",
-  heroTitle: "El servidor no puede ser el PC del administrador y un disco en el cajón.",
+  heroTitle:
+    "El servidor no puede ser el PC del administrador y un disco en el cajón.",
   heroDescription:
     "Antas está entre Vera y el Almanzora, con empresas agrícolas y servicios de tamaño medio. El primer trabajo no es un agente: es identificar lo crítico, sacarlo a un NAS razonable y probar que vuelve.",
   primaryCta: "Sacar las copias del PC",
@@ -23,8 +25,7 @@ export const antas = {
   figureLabel: "STILL // OFICINA DE PYME",
   figureCaption:
     "Escena conceptual de una PYME agrícola o de servicios en Antas. No es una explotación ni un cliente.",
-  figureAlt:
-    "Ilustración de un puesto de administración y copias en Antas.",
+  figureAlt: "Ilustración de un puesto de administración y copias en Antas.",
   mapLabel: "NÚCLEO DE ANTAS",
   mapHud: "EJE VERA–ALMANZORA",
   mapCaption:
@@ -96,8 +97,7 @@ export const antas = {
         "No. Si el hosting es un riesgo —sin MFA, sin copia, buzón lleno— se propone un cambio. Si aguanta y se puede endurecer, se endurece. El criterio es el incidente, no la suscripción.",
     },
     {
-      question:
-        "¿La IA documental es el siguiente paso inevitable?",
+      question: "¿La IA documental es el siguiente paso inevitable?",
       answer:
         "No. En Antas el siguiente paso inevitable suele ser la copia que se restaura. La clasificación de facturas llega cuando hay carpeta y volumen. Si no hay volumen, no hay proyecto.",
     },

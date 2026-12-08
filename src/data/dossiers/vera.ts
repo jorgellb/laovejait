@@ -8,8 +8,7 @@ export const vera = {
   image: coverageStill("vera"),
   map: { lat: 37.2472, lon: -1.8681, zoom: 14 },
   layout: "vera-hub",
-  indexHeading:
-    "Mantenimiento informático en Vera para comercios y almacenes",
+  indexHeading: "Mantenimiento informático en Vera para comercios y almacenes",
   metaTitle: "Informático en Vera: PYMEs y almacenes | La Oveja IT",
   metaDescription:
     "Mantenimiento informático en Vera para comercios, almacenes y despachos: servidor, red de muelle y copias que se restauran de verdad.",
@@ -24,8 +23,7 @@ export const vera = {
   figureLabel: "FICHA // CASCO Y MUELLE",
   figureCaption:
     "Ilustración conceptual de oficina y almacén en Vera. No es la foto de un cliente ni de un local publicado.",
-  figureAlt:
-    "Ilustración de puestos, red y documentación de una PYME en Vera.",
+  figureAlt: "Ilustración de puestos, red y documentación de una PYME en Vera.",
   mapLabel: "NÚCLEO URBANO // VERA",
   mapHud: "REF COMERCIAL",
   mapCaption:

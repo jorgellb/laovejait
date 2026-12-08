@@ -35,7 +35,10 @@ describe("web mercator dark tiles", () => {
     assert.ok(window.markerY > 0 && window.markerY < 1);
     assert.match(window.tiles[0].baseUrl, /World_Dark_Gray_Base/);
     assert.match(window.tiles[0].labelUrl, /World_Dark_Gray_Reference/);
-    assert.match(formatGeoReadout(37.2472, -1.8681), /N 37\.2472°\s+W 1\.8681°/);
+    assert.match(
+      formatGeoReadout(37.2472, -1.8681),
+      /N 37\.2472°\s+W 1\.8681°/,
+    );
     assert.equal(
       osmMapUrl(37.2472, -1.8681, 14),
       "https://www.openstreetmap.org/?mlat=37.2472&mlon=-1.8681#map=14/37.2472/-1.8681",

@@ -14,7 +14,8 @@ export const bedar = {
     "Informático en Bédar para negocios de sierra y turismo rural: diagnóstico remoto, visita con cita, Wi-Fi de huéspedes y copias fuera del pueblo.",
   cardBlurb: "Sierra, negocios pequeños y turismo rural. Sin still inventado.",
   eyebrow: "SIERRA // BÉDAR",
-  heroTitle: "Remoto primero. Visita cuando el router o el NAS no se tocan a distancia.",
+  heroTitle:
+    "Remoto primero. Visita cuando el router o el NAS no se tocan a distancia.",
   heroDescription:
     "Bédar es municipio de sierra con negocios pequeños y turismo rural. Priorizamos soporte efectivo y esquemas simples. No hay ilustración en esta ficha: no inventamos una foto. El mapa del núcleo abre la conversación.",
   primaryCta: "Empezar por remoto",

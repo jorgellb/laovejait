@@ -408,7 +408,9 @@ function GallardosCorridor({ municipality }: { municipality: Municipality }) {
       />
       <DossierSection>
         <CorridorSpan
-          start={<DossierFocus municipality={municipality} variant="numbered" />}
+          start={
+            <DossierFocus municipality={municipality} variant="numbered" />
+          }
           end={
             <div id="ficha">
               <MunicipalityFigure municipality={municipality} />

@@ -127,12 +127,22 @@ function Monitor({ x, y }: { x: number; y: number }) {
   return (
     <g stroke={CYAN} strokeOpacity="0.8" fill="none" strokeWidth="1">
       <rect x={x} y={y} width="14" height="10" />
-      <path d={`M${x + 7} ${y + 10} V${y + 14} M${x + 3} ${y + 14} H${x + 11}`} />
+      <path
+        d={`M${x + 7} ${y + 10} V${y + 14} M${x + 3} ${y + 14} H${x + 11}`}
+      />
     </g>
   );
 }
 
-function Check({ x, y, color = CYAN }: { x: number; y: number; color?: string }) {
+function Check({
+  x,
+  y,
+  color = CYAN,
+}: {
+  x: number;
+  y: number;
+  color?: string;
+}) {
   return (
     <path
       d={`M${x} ${y} l3 3 l6 -6`}
@@ -191,17 +201,28 @@ export function ClinicServerTopology({ className }: { className?: string }) {
       </title>
       <desc id="vd-topology-desc">
         Recepción, gabinetes y dirección trabajan contra un servidor en la
-        propia clínica, que apunta cada cambio en un diario antes de
-        guardarlo. El servidor hace una copia diaria cifrada y ensaya su
-        restauración comprobando pacientes, saldos y facturas. Los aparatos de
-        rayos intercambian la lista de citados y las imágenes por DICOM.
-        Internet solo se usa para recordatorios, cita online y facturas a la
-        AEAT: cuando la línea se corta, la clínica sigue trabajando.
+        propia clínica, que apunta cada cambio en un diario antes de guardarlo.
+        El servidor hace una copia diaria cifrada y ensaya su restauración
+        comprobando pacientes, saldos y facturas. Los aparatos de rayos
+        intercambian la lista de citados y las imágenes por DICOM. Internet solo
+        se usa para recordatorios, cita online y facturas a la AEAT: cuando la
+        línea se corta, la clínica sigue trabajando.
       </desc>
 
       <defs>
-        <pattern id="vd-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-          <path d="M16 0H0V16" fill="none" stroke={MUTED} strokeOpacity="0.07" strokeWidth="0.5" />
+        <pattern
+          id="vd-grid"
+          width="16"
+          height="16"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M16 0H0V16"
+            fill="none"
+            stroke={MUTED}
+            strokeOpacity="0.07"
+            strokeWidth="0.5"
+          />
         </pattern>
         <linearGradient id="vd-server-glow" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={CYAN} stopOpacity="0.16" />
@@ -234,15 +255,57 @@ export function ClinicServerTopology({ className }: { className?: string }) {
           <Wire key={x} d={`M${x} 104 V82`} opacity={0.3} />
         ))}
         {uplinkDrops.slice(0, 3).map((x, index) => (
-          <Packet key={x} d={uplinkPath(x)} delay={index * 1.1} duration={3.4} width={2} />
+          <Packet
+            key={x}
+            d={uplinkPath(x)}
+            delay={index * 1.1}
+            duration={3.4}
+            width={2}
+          />
         ))}
-        <Packet d={uplinkPath(402)} tone="violet" delay={2.2} duration={4.6} width={2} opacity={0.8} />
+        <Packet
+          d={uplinkPath(402)}
+          tone="violet"
+          delay={2.2}
+          duration={4.6}
+          width={2}
+          opacity={0.8}
+        />
 
         <g fill={PANEL} strokeWidth="1">
-          <rect x="24" y="40" width="100" height="42" stroke={CYAN} strokeOpacity="0.45" />
-          <rect x="132" y="40" width="96" height="42" stroke={CYAN} strokeOpacity="0.45" />
-          <rect x="236" y="40" width="104" height="42" stroke={CYAN} strokeOpacity="0.45" />
-          <rect x="348" y="40" width="108" height="42" stroke={VIOLET} strokeOpacity="0.6" strokeDasharray="3 3" />
+          <rect
+            x="24"
+            y="40"
+            width="100"
+            height="42"
+            stroke={CYAN}
+            strokeOpacity="0.45"
+          />
+          <rect
+            x="132"
+            y="40"
+            width="96"
+            height="42"
+            stroke={CYAN}
+            strokeOpacity="0.45"
+          />
+          <rect
+            x="236"
+            y="40"
+            width="104"
+            height="42"
+            stroke={CYAN}
+            strokeOpacity="0.45"
+          />
+          <rect
+            x="348"
+            y="40"
+            width="108"
+            height="42"
+            stroke={VIOLET}
+            strokeOpacity="0.6"
+            strokeDasharray="3 3"
+          />
         </g>
         <Label x={74} y={65} size={8.5} anchor="middle" spacing={0.8}>
           RECORDATORIOS
@@ -253,20 +316,41 @@ export function ClinicServerTopology({ className }: { className?: string }) {
         <Label x={288} y={58} size={8.5} anchor="middle" spacing={0.8}>
           AEAT
         </Label>
-        <Label x={288} y={72} size={8} anchor="middle" fill={MUTED} spacing={0.8}>
+        <Label
+          x={288}
+          y={72}
+          size={8}
+          anchor="middle"
+          fill={MUTED}
+          spacing={0.8}
+        >
           VERI*FACTU
         </Label>
         <Label x={402} y={58} size={8.5} anchor="middle" spacing={0.8}>
           NUBE UE
         </Label>
-        <Label x={402} y={72} size={7.5} anchor="middle" fill={VIOLET} spacing={1.2}>
+        <Label
+          x={402}
+          y={72}
+          size={7.5}
+          anchor="middle"
+          fill={VIOLET}
+          spacing={1.2}
+        >
           OPCIONAL
         </Label>
       </g>
 
       {/* The line drops: a cut mark at the junction */}
       <g className="vd-offline">
-        <circle cx="240" cy="104" r="8" fill="#050914" stroke={VIOLET} strokeWidth="1" />
+        <circle
+          cx="240"
+          cy="104"
+          r="8"
+          fill="#050914"
+          stroke={VIOLET}
+          strokeWidth="1"
+        />
         <path
           d="M236 100 L244 108 M244 100 L236 108"
           stroke={VIOLET}
@@ -318,7 +402,10 @@ export function ClinicServerTopology({ className }: { className?: string }) {
         </g>
       ))}
       <g>
-        <Wire d={stationPath(extraStation.y, extraStation.target)} opacity={0.18} />
+        <Wire
+          d={stationPath(extraStation.y, extraStation.target)}
+          opacity={0.18}
+        />
         <Packet
           d={stationPath(extraStation.y, extraStation.target)}
           delay={2.3}
@@ -335,17 +422,40 @@ export function ClinicServerTopology({ className }: { className?: string }) {
           strokeOpacity="0.35"
           strokeDasharray="3 3"
         />
-        <Label x={34} y={extraStation.y + 23} size={8} fill={MUTED} spacing={0.6}>
+        <Label
+          x={34}
+          y={extraStation.y + 23}
+          size={8}
+          fill={MUTED}
+          spacing={0.6}
+        >
           HASTA 15 PUESTOS
         </Label>
       </g>
 
       {/* Server ↔ encrypted copy ↔ restore rehearsal */}
-      <Wire d="M304 226 C326 226 322 180 344 180" tone="violet" opacity={0.45} />
-      <Packet d="M304 226 C326 226 322 180 344 180" tone="violet" delay={0.8} duration={3.2} />
+      <Wire
+        d="M304 226 C326 226 322 180 344 180"
+        tone="violet"
+        opacity={0.45}
+      />
+      <Packet
+        d="M304 226 C326 226 322 180 344 180"
+        tone="violet"
+        delay={0.8}
+        duration={3.2}
+      />
       <Wire d="M400 208 V228" tone="violet" opacity={0.45} />
 
-      <rect x="344" y="152" width="112" height="56" fill={PANEL} stroke={VIOLET} strokeOpacity="0.6" />
+      <rect
+        x="344"
+        y="152"
+        width="112"
+        height="56"
+        fill={PANEL}
+        stroke={VIOLET}
+        strokeOpacity="0.6"
+      />
       <g fill="none" stroke={VIOLET} strokeWidth="1.2">
         <path d="M357 172 v-4 a4 4 0 0 1 8 0 v4" />
         <rect x="355" y="172" width="12" height="9" />
@@ -357,7 +467,15 @@ export function ClinicServerTopology({ className }: { className?: string }) {
         CIFRADA
       </Label>
 
-      <rect x="344" y="228" width="112" height="112" fill={PANEL} stroke={CYAN} strokeOpacity="0.4" />
+      <rect
+        x="344"
+        y="228"
+        width="112"
+        height="112"
+        fill={PANEL}
+        stroke={CYAN}
+        strokeOpacity="0.4"
+      />
       <Label x={356} y={247} size={7.5} fill={MUTED} spacing={1}>
         ENSAYO DE
       </Label>
@@ -378,7 +496,12 @@ export function ClinicServerTopology({ className }: { className?: string }) {
       ))}
 
       {/* Power cut → journal */}
-      <Wire d="M344 388 C320 388 324 272 304 272" tone="violet" opacity={0.5} dashed />
+      <Wire
+        d="M344 388 C320 388 324 272 304 272"
+        tone="violet"
+        opacity={0.5}
+        dashed
+      />
       <rect
         x="344"
         y="360"
@@ -406,7 +529,15 @@ export function ClinicServerTopology({ className }: { className?: string }) {
       <Wire d="M252 392 V346" tone="violet" opacity={0.4} />
       <Packet d="M228 346 V392" delay={0.4} duration={2.2} />
       <Packet d="M252 392 V346" tone="violet" delay={1.5} duration={2.2} />
-      <rect x="176" y="392" width="128" height="56" fill={PANEL} stroke={CYAN} strokeOpacity="0.4" />
+      <rect
+        x="176"
+        y="392"
+        width="128"
+        height="56"
+        fill={PANEL}
+        stroke={CYAN}
+        strokeOpacity="0.4"
+      />
       <g fill="none" stroke={CYAN} strokeOpacity="0.8" strokeWidth="1">
         <rect x="186" y="406" width="14" height="11" rx="2" />
         <path d="M193 417 V423" />
@@ -414,22 +545,61 @@ export function ClinicServerTopology({ className }: { className?: string }) {
       <Label x={250} y={415} size={8.5} anchor="middle" spacing={0.8}>
         RAYOS · DICOM
       </Label>
-      <Label x={250} y={431} size={7} anchor="middle" fill={MUTED} spacing={0.5}>
+      <Label
+        x={250}
+        y={431}
+        size={7}
+        anchor="middle"
+        fill={MUTED}
+        spacing={0.5}
+      >
         CITADOS E IMÁGENES
       </Label>
 
       {/* The clinic server */}
-      <rect x="176" y="196" width="128" height="150" fill={PANEL} stroke={CYAN} strokeWidth="1.2" />
-      <rect x="176" y="196" width="128" height="150" fill="url(#vd-server-glow)" />
+      <rect
+        x="176"
+        y="196"
+        width="128"
+        height="150"
+        fill={PANEL}
+        stroke={CYAN}
+        strokeWidth="1.2"
+      />
+      <rect
+        x="176"
+        y="196"
+        width="128"
+        height="150"
+        fill="url(#vd-server-glow)"
+      />
       <Label x={240} y={216} size={11} anchor="middle" spacing={2} weight={600}>
         SERVIDOR
       </Label>
-      <Label x={240} y={229} size={7.5} anchor="middle" fill={MUTED} spacing={1.2}>
+      <Label
+        x={240}
+        y={229}
+        size={7.5}
+        anchor="middle"
+        fill={MUTED}
+        spacing={1.2}
+      >
         EN LA CLÍNICA
       </Label>
-      <circle cx="292" cy="207" r="6" fill="none" stroke={CYAN} className="node-ring" />
+      <circle
+        cx="292"
+        cy="207"
+        r="6"
+        fill="none"
+        stroke={CYAN}
+        className="node-ring"
+      />
       <circle cx="292" cy="207" r="2.5" fill={CYAN} className="vd-led" />
-      <path d="M186 238 H294 M186 316 H294" stroke={MUTED} strokeOpacity="0.25" />
+      <path
+        d="M186 238 H294 M186 316 H294"
+        stroke={MUTED}
+        strokeOpacity="0.25"
+      />
       <Label x={188} y={252} size={7.5} fill={CYAN} spacing={1.6}>
         DIARIO
       </Label>
@@ -452,12 +622,27 @@ export function ClinicServerTopology({ className }: { className?: string }) {
           GUARDADO
         </Label>
       </g>
-      <Label x={240} y={334} size={7.5} anchor="middle" fill={MUTED} spacing={0.5}>
+      <Label
+        x={240}
+        y={334}
+        size={7.5}
+        anchor="middle"
+        fill={MUTED}
+        spacing={0.5}
+      >
         PERMISOS POR PERFIL
       </Label>
 
       {/* Status strip */}
-      <rect x="12" y="480" width="456" height="40" fill={PANEL} stroke={MUTED} strokeOpacity="0.2" />
+      <rect
+        x="12"
+        y="480"
+        width="456"
+        height="40"
+        fill={PANEL}
+        stroke={MUTED}
+        strokeOpacity="0.2"
+      />
       <g className="vd-online">
         <circle cx="30" cy="500" r="3" fill={CYAN} />
         <Label x={42} y={503} size={8.5} spacing={1}>

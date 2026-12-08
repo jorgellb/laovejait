@@ -34,28 +34,31 @@ export default function CookiesPage() {
       </p>
       <p>
         Las fuentes tipográficas se sirven de forma autohospedada mediante el
-        sistema de fuentes de Next.js. No se carga Google Fonts en el
-        navegador del visitante.
+        sistema de fuentes de Next.js. No se carga Google Fonts en el navegador
+        del visitante.
       </p>
-      <p>Sí pueden existir cookies o almacenamientos <strong>técnicos</strong> ajenos al contenido editorial:</p>
+      <p>
+        Sí pueden existir cookies o almacenamientos <strong>técnicos</strong>{" "}
+        ajenos al contenido editorial:
+      </p>
       <ul>
         <li>
-          Cookies o identificadores que el alojamiento (Vercel) pueda fijar
-          para entregar la página, equilibrar la carga, proteger el
-          despliegue o gestionar sesiones de previsualización. Son propias
-          de la infraestructura, no de una campaña de medición definida por{" "}
+          Cookies o identificadores que el alojamiento (Vercel) pueda fijar para
+          entregar la página, equilibrar la carga, proteger el despliegue o
+          gestionar sesiones de previsualización. Son propias de la
+          infraestructura, no de una campaña de medición definida por{" "}
           {companyConfig.legalName}.
         </li>
         <li>
-          Datos técnicos de sesión del navegador estrictamente necesarios
-          para mostrar el sitio.
+          Datos técnicos de sesión del navegador estrictamente necesarios para
+          mostrar el sitio.
         </li>
       </ul>
       <p>
-        El formulario de contacto no establece cookies de seguimiento. El
-        envío se procesa en el servidor; si el correo está configurado, se
-        utiliza Resend como proveedor de entrega, sin insertar un script de
-        seguimiento en el navegador.
+        El formulario de contacto no establece cookies de seguimiento. El envío
+        se procesa en el servidor; si el correo está configurado, se utiliza
+        Resend como proveedor de entrega, sin insertar un script de seguimiento
+        en el navegador.
       </p>
 
       <h2>3. Categorías</h2>
@@ -78,9 +81,9 @@ export default function CookiesPage() {
 
       <h2>4. Consentimiento</h2>
       <p>
-        Al no emplearse cookies no esenciales, este sitio no muestra un
-        banner de consentimiento de cookies. Si en el futuro se incorporase
-        medición o publicidad, se actualizaría esta política y se solicitaría
+        Al no emplearse cookies no esenciales, este sitio no muestra un banner
+        de consentimiento de cookies. Si en el futuro se incorporase medición o
+        publicidad, se actualizaría esta política y se solicitaría
         consentimiento previo.
       </p>
 
@@ -95,9 +98,8 @@ export default function CookiesPage() {
       <h2>6. Más información</h2>
       <p>
         El tratamiento de datos personales se describe en la{" "}
-        <Link href="/privacidad">política de privacidad</Link>. Para
-        cualquier duda:{" "}
-        <a href={mailHref()}>{companyConfig.email}</a>.
+        <Link href="/privacidad">política de privacidad</Link>. Para cualquier
+        duda: <a href={mailHref()}>{companyConfig.email}</a>.
       </p>
     </LegalDocument>
   );

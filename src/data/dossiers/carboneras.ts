@@ -8,14 +8,15 @@ export const carboneras = {
   image: coverageStill("carboneras"),
   map: { lat: 36.9967, lon: -1.8928, zoom: 14 },
   layout: "carboneras-dual",
-  indexHeading:
-    "Mantenimiento informático en Carboneras para costa y oficinas",
+  indexHeading: "Mantenimiento informático en Carboneras para costa y oficinas",
   metaTitle: "Informático en Carboneras: costa y planta | La Oveja IT",
   metaDescription:
     "Informático en Carboneras para hostelería y oficinas técnicas: Wi-Fi y TPV de costa por un lado, rack y copias de proyecto por otro.",
-  cardBlurb: "La misma costa, dos riesgos: terraza de servicio y oficina técnica.",
+  cardBlurb:
+    "La misma costa, dos riesgos: terraza de servicio y oficina técnica.",
   eyebrow: "COSTA + PLANTA // CARBONERAS",
-  heroTitle: "Un chiringuito, un hotel y una oficina técnica no comparten el mismo riesgo.",
+  heroTitle:
+    "Un chiringuito, un hotel y una oficina técnica no comparten el mismo riesgo.",
   heroDescription:
     "Carboneras combina litoral, hostelería e industria de servicios. El diagnóstico no es un pack de costa: separa Wi-Fi de público, puestos de ingeniería y copias de proyectos o de caja.",
   primaryCta: "Decir costa o planta",
@@ -92,14 +93,12 @@ export const carboneras = {
         "No. El hotel se diseña por cobertura y caja. La oficina, por cuentas, copias de proyecto y accesos. Compartir municipio no comparte plano.",
     },
     {
-      question:
-        "¿El mapa señala una planta industrial?",
+      question: "¿El mapa señala una planta industrial?",
       answer:
         "No. Señala el núcleo urbano. No usamos coordenadas de instalaciones ajenas ni las presentamos como sede.",
     },
     {
-      question:
-        "¿Tiene sentido un asistente sobre normativa interna?",
+      question: "¿Tiene sentido un asistente sobre normativa interna?",
       answer:
         "Si esa normativa está en archivos localizables y con permisos, sí como consulta. Si vive en el correo de una persona, primero se archiva. El modelo no crea el archivo.",
     },

@@ -32,12 +32,10 @@ export default function LegalNoticePage() {
         <li>NIF: {companyConfig.taxId}</li>
         <li>Domicilio: {formatPostalAddress()}</li>
         <li>
-          Teléfono:{" "}
-          <a href={phoneHref()}>{companyConfig.phone}</a>
+          Teléfono: <a href={phoneHref()}>{companyConfig.phone}</a>
         </li>
         <li>
-          Correo:{" "}
-          <a href={mailHref()}>{companyConfig.email}</a>
+          Correo: <a href={mailHref()}>{companyConfig.email}</a>
         </li>
       </ul>
 
@@ -72,9 +70,8 @@ export default function LegalNoticePage() {
         Los textos, gráficos, logotipos, estructura, código y demás contenidos
         de este sitio son titularidad de {companyConfig.legalName} o de sus
         licenciantes. Queda prohibida su reproducción, distribución o
-        transformación sin autorización, salvo los actos lícitos de uso
-        personal o las excepciones previstas en la normativa de propiedad
-        intelectual.
+        transformación sin autorización, salvo los actos lícitos de uso personal
+        o las excepciones previstas en la normativa de propiedad intelectual.
       </p>
 
       <h2>6. Responsabilidad</h2>

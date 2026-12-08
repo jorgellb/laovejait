@@ -140,7 +140,10 @@ export function SectorCollaboration({
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center">
           <div>
             <p className="tech-label flex items-center gap-3">
-              <span aria-hidden="true" className="pulse-dot size-1.5 bg-violet" />
+              <span
+                aria-hidden="true"
+                className="pulse-dot size-1.5 bg-violet"
+              />
               Colaboración real {"// "}
               {collaboration.scope}
             </p>
@@ -196,7 +199,10 @@ export function SectorCollaboration({
             <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2 font-mono text-[0.58rem] tracking-[0.18em] text-muted">
               <span>ESQUEMA {"//"} CAPA DE SISTEMAS</span>
               <span className="flex items-center gap-2 text-cyan">
-                <span aria-hidden="true" className="pulse-dot size-1.5 bg-cyan" />
+                <span
+                  aria-hidden="true"
+                  className="pulse-dot size-1.5 bg-cyan"
+                />
                 SIMULACIÓN
               </span>
             </div>
@@ -224,7 +230,9 @@ export function SectorCollaboration({
                   <p className="font-mono text-[0.58rem] tracking-[0.18em] text-cyan">
                     {pad(index + 1)} {"//"} {layer.code}
                   </p>
-                  <h4 className="mt-2 text-base font-semibold">{layer.title}</h4>
+                  <h4 className="mt-2 text-base font-semibold">
+                    {layer.title}
+                  </h4>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {layer.body}
                   </p>
@@ -240,7 +248,9 @@ export function SectorCollaboration({
               key={figure.value}
               className="vd-rise flex flex-col-reverse justify-end gap-2 bg-background-panel px-5 py-6"
             >
-              <dt className="text-sm leading-snug text-muted">{figure.label}</dt>
+              <dt className="text-sm leading-snug text-muted">
+                {figure.label}
+              </dt>
               <dd className="font-mono text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 {figure.value}
               </dd>

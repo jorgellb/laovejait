@@ -14,12 +14,18 @@ export function Breadcrumbs({
   className?: string;
 }) {
   return (
-    <nav aria-label="Migas de pan" className={cn("text-sm text-muted", className)}>
+    <nav
+      aria-label="Migas de pan"
+      className={cn("text-sm text-muted", className)}
+    >
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, index) => {
           const last = index === items.length - 1;
           return (
-            <li key={`${item.name}-${index}`} className="flex items-center gap-2">
+            <li
+              key={`${item.name}-${index}`}
+              className="flex items-center gap-2"
+            >
               {item.href && !last ? (
                 <Link href={item.href} scroll className="hover:text-cyan">
                   {item.name}

@@ -27,9 +27,7 @@ export function ContactForm({
     submitContact,
     initialState,
   );
-  const processLabel = sector
-    ? "Proceso que quieres mejorar"
-    : "Mensaje";
+  const processLabel = sector ? "Proceso que quieres mejorar" : "Mensaje";
 
   return (
     <GlowBorder className="relative p-5 sm:p-6">
@@ -131,14 +129,26 @@ export function ContactForm({
             className="border border-border bg-background px-3 py-2 text-foreground"
           />
         </label>
-        <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden"
+        >
           <input name="website" tabIndex={-1} autoComplete="off" />
         </div>
         <label className="flex items-start gap-3 text-sm text-muted">
-          <input name="privacy" type="checkbox" value="on" required className="mt-1" />
+          <input
+            name="privacy"
+            type="checkbox"
+            value="on"
+            required
+            className="mt-1"
+          />
           <span>
             He leído y acepto la{" "}
-            <Link href="/privacidad" className="text-cyan underline-offset-2 hover:underline">
+            <Link
+              href="/privacidad"
+              className="text-cyan underline-offset-2 hover:underline"
+            >
               política de privacidad
             </Link>
             .

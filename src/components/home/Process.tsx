@@ -61,12 +61,17 @@ export function Process() {
         </div>
         <ol className="mt-8 grid gap-4 md:grid-cols-5">
           {steps.map((step) => (
-            <li key={step.index} className="border border-border bg-background-panel/90 p-4">
+            <li
+              key={step.index}
+              className="border border-border bg-background-panel/90 p-4"
+            >
               <p className="font-mono text-sm tracking-[0.2em] text-cyan">
                 {step.index} {"//"} {step.code}
               </p>
               <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{step.body}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {step.body}
+              </p>
             </li>
           ))}
         </ol>
