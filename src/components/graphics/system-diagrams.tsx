@@ -47,91 +47,54 @@ function Connector({ d, delay = "0s" }: { d: string; delay?: string }) {
   );
 }
 
-function Block({
-  x,
-  y,
-  w = 108,
-  h = 42,
-  label,
-  sub,
-  gate = false,
-}: {
-  x: number;
-  y: number;
-  w?: number;
-  h?: number;
-  label: string;
-  sub?: string;
-  gate?: boolean;
-}) {
-  return (
-    <g className="arch-node">
-      <rect
-        x={x}
-        y={y}
-        width={w}
-        height={h}
-        className={gate ? "arch-gate" : "arch-block"}
-        rx="0"
-      />
-      <text
-        className="fill-foreground"
-        x={x + w / 2}
-        y={y + (sub ? h / 2 - 4 : h / 2 + 4)}
-        textAnchor="middle"
-
-        fontSize="9"
-        fontFamily="ui-monospace, monospace"
-        letterSpacing="0.12em"
-      >
-        {label}
-      </text>
-      {sub ? (
-        <text
-          className="fill-muted"
-          x={x + w / 2}
-          y={y + h / 2 + 12}
-          textAnchor="middle"
-
-          fontSize="8"
-          fontFamily="ui-monospace, monospace"
-          letterSpacing="0.08em"
-        >
-          {sub}
-        </text>
-      ) : null}
-    </g>
-  );
-}
-
+/**
+ * Lámina de un diagrama: blanca, con la retícula de puntos de la carta y el
+ * rótulo en el pastel de su capa. `noche` la invierte para secciones que ya
+ * van en pastel. `play` decide cuándo corre su secuencia: al cargar en una
+ * cabecera (`boot`) o al hacer scroll en el resto (`scroll`).
+ */
 export function DiagramFigure({
   title,
   caption,
   children,
   className,
+  layer,
+  tone = "lamina",
+  play,
+  span = 4,
 }: {
   title: string;
   caption: string;
   children: React.ReactNode;
   className?: string;
+  layer?: Layer;
+  tone?: "lamina" | "noche";
+  play?: "boot" | "scroll";
+  /** Segundos que dura la secuencia completa (escala el tramo de scroll). */
+  span?: number;
 }) {
   return (
     <figure
+      data-layer={layer}
       className={cn(
-        "noche relative overflow-clip rounded-[1.5rem] shadow-(--shadow-lift)",
+        "relative overflow-clip rounded-[1.75rem] shadow-(--shadow-lift)",
+        tone === "noche" ? "noche" : "border border-border bg-background-panel",
+        play && `play-${play}`,
         className,
       )}
+      style={{ "--span": span } as React.CSSProperties}
     >
-      <p className="flex items-center justify-between gap-4 border-b border-border px-6 py-3">
+      <p className="flex items-center justify-between gap-4 px-6 pt-5">
         <span className="eyebrow">{title}</span>
-        <span aria-hidden="true" className="flex gap-1.5">
-          <span className="size-2 rounded-full bg-calima" />
-          <span className="size-2 rounded-full bg-vidrio" />
-          <span className="size-2 rounded-full bg-amatista" />
-          <span className="size-2 rounded-full bg-salina" />
-        </span>
       </p>
-      <div className="p-3 sm:p-4">{children}</div>
+      <div
+        className={cn(
+          "px-3 pt-2 pb-4 sm:px-5",
+          tone === "lamina" && "lamina-grid",
+        )}
+      >
+        {children}
+      </div>
       <figcaption className="border-t border-border px-6 py-3.5 text-sm text-pretty text-muted">
         {caption}
       </figcaption>
@@ -258,313 +221,6 @@ export function SystemStack({ className }: { className?: string }) {
   );
 }
 
-export function ServiceMatrix({ className }: { className?: string }) {
-  const axes = ["USERS", "SYSTEMS", "NETWORK", "SECURITY", "DATA", "AI"];
-  return (
-    <svg
-      className={cn(
-        "arch-canvas hidden h-auto w-full text-signal md:block",
-        className,
-      )}
-      viewBox="0 0 640 280"
-      role="img"
-      aria-labelledby="matrix-title matrix-desc"
-    >
-      <title id="matrix-title">Matriz de servicios</title>
-      <desc id="matrix-desc">
-        Usuarios, sistemas, red, seguridad, datos e IA se tratan como un mismo
-        sistema, no como catálogos aislados.
-      </desc>
-      <Grid width={640} height={280} />
-      <Connector d="M 40 140 H 600" />
-      <Connector d="M 140 48 V 232" delay="0.4s" />
-      <Connector d="M 500 48 V 232" delay="0.8s" />
-      {axes.map((label, index) => (
-        <Block
-          key={label}
-          x={24 + index * 102}
-          y={118}
-          w={92}
-          h={44}
-          label={label}
-        />
-      ))}
-      <Block x={90} y={36} w={120} h={40} label="SOPORTE" sub="PERSONAS" />
-      <Block
-        x={430}
-        y={36}
-        w={120}
-        h={40}
-        label="RAG / LLM"
-        sub="CONOCIMIENTO"
-      />
-      <Block x={90} y={204} w={120} h={40} label="BACKUP" sub="RECUPERACIÓN" />
-      <Block x={430} y={204} w={120} h={40} label="ERP / API" sub="ACCIÓN" />
-    </svg>
-  );
-}
-
-export function ServiceMatrixMobile({ className }: { className?: string }) {
-  const axes = ["USERS", "SYSTEMS", "NETWORK", "SECURITY", "DATA", "AI"];
-  return (
-    <ol className={cn("grid gap-2 md:hidden", className)}>
-      {axes.map((item, index) => (
-        <li
-          key={item}
-          className="flex items-center justify-between border border-border bg-background-panel px-3 py-3 font-mono text-[0.7rem] tracking-[0.16em] text-signal"
-        >
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <span>{item}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-export function RagMini({ className }: { className?: string }) {
-  const steps = ["QUERY", "RETRIEVAL", "CONTEXT", "ANSWER + SOURCES"];
-  return (
-    <svg
-      className={cn("arch-canvas h-auto w-full text-signal", className)}
-      viewBox="0 0 640 120"
-      role="img"
-      aria-labelledby="rag-title rag-desc"
-    >
-      <title id="rag-title">Consulta RAG</title>
-      <desc id="rag-desc">
-        La pregunta recupera fragmentos, construye contexto y responde con
-        fuentes.
-      </desc>
-      <Grid width={640} height={120} step={32} />
-      <Connector d="M 30 60 H 610" />
-      {steps.map((label, index) => (
-        <Block
-          key={label}
-          x={18 + index * 156}
-          y={38}
-          w={140}
-          h={44}
-          label={label}
-        />
-      ))}
-    </svg>
-  );
-}
-
-export function HumanLoop({ className }: { className?: string }) {
-  return (
-    <svg
-      className={cn("arch-canvas h-auto w-full text-signal", className)}
-      viewBox="0 0 640 160"
-      role="img"
-      aria-labelledby="hitl-title hitl-desc"
-    >
-      <title id="hitl-title">Human in the loop</title>
-      <desc id="hitl-desc">
-        La IA llega a un umbral de aprobación antes de escribir en el sistema.
-      </desc>
-      <Grid width={640} height={160} />
-      <Connector d="M 40 80 H 600" />
-      <Block x={24} y={52} w={140} h={56} label="AI" sub="ADVISE / PREPARE" />
-      <Block
-        x={250}
-        y={44}
-        w={160}
-        h={72}
-        label="APPROVAL GATE"
-        sub="PERSONA"
-        gate
-      />
-      <Block x={476} y={52} w={140} h={56} label="SYSTEM" sub="ERP / API" />
-    </svg>
-  );
-}
-
-export function InfraTopology({ className }: { className?: string }) {
-  return (
-    <svg
-      className={cn(
-        "arch-canvas hidden h-auto w-full text-signal lg:block",
-        className,
-      )}
-      viewBox="0 0 760 420"
-      role="img"
-      aria-labelledby="topo-title topo-desc"
-    >
-      <title id="topo-title">Topología de infraestructura</title>
-      <desc id="topo-desc">
-        Internet, firewall y core switch ramifican a servidores, NAS, backup,
-        oficina, almacén, Wi-Fi, VPN y nube.
-      </desc>
-      <Grid width={760} height={420} />
-      <Connector d="M 380 40 V 92" />
-      <Connector d="M 380 134 V 186" delay="0.3s" />
-      <Connector d="M 80 208 H 680" delay="0.6s" />
-      <Connector d="M 120 230 V 300" delay="0.2s" />
-      <Connector d="M 280 230 V 300" delay="0.4s" />
-      <Connector d="M 440 230 V 300" delay="0.7s" />
-      <Connector d="M 600 230 V 300" delay="0.9s" />
-      <Block x={316} y={18} w={128} h={40} label="INTERNET" />
-      <Block x={316} y={92} w={128} h={42} label="FIREWALL" gate />
-      <Block x={300} y={186} w={160} h={42} label="CORE SWITCH" />
-      <Block x={36} y={300} w={120} h={44} label="SERVERS" sub="VM01–03" />
-      <Block x={176} y={300} w={120} h={44} label="NAS" sub="POOLS" />
-      <Block x={316} y={300} w={120} h={44} label="BACKUP" sub="OFFSITE" />
-      <Block x={456} y={300} w={120} h={44} label="OFFICE" sub="WIFI" />
-      <Block
-        x={596}
-        y={300}
-        w={128}
-        h={44}
-        label="WAREHOUSE"
-        sub="VPN · CLOUD"
-      />
-    </svg>
-  );
-}
-
-export function NetworkVlans({ className }: { className?: string }) {
-  return (
-    <svg
-      className={cn(
-        "arch-canvas hidden h-auto w-full text-signal lg:block",
-        className,
-      )}
-      viewBox="0 0 720 340"
-      role="img"
-      aria-labelledby="vlan-title vlan-desc"
-    >
-      <title id="vlan-title">Plano de red por VLAN</title>
-      <desc id="vlan-desc">
-        WAN, firewall y core. VLAN 10 oficina, 20 TPV, 30 invitados y 40 IoT.
-      </desc>
-      <Grid width={720} height={340} />
-      <Connector d="M 360 28 V 92" />
-      <path
-        d="M 80 170 H 640"
-        fill="none"
-        stroke="currentColor"
-        className="vlan-office"
-        opacity="0.4"
-      />
-      <path
-        d="M 80 214 H 640"
-        fill="none"
-        stroke="currentColor"
-        className="vlan-tpv"
-        opacity="0.4"
-      />
-      <path
-        d="M 80 258 H 640"
-        fill="none"
-        stroke="currentColor"
-        className="vlan-guest"
-        opacity="0.45"
-      />
-      <path
-        d="M 80 302 H 640"
-        fill="none"
-        stroke="currentColor"
-        className="vlan-iot"
-        opacity="0.45"
-      />
-      <Block x={296} y={12} w={128} h={36} label="WAN" />
-      <Block x={296} y={80} w={128} h={40} label="FIREWALL" gate />
-      <Block x={280} y={140} w={160} h={36} label="CORE" />
-      <Block x={36} y={152} w={150} h={36} label="VLAN 10 OFFICE" />
-      <Block x={36} y={196} w={150} h={36} label="VLAN 20 TPV" />
-      <Block x={36} y={240} w={150} h={36} label="VLAN 30 GUEST" />
-      <Block x={36} y={284} w={150} h={36} label="VLAN 40 IoT" />
-      <Block x={534} y={152} w={150} h={36} label="AP / SWITCH" />
-      <Block x={534} y={196} w={150} h={36} label="TPV / CAJA" />
-      <Block x={534} y={240} w={150} h={36} label="GUEST WIFI" />
-      <Block x={534} y={284} w={150} h={36} label="SENSORS" />
-    </svg>
-  );
-}
-
-export function IncidentPipeline({ className }: { className?: string }) {
-  const steps = [
-    "DETECT",
-    "TRIAGE",
-    "DIAGNOSE",
-    "RESOLVE",
-    "DOCUMENT",
-    "PREVENT",
-  ];
-  return (
-    <svg
-      className={cn(
-        "arch-canvas hidden h-auto w-full text-signal md:block",
-        className,
-      )}
-      viewBox="0 0 720 130"
-      role="img"
-      aria-labelledby="incident-title incident-desc"
-    >
-      <title id="incident-title">Pipeline de incidencia</title>
-      <desc id="incident-desc">
-        Detectar, clasificar, diagnosticar, resolver, documentar y prevenir.
-      </desc>
-      <Grid width={720} height={130} />
-      <Connector d="M 20 65 H 700" />
-      {steps.map((label, index) => (
-        <Block
-          key={label}
-          x={16 + index * 118}
-          y={44}
-          w={108}
-          h={42}
-          label={label}
-        />
-      ))}
-    </svg>
-  );
-}
-
-export function AgentFlowDesktop({ className }: { className?: string }) {
-  const steps = [
-    "EMAIL",
-    "CLASIFICA",
-    "EXTRAE",
-    "CONSULTA ERP",
-    "PROPONE",
-    "APRUEBA",
-    "ACTUALIZA",
-    "RESPUESTA",
-  ];
-  return (
-    <svg
-      className={cn(
-        "arch-canvas hidden h-auto w-full text-signal lg:block",
-        className,
-      )}
-      viewBox="0 0 760 140"
-      role="img"
-      aria-labelledby="agent-title agent-desc"
-    >
-      <title id="agent-title">Flujo de agente</title>
-      <desc id="agent-desc">
-        Un correo entra, se clasifica, extrae datos, consulta el ERP, propone,
-        una persona aprueba y el sistema responde.
-      </desc>
-      <Grid width={760} height={140} />
-      <Connector d="M 16 70 H 744" />
-      {steps.map((label, index) => (
-        <Block
-          key={label}
-          x={8 + index * 94}
-          y={48}
-          w={88}
-          h={44}
-          label={label}
-          gate={label === "APRUEBA"}
-        />
-      ))}
-    </svg>
-  );
-}
-
 export function VerticalSteps({
   items,
   className,
@@ -573,16 +229,24 @@ export function VerticalSteps({
   className?: string;
 }) {
   return (
-    <ol className={cn("grid gap-2", className)}>
-      {items.map((item, index) => (
-        <li
-          key={item}
-          className="flex items-center gap-3 rounded-xl border border-border bg-background-panel px-3 py-2.5"
-        >
-          <span className="grid size-7 flex-none place-items-center rounded-full bg-calima font-mono text-[0.62rem] text-tinta">
-            {String(index + 1).padStart(2, "0")}
+    <ol
+      className={cn(
+        "relative grid gap-3.5 py-1 pl-3",
+        "before:absolute before:top-3 before:bottom-3 before:left-[1.15rem] before:w-[0.4rem] before:rounded-full before:bg-[var(--layer,var(--calima))] before:ring-[1.5px] before:ring-tinta",
+        className,
+      )}
+    >
+      {items.map((item) => (
+        <li key={item} className="relative flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="grid size-[1.2rem] flex-none place-items-center rounded-full border-2 border-tinta bg-background-panel"
+          >
+            <span className="size-1.5 rounded-full bg-tinta" />
           </span>
-          <span className="text-sm">{item}</span>
+          <span className="font-mono text-[0.7rem] tracking-[0.12em] uppercase">
+            {item}
+          </span>
         </li>
       ))}
     </ol>

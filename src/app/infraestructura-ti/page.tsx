@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { InfraMaquette } from "@/components/graphics/ServiceMaquettes";
 import {
   DiagramFigure,
-  InfraTopology,
   VerticalSteps,
 } from "@/components/graphics/system-diagrams";
 import {
@@ -100,21 +100,22 @@ export default function InfraestructuraPage() {
         secondaryLabel="Ver topología"
         diagram={
           <DiagramFigure
-            title="INFRASTRUCTURE TOPOLOGY"
-            caption="Internet, firewall y core. A partir de ahí: servidores, NAS, backup, oficina, almacén, Wi-Fi, VPN y nube."
+            title="Maqueta de la oficina"
+            layer="infra"
+            play="boot"
+            caption="Internet entra por el cortafuegos y el conmutador lo reparte: servidores, NAS, puestos con wifi y almacén por VPN. La copia sale del edificio."
           >
-            <InfraTopology />
+            <InfraMaquette />
             <VerticalSteps
-              className="mt-4 lg:hidden"
+              className="mt-4 sm:hidden"
               items={[
-                "Internet",
-                "Firewall",
-                "Core switch",
-                "Servidores / VMs",
-                "NAS y pools",
-                "Backup",
-                "Oficina y Wi-Fi",
-                "Almacén, VPN y nube",
+                "Internet y cortafuegos",
+                "Conmutador central",
+                "Servidores con máquinas virtuales",
+                "NAS: carpetas y volúmenes",
+                "Oficina: puestos y wifi",
+                "Almacén conectado por VPN",
+                "Copia externa, fuera del edificio",
               ]}
             />
           </DiagramFigure>

@@ -83,7 +83,7 @@ export default function CiberseguridadPage() {
           <VerticalSteps
             items={[
               "Internet",
-              "Edge firewall",
+              "Cortafuegos perimetral",
               "Identidad + MFA",
               "Segmentación de red",
               "Endpoint",

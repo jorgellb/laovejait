@@ -343,57 +343,6 @@ body {
   }
 }
 
-.vlan-office {
-  stroke: var(--signal);
-}
-.vlan-tpv {
-  stroke: var(--spark);
-}
-.vlan-guest {
-  stroke: var(--muted);
-}
-.vlan-iot {
-  stroke: var(--vidrio-ink);
-}
-
-/* Los círculos parten de su cx/cy (inicio del conector); en SVG los px
-   de transform son unidades de usuario: 442 = 470 - 28, 122 = 150 - 28. */
-.packet-ok {
-  animation: packet-run 5.4s linear infinite;
-}
-
-.packet-block {
-  animation: packet-block 3.2s ease-in infinite;
-}
-
-@keyframes packet-run {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(442px);
-  }
-}
-
-@keyframes packet-block {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  70% {
-    transform: translateY(122px);
-    opacity: 1;
-  }
-  85% {
-    transform: translateY(122px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-}
-
 @keyframes data-flow-slow {
   from {
     stroke-dashoffset: 32;
@@ -597,9 +546,7 @@ body {
   .hud-scan::before,
   .radar-ring,
   .radar-sweep-arm,
-  .node-ring,
-  .packet-ok,
-  .packet-block {
+  .node-ring {
     animation: none;
   }
 
@@ -1775,6 +1722,433 @@ details.faq[open]::details-content {
   }
 }
 
+/* ── Láminas de diagrama ──────────────────────────────────────────────
+   Maquetas rotuladas y rutas de proceso. Todo lo que se mueve lleva una
+   clase pl-* y su momento (--at, --len, en segundos); la lámina decide si
+   la secuencia corre al cargar (.play-boot) o con el scroll (.play-scroll).
+   Sin movimiento, cada pieza está ya en su sitio. */
+.lamina-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--tinta) 13%, transparent) 0.7px,
+    transparent 0.9px
+  );
+  background-size: 12px 12px;
+  background-position: center;
+}
+
+.mq-name,
+.mq-floor {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.mq-name {
+  font-size: 7.4px;
+  letter-spacing: 0.1em;
+  fill: var(--foreground);
+}
+
+.mq-detail {
+  font-size: 6.6px;
+  fill: var(--muted);
+}
+
+.mq-name-sm {
+  font-size: 4.4px;
+}
+
+.mq-floor {
+  font-size: 5px;
+  letter-spacing: 0.08em;
+  fill: var(--tinta);
+}
+
+.mq-lead {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 0.8;
+  stroke-opacity: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+
+.mq-pin {
+  fill: var(--background-panel);
+  stroke: var(--tinta);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.mq-air {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Cables de VLAN: tinta debajo y el pastel de la zona encima. */
+.mq-lane-casing,
+.mq-lane {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mq-lane-casing {
+  stroke: var(--tinta);
+  stroke-width: 3.1;
+}
+
+.mq-lane {
+  stroke-width: 1.9;
+}
+
+.mq-lane-calima {
+  stroke: var(--calima);
+}
+
+.mq-lane-salina {
+  stroke: var(--salina);
+}
+
+.mq-lane-albero {
+  stroke: var(--albero);
+}
+
+.mq-lane-vidrio {
+  stroke: var(--vidrio);
+}
+
+.mq-port {
+  stroke: var(--tinta);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.mq-fill-calima {
+  fill: var(--calima);
+}
+
+.mq-fill-salina {
+  fill: var(--salina);
+}
+
+.mq-fill-albero {
+  fill: var(--albero);
+}
+
+.mq-fill-vidrio {
+  fill: var(--vidrio);
+}
+
+/* Tabiques de vidrio entre zonas. */
+.mq-glass polygon {
+  fill-opacity: 0.55;
+}
+
+.mq-pulse {
+  fill: none;
+  stroke: var(--spark);
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.mq-placard {
+  font-size: 6.4px;
+  letter-spacing: 0.14em;
+}
+
+/* Rutas de proceso como plano de metro: la línea lleva el pastel de la
+   capa sobre un casing de tinta; las estaciones, anillo de tinta. */
+.mt-casing,
+.mt-line,
+.mt-return {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mt-casing {
+  stroke: var(--tinta);
+  stroke-width: 10;
+}
+
+.mt-line {
+  stroke: var(--layer, var(--calima));
+  stroke-width: 6.5;
+}
+
+.mt-thin .mt-casing {
+  stroke-width: 7;
+}
+
+.mt-thin .mt-line {
+  stroke-width: 4;
+}
+
+.mt-tone-calima {
+  stroke: var(--calima);
+}
+
+.mt-tone-vidrio {
+  stroke: var(--vidrio);
+}
+
+.mt-tone-amatista {
+  stroke: var(--amatista);
+}
+
+.mt-tone-salina {
+  stroke: var(--salina);
+}
+
+.mt-tone-albero {
+  stroke: var(--albero);
+}
+
+.mt-return {
+  stroke: var(--tinta);
+  stroke-width: 1.6;
+  stroke-dasharray: 1 6;
+  stroke-opacity: 0.55;
+}
+
+.mt-stop {
+  fill: var(--background-panel);
+  stroke: var(--tinta);
+  stroke-width: 2.4;
+}
+
+.mt-gate {
+  fill: var(--amatista);
+}
+
+.mt-fence {
+  fill: color-mix(in oklab, var(--salina) 22%, transparent);
+  stroke: var(--tinta);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 5;
+}
+
+.mt-packet {
+  fill: var(--tinta);
+  stroke: var(--background-panel);
+  stroke-width: 1.5;
+}
+
+.mt-visit {
+  fill: var(--tinta);
+}
+
+/* Estación elegida en una ruta interactiva. */
+.is-active .mt-stop {
+  fill: var(--albero);
+  stroke-width: 3;
+}
+
+.is-active .mt-name {
+  fill: var(--spark);
+}
+
+.mt-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.mt-station:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.mt-ping {
+  fill: none;
+  stroke: var(--spark);
+  stroke-width: 1.4;
+}
+
+.mt-name,
+.mt-tag {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.mt-name {
+  font-size: 10.5px;
+  fill: var(--foreground);
+}
+
+.mt-tag {
+  font-size: 9px;
+  fill: var(--muted);
+}
+
+.mt-detail {
+  font-size: 11.5px;
+  fill: var(--muted);
+}
+
+.mt-token :is(rect, .mt-token-sheet) {
+  fill: var(--albero);
+  stroke: var(--tinta);
+  stroke-width: 1.8;
+}
+
+.mt-token-ink {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mt-token-hole {
+  fill: var(--background-panel);
+  stroke: var(--tinta);
+  stroke-width: 1.2;
+}
+
+/* Pregunta con fuentes: documentos con renglones y el fragmento que
+   responde subrayado en albero. */
+.rg-card,
+.rg-answer {
+  fill: var(--background-panel);
+  stroke: var(--tinta);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.rg-fold {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.rg-ask {
+  fill: var(--layer, var(--calima));
+  stroke: var(--tinta);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.rg-on-ask {
+  fill: var(--tinta);
+  fill-opacity: 0.7;
+}
+
+.rg-title {
+  fill: var(--foreground);
+}
+
+.rg-text {
+  font-size: 13px;
+  fill: var(--tinta);
+}
+
+.rg-bar {
+  fill: var(--tinta);
+  fill-opacity: 0.16;
+}
+
+.rg-bar-hit {
+  fill-opacity: 0.55;
+}
+
+.rg-mark {
+  fill: var(--albero);
+}
+
+.rg-off {
+  opacity: 0.42;
+}
+
+.rg-thread {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.3;
+  stroke-opacity: 0.55;
+  stroke-linejoin: round;
+}
+
+.rg-thread-hot {
+  stroke: var(--spark);
+  stroke-width: 2;
+  stroke-opacity: 1;
+}
+
+.rg-chip {
+  fill: var(--calima);
+  stroke: var(--tinta);
+  stroke-width: 1.1;
+}
+
+.rg-cite {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  fill: var(--tinta);
+}
+
+/* Aviso que se expande una vez y se apaga: quieto no se pinta. */
+.pl-ping {
+  opacity: 0;
+}
+
+@keyframes pl-ping {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 0.9;
+    scale: 0.4;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+/* Los paquetes solo existen mientras viajan. */
+.pl-ghost {
+  opacity: 0;
+}
+
+/* En pantallas estrechas los rótulos no caben a un tamaño legible: la
+   lista que acompaña a la lámina los sustituye. */
+@media (max-width: 40rem) {
+  .mq-callouts {
+    display: none;
+  }
+
+  .mq-narrow {
+    aspect-ratio: var(--mq-narrow);
+    overflow: hidden;
+  }
+}
+
+@keyframes pl-ride {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes pl-ghost {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  90% {
+    opacity: 1;
+  }
+}
+
 /* Movimiento ligado al scroll. */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
@@ -1885,13 +2259,6 @@ details.faq[open]::details-content {
       animation-range: cover 5% cover 40%;
     }
 
-    .reveal-plate {
-      animation: plate-in auto var(--ease-out) backwards;
-      animation-timeline: view();
-      animation-range: cover calc(4% + var(--i, 0) * 3%) cover
-        calc(30% + var(--i, 0) * 3%);
-    }
-
     /* El rótulo se despliega desde su punto al entrar en pantalla. */
     .eyebrow {
       animation: eyebrow-in auto var(--ease-out) backwards;
@@ -1958,11 +2325,82 @@ details.faq[open]::details-content {
   }
 }
 
+/* Secuencias de las láminas de diagrama. */
+@media (prefers-reduced-motion: no-preference) {
+  .pl-drop {
+    --plate-x: 0px;
+    --plate-y: -16px;
+    animation-name: plate-in;
+    animation-timing-function: var(--ease-out);
+  }
+
+  .pl-draw {
+    stroke-dasharray: 100;
+    animation-name: draw-in;
+    animation-timing-function: var(--ease-out);
+  }
+
+  .pl-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: node-on;
+    animation-timing-function: var(--ease-spring);
+  }
+
+  .pl-fade {
+    animation-name: fade-in;
+    animation-timing-function: ease;
+  }
+
+  .pl-ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: pl-ping;
+    animation-timing-function: var(--ease-out);
+  }
+
+  /* La ruta se pone solo mientras hay movimiento: sin ella, la ficha se
+     queda en su sitio de reposo. */
+  .pl-ride {
+    offset-path: var(--route);
+    offset-rotate: 0deg;
+    animation-name: pl-ride;
+    animation-timing-function: var(--ride, linear);
+  }
+
+  .pl-ride.pl-ghost {
+    animation-name: pl-ride, pl-ghost;
+  }
+
+  :is(.pl-drop, .pl-draw, .pl-pop, .pl-fade, .pl-ping, .pl-ride) {
+    animation-fill-mode: both;
+  }
+
+  .play-boot :is(.pl-drop, .pl-draw, .pl-pop, .pl-fade, .pl-ping, .pl-ride) {
+    animation-duration: calc(var(--len, 0.7) * 1s);
+    animation-delay: calc(var(--at, 0) * 1s);
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .play-scroll {
+      view-timeline-name: --play;
+      view-timeline-axis: block;
+    }
+
+    .play-scroll
+      :is(.pl-drop, .pl-draw, .pl-pop, .pl-fade, .pl-ping, .pl-ride) {
+      animation-duration: auto;
+      animation-timeline: --play;
+      animation-range: cover calc(8% + var(--at, 0) / var(--span, 4) * 36%)
+        cover calc(8% + (var(--at, 0) + var(--len, 0.7)) / var(--span, 4) * 36%);
+    }
+  }
+}
+
 /* Las animaciones ligadas al scroll no gastan fuera de pantalla y deben
    seguir el scroll siempre, aunque MotionGate pause la sección. */
 [data-motion="paused"] .reveal,
 [data-motion="paused"] .reveal-port,
-[data-motion="paused"] .reveal-plate,
 [data-motion="paused"] .eyebrow,
 [data-motion="paused"] .reveal-draw,
 [data-motion="paused"] .stack-unit,
@@ -1973,7 +2411,9 @@ details.faq[open]::details-content {
 [data-motion="paused"] .sec-fall,
 [data-motion="paused"] .sec-stop,
 [data-motion="paused"] .process-line,
-[data-motion="paused"] .process-loop {
+[data-motion="paused"] .process-loop,
+[data-motion="paused"]
+  :is(.pl-drop, .pl-draw, .pl-pop, .pl-fade, .pl-ping, .pl-ride) {
   animation-play-state: running !important;
 }
 

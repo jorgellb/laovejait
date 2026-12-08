@@ -47,6 +47,7 @@ export function Interconnect() {
           </div>
         </div>
         <DiagramFigure
+          tone="noche"
           title="Orden de trabajo · de la base a la IA"
           caption="Hardware, red, identidad, almacenamiento, datos y seguridad sostienen la IA y la automatización. No es una ilustración comercial: es el orden de trabajo."
         >

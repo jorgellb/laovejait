@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  DiagramFigure,
-  ServiceMatrix,
-  ServiceMatrixMobile,
-} from "@/components/graphics/system-diagrams";
+  ServiceBoard,
+  ServiceBoardKey,
+} from "@/components/graphics/ServiceMaquettes";
+import { DiagramFigure } from "@/components/graphics/system-diagrams";
 import {
   CopyBlock,
   PageFaqs,
@@ -113,11 +113,13 @@ export default function ServiciosPage() {
         secondaryLabel="Ver matriz"
         diagram={
           <DiagramFigure
-            title="SERVICE MATRIX"
-            caption="Usuarios, sistemas, red, seguridad, datos e IA se diseñan juntos. Si una capa falla, el resto hereda el problema."
+            title="Un mismo tablero"
+            play="boot"
+            span={2.2}
+            caption="Soporte, infraestructura, redes, ciberseguridad, mantenimiento e IA se diseñan juntos. Si una pieza falla, las de al lado heredan el problema."
           >
-            <ServiceMatrix />
-            <ServiceMatrixMobile className="mt-2" />
+            <ServiceBoard />
+            <ServiceBoardKey className="mt-3 sm:hidden" />
           </DiagramFigure>
         }
       />

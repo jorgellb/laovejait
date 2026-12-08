@@ -8,6 +8,8 @@ import {
   SplitSection,
 } from "@/components/pages/PageChrome";
 import { CyberButton } from "@/components/ui/CyberButton";
+import { MaintenanceMaquette } from "@/components/graphics/ServiceMaquettes";
+import { DiagramFigure } from "@/components/graphics/system-diagrams";
 import { TechPanel } from "@/components/ui/GlowBorder";
 import {
   companyConfig,
@@ -276,17 +278,29 @@ export default function MantenimientoInformaticoPage() {
         secondaryHref={technicianHref()}
         secondaryLabel="Hablar con un técnico"
         diagram={
-          <TechPanel className="h-full">
-            <p className="tech-label">SE FRENA EL DÍA</p>
-            <ul className="mt-5 space-y-4 text-sm text-muted">
-              <li>Un PC lento o sin espacio en el disco.</li>
-              <li>Un programa o una impresora que dejan el puesto parado.</li>
-              <li>
-                Una conexión que corta el acceso a carpetas o al servidor.
-              </li>
-              <li>Una copia que nadie ha comprobado desde que se configuró.</li>
-            </ul>
-          </TechPanel>
+          <div className="grid gap-4">
+            <DiagramFigure
+              title="Calendario de revisiones"
+              layer="infra"
+              play="boot"
+              caption="Las revisiones hechas quedan en relieve y la próxima ya tiene fecha. En cada visita: parches, copia restaurada e inventario al día."
+            >
+              <MaintenanceMaquette />
+            </DiagramFigure>
+            <TechPanel>
+              <p className="tech-label">SE FRENA EL DÍA</p>
+              <ul className="mt-5 space-y-4 text-sm text-muted">
+                <li>Un PC lento o sin espacio en el disco.</li>
+                <li>Un programa o una impresora que dejan el puesto parado.</li>
+                <li>
+                  Una conexión que corta el acceso a carpetas o al servidor.
+                </li>
+                <li>
+                  Una copia que nadie ha comprobado desde que se configuró.
+                </li>
+              </ul>
+            </TechPanel>
+          </div>
         }
       />
 

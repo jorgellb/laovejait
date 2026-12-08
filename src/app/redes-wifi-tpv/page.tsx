@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import {
-  DiagramFigure,
-  NetworkVlans,
-  VerticalSteps,
-} from "@/components/graphics/system-diagrams";
+import { NetworkMaquette } from "@/components/graphics/ServiceMaquettes";
+import { DiagramFigure } from "@/components/graphics/system-diagrams";
 import {
   CopyBlock,
   PageFaqs,
@@ -70,22 +67,12 @@ export default function RedesPage() {
         secondaryLabel="Ver VLANs"
         diagram={
           <DiagramFigure
-            title="VLAN PLANE"
-            caption="WAN, firewall y core. VLAN 10 oficina, 20 TPV, 30 invitados, 40 IoT. El color marca el tráfico, no la estética."
+            title="Plano de zonas"
+            layer="redes"
+            play="boot"
+            caption="Cada zona tiene su VLAN y su cable de color desde el conmutador. El color marca el tráfico, no la estética."
           >
-            <NetworkVlans />
-            <VerticalSteps
-              className="mt-4 lg:hidden"
-              items={[
-                "WAN",
-                "Firewall",
-                "Core",
-                "VLAN 10 oficina",
-                "VLAN 20 TPV",
-                "VLAN 30 invitados",
-                "VLAN 40 IoT",
-              ]}
-            />
+            <NetworkMaquette />
           </DiagramFigure>
         }
       />

@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import { KnowledgePipeline } from "@/components/graphics/KnowledgePipeline";
+import { KnowledgeRoute } from "@/components/graphics/KnowledgeRoute";
+import { RagSources } from "@/components/graphics/RagSources";
 import {
-  AgentFlowDesktop,
+  AgentRoute,
+  agentSpan,
+  ApprovalGate,
+  gateSpan,
+} from "@/components/graphics/ProcessRoutes";
+import {
   DiagramFigure,
-  HumanLoop,
-  RagMini,
   VerticalSteps,
 } from "@/components/graphics/system-diagrams";
 import {
@@ -33,17 +37,17 @@ export const metadata: Metadata = documentMetadata(
 const loopLevels = [
   {
     index: "01",
-    title: "ADVISE",
+    title: "RECOMIENDA",
     body: "La IA recomienda. Una persona decide. Útil cuando el coste de un error es alto y el proceso aún no está cerrado.",
   },
   {
     index: "02",
-    title: "PREPARE",
+    title: "PREPARA",
     body: "La IA prepara la acción: extrae campos, redacta el borrador, rellena el asiento. Alguien valida antes de escribir.",
   },
   {
     index: "03",
-    title: "EXECUTE",
+    title: "EJECUTA",
     body: "La IA ejecuta solo dentro de permisos definidos: clasificar, etiquetar, mover a carpeta, crear un ticket. Nunca «todo el ERP».",
   },
 ];
@@ -70,10 +74,12 @@ export default function InteligenciaArtificialPage() {
         id="pipeline"
         diagram={
           <DiagramFigure
-            title="AI KNOWLEDGE PIPELINE"
-            caption="Las fuentes existentes se ingieren, se indexan y se consultan. La acción, si existe, pasa por un umbral de aprobación."
+            title="Ruta del conocimiento"
+            layer="datos"
+            play="boot"
+            caption="Las fuentes que ya tenéis entran por la ingesta, se indexan con sus permisos y se consultan. Si hay acción, espera en el umbral a una persona."
           >
-            <KnowledgePipeline />
+            <KnowledgeRoute />
           </DiagramFigure>
         }
       />
@@ -118,10 +124,12 @@ export default function InteligenciaArtificialPage() {
         }
         visual={
           <DiagramFigure
-            title="QUERY → SOURCES"
-            caption="Pregunta, recuperación, contexto y respuesta con fuentes. Sin recuperación no hay RAG: hay un chat genérico."
+            title="Pregunta con fuentes"
+            layer="datos"
+            play="scroll"
+            caption="La pregunta baja a los documentos, dos fragmentos responden y la respuesta los cita. Sin recuperación no hay RAG: hay un chat genérico."
           >
-            <RagMini />
+            <RagSources />
           </DiagramFigure>
         }
       />
@@ -150,22 +158,29 @@ export default function InteligenciaArtificialPage() {
             persona, salvo las acciones que hayáis autorizado de forma
             explícita.
           </p>
-          <div className="mt-8">
-            <AgentFlowDesktop />
+          <DiagramFigure
+            className="mt-8"
+            title="Flujo de un agente"
+            layer="datos"
+            play="scroll"
+            span={agentSpan}
+            caption="El correo recorre ocho estaciones. Antes de escribir en el ERP, la ficha espera en el umbral a que una persona apruebe o corrija."
+          >
+            <AgentRoute />
             <VerticalSteps
-              className="mt-4 lg:hidden"
+              className="mt-2 lg:hidden"
               items={[
-                "Entra un email",
+                "Entra un correo",
                 "Clasifica",
                 "Extrae datos",
                 "Consulta ERP",
-                "Propone acción",
+                "Propone",
                 "Persona aprueba",
-                "ERP actualizado",
-                "Respuesta",
+                "Actualiza ERP",
+                "Responde",
               ]}
             />
-          </div>
+          </DiagramFigure>
         </div>
       </section>
 
@@ -211,9 +226,16 @@ export default function InteligenciaArtificialPage() {
             El umbral de aprobación es parte de la arquitectura, no un texto
             legal al final. Tres niveles, de menos a más autonomía:
           </p>
-          <div className="mt-8">
-            <HumanLoop />
-          </div>
+          <DiagramFigure
+            className="mt-8 hidden lg:block"
+            title="Umbral de aprobación"
+            layer="seguridad"
+            play="scroll"
+            span={gateSpan}
+            caption="Tres niveles de autonomía. Recomendar acaba ante una persona; preparar espera su visto bueno; ejecutar no para, pero solo dentro de permisos definidos."
+          >
+            <ApprovalGate />
+          </DiagramFigure>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {loopLevels.map((item) => (
               <TechPanel key={item.index}>

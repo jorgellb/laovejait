@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { IncidentRoute } from "@/components/graphics/ProcessRoutes";
 import {
   DiagramFigure,
-  IncidentPipeline,
   VerticalSteps,
 } from "@/components/graphics/system-diagrams";
 import {
@@ -46,12 +46,14 @@ export default function SoportePage() {
         secondaryLabel="Ver pipeline"
         diagram={
           <DiagramFigure
-            title="INCIDENT PIPELINE"
-            caption="Detectar, clasificar, diagnosticar, resolver, documentar y prevenir. El patrón importa más que el clic de cierre."
+            title="Ruta de una incidencia"
+            layer="infra"
+            play="boot"
+            caption="Seis estaciones y ningún atajo: la incidencia no se cierra en el arreglo. Lo que se repite vuelve al principio como prevención."
           >
-            <IncidentPipeline />
+            <IncidentRoute />
             <VerticalSteps
-              className="mt-4 md:hidden"
+              className="mt-2 sm:hidden"
               items={[
                 "Detectar",
                 "Clasificar",

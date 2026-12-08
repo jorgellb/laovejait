@@ -1,65 +1,15 @@
-import type { CSSProperties, ReactNode } from "react";
-import {
-  isoBox,
-  isoPath,
-  isoPoint,
-  isoShiftX,
-  type IsoBoxSpec,
-  type Point3,
-} from "@/design/iso";
+import type { ReactNode } from "react";
+import { isoPath, isoShiftX, type Point3 } from "@/design/iso";
 import { cn } from "@/lib/utils";
-
-type Tone = "paper" | "calima" | "vidrio" | "amatista" | "salina" | "albero";
-
-type Vars = CSSProperties & Record<`--${string}`, string | number>;
-
-function Box({ tone = "paper", ...spec }: IsoBoxSpec & { tone?: Tone }) {
-  const faces = isoBox(spec);
-  return (
-    <g className={cn("iso", `iso-${tone}`)}>
-      <polygon className="iso-l" points={faces.left} />
-      <polygon className="iso-r" points={faces.right} />
-      <polygon className="iso-t" points={faces.top} />
-    </g>
-  );
-}
-
-/** Sombra en el suelo: la tapa de una caja plana, en tinta muy diluida. */
-function Shadow(spec: Omit<IsoBoxSpec, "h">) {
-  return (
-    <polygon className="iso-shadow" points={isoBox({ ...spec, h: 0 }).top} />
-  );
-}
-
-function Ink({
-  points,
-  dashed,
-  closed,
-}: {
-  points: Point3[];
-  dashed?: boolean;
-  closed?: boolean;
-}) {
-  return (
-    <path
-      className={cn("iso-ink", dashed && "iso-dash")}
-      d={isoPath(points, closed)}
-    />
-  );
-}
-
-function Dot({
-  at,
-  className = "iso-dot",
-  r = 1.6,
-}: {
-  at: Point3;
-  className?: string;
-  r?: number;
-}) {
-  const [cx, cy] = isoPoint(...at);
-  return <circle className={className} cx={cx} cy={cy} r={r} />;
-}
+import {
+  Box,
+  Dot,
+  Ink,
+  Shadow,
+  Waves,
+  type Tone,
+  type Vars,
+} from "@/components/graphics/iso-parts";
 
 /**
  * Pieza que cae en su sitio al entrar la escena en pantalla y se mueve al
@@ -87,26 +37,6 @@ function Piece({
 }
 
 const Plinth = () => <Box x={0} y={0} z={0} w={80} d={80} h={5} />;
-
-function Waves({ at, i }: { at: Point3; i: number }) {
-  const [x, y] = isoPoint(...at);
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      {[5, 9, 13].map((r, k) => {
-        const dx = Math.round(r * Math.sin(0.85) * 100) / 100;
-        const dy = Math.round(r * Math.cos(0.85) * 100) / 100;
-        return (
-          <path
-            key={r}
-            className="iso-wave"
-            style={{ "--i": i + k } as Vars}
-            d={`M${-dx} ${-dy}A${r} ${r} 0 0 1 ${dx} ${-dy}`}
-          />
-        );
-      })}
-    </g>
-  );
-}
 
 /** Documentos que alimentan un modelo: hojas apiladas y un chip. */
 function SceneIA() {
@@ -450,7 +380,7 @@ function SceneMantenimiento() {
   );
 }
 
-const scenes: Record<string, () => ReactNode> = {
+export const isoScenes: Record<string, () => ReactNode> = {
   "inteligencia-artificial": SceneIA,
   infraestructura: SceneInfra,
   ciberseguridad: SceneCiber,
@@ -470,7 +400,7 @@ export function IsoScene({
   id: string;
   className?: string;
 }) {
-  const Scene = scenes[id];
+  const Scene = isoScenes[id];
   if (!Scene) return null;
   return (
     <svg
